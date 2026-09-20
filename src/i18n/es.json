@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "Synthex — Estudio de Software de Alta Precisión y Sistemas Deterministas",
+    "description": "Concebimos y construimos arquitecturas de software crítico donde la ergonomía de interfaz convive con una ejecución determinista, auditable y de latencia cero.",
+    "og_title": "Synthex • Estudio de Ingeniería de Software de Alta Precisión",
+    "og_description": "Sistemas deterministas, software artesanal, latencia p99 < 5ms y soberanía de datos."
+  },
+  "a11y": {
+    "skip_to_content": "Saltar al contenido principal",
+    "nav_label": "Navegación principal",
+    "lang_selector_label": "Seleccionar idioma",
+    "command_palette_label": "Abrir paleta de comandos",
+    "close": "Cerrar"
+  },
+  "nav": {
+    "architecture": "Arquitectura",
+    "benchmarks": "Rendimiento",
+    "manifesto": "Manifiesto",
+    "contact": "Contacto",
+    "cmd_k": "Buscar..."
+  },
+  "hero": {
+    "kicker": "ESTUDIO DE INGENIERÍA DE SOFTWARE • SISTEMAS SOBERANOS",
+    "title_line_1": "El estándar de excelencia",
+    "title_line_2": "en software crítico.",
+    "subtitle": "Concebimos y construimos arquitecturas de software donde la elegancia y la ergonomía de interfaz conviven con una ejecución computacional determinista, auditable y de latencia cero.",
+    "commitments": {
+      "latency_title": "Latencia Atómica (< 5 ms)",
+      "latency_desc": "Ejecución sin pausas impredecibles ni dependencias opacas.",
+      "sovereignty_title": "Soberanía Técnica",
+      "sovereignty_desc": "Cero dependencias cautivas; datos locales y esquemas transparentes.",
+      "ergonomics_title": "Ergonomía de Alto Rendimiento",
+      "ergonomics_desc": "Interfaces ultra-fluidas diseñadas para operaciones continuas sin fatiga."
+    },
+    "cta_explore": "Explorar Manifiesto",
+    "cta_contact": "Iniciar Diálogo"
+  },
+  "bento": {
+    "section_kicker": "INGENIERÍA DEMOSTRABLE",
+    "section_title": "Arquitectura sin concesiones",
+    "section_desc": "Cada parámetro responde a decisiones deterministas. No agregamos complejidad innecesaria.",
+    "card_focal": {
+      "badge": "PARADIGMA SYNTHEX",
+      "title": "Rápido por definición, no por casualidad.",
+      "desc": "Medición real entre nuestra arquitectura nativa y el software convencional inflado.",
+      "metrics": {
+        "memory": "Memoria en Reposo",
+        "memory_synthex": "8.5 MB",
+        "memory_bloat": "140 MB",
+        "boot": "Arranque en Frío",
+        "boot_synthex": "< 4 ms",
+        "boot_bloat": "2.400 ms",
+        "binary": "Huella de Binario",
+        "binary_synthex": "< 1.2 MB",
+        "binary_bloat": "48 MB"
+      }
+    },
+    "card_palette": {
+      "title": "Sistema Cromático Oficial",
+      "desc": "Contraste riguroso certificado bajo la norma WCAG AAA (≥ 7:1). Haz clic para copiar el token.",
+      "copied": "Copiado al portapapeles"
+    },
+    "card_standards": {
+      "title": "Estándares Abiertos e Interoperabilidad",
+      "desc": "Contratos estructurados RFC 8259. Esquemas tipados auditables sin vendor lock-in.",
+      "schema_badge": "RFC 8259 VALIDADO",
+      "verify_btn": "Verificar Firma SHA-256",
+      "verified_msg": "Integridad Criptográfica Verificada"
+    },
+    "card_principles": {
+      "title": "Principios Inmutables",
+      "p1_title": "Determinismo Operativo",
+      "p1_desc": "Mismas entradas producen idénticos resultados bajo cualquier condición de red o carga.",
+      "p2_title": "Resiliencia Desconectada",
+      "p2_desc": "Operación continua sin dependencias remotas bloqueantes.",
+      "p3_title": "Simplicidad Radical",
+      "p3_desc": "Cero dependencias superfluas en tiempo de ejecución."
+    }
+  },
+  "manifesto": {
+    "section_kicker": "FILOSOFÍA DE ESTUDIO",
+    "section_title": "Manifiesto de Ingeniería",
+    "act_1": {
+      "num": "ACTO I",
+      "title": "La Ilusión de la Complejidad Rápida",
+      "text": "La industria moderna confunde movimiento con avance. Se apilan librerías sobre capas opacas creando una fragilidad invisible. En Synthex construimos desde primeros principios, auditando cada dependencia hasta la raíz.",
+      "metric_label": "Árbol transitivo",
+      "metric_val": "100% Auditado"
+    },
+    "act_2": {
+      "num": "ACTO II",
+      "title": "La Elegancia de la Arquitectura Determinista",
+      "text": "La excelencia técnica consiste en operar en silencio absoluto. Un sistema bien concebido no requiere reinicios fortuitos ni latencias erráticas; responde con exactitud matemática en cada milisegundo de ejecución.",
+      "metric_label": "Latencia sostenida p99",
+      "metric_val": "< 5 ms"
+    },
+    "act_3": {
+      "num": "ACTO III",
+      "title": "Soberanía de Datos como Deber Ético",
+      "text": "El software no debe ser una trampa cautiva. Los datos pertenecen a la entidad que los genera. Respaldamos esquemas universales y formatos transparentes que garantizan soberanía absoluta sin peajes comerciales.",
+      "metric_label": "Portabilidad de datos",
+      "metric_val": "Universal"
+    }
+  },
+  "contact": {
+    "section_kicker": "CANAL INSTITUCIONAL",
+    "title": "Iniciar un diálogo de ingeniería.",
+    "desc": "Evaluamos colaboraciones y proyectos donde la fiabilidad técnica sea un factor crítico. No aceptamos volumen; aceptamos rigor.",
+    "guarantees": "Canal cifrado directo • Respuesta técnica por perfiles fundadores • Confidencialidad por defecto",
+    "form": {
+      "name_label": "Nombre y cargo",
+      "name_placeholder": "Daniel Marchena — Ingeniero de Sistemas",
+      "org_label": "Organización o entidad",
+      "org_placeholder": "Organización / Estudio / Entidad",
+      "email_label": "Correo corporativo",
+      "email_placeholder": "contacto@entidad.com",
+      "context_label": "Contexto del desafío técnico",
+      "context_placeholder": "Describe brevemente los requerimientos arquitectónicos...",
+      "submit_btn": "Enviar Requerimiento",
+      "submitting": "Transmitiendo canal cifrado...",
+      "success_msg": "Solicitud transmitida con éxito. Responderemos directamente desde el equipo promotor."
+    }
+  },
+  "footer": {
+    "tagline": "Estudio de software y tecnología de alta precisión.",
+    "location": "Sede Operativa: Huelva, España",
+    "rights": "Todos los derechos reservados.",
+    "seal": "Arquitectura Soberana • Cero Vendor Lock-In",
+    "back_to_top": "Volver arriba"
+  },
+  "command_palette": {
+    "placeholder": "Escribe un comando o navega...",
+    "quick_nav": "Navegación Rápida",
+    "theme_tokens": "Tokens de Diseño",
+    "system_actions": "Acciones del Sistema",
+    "action_lang": "Cambiar idioma a Inglés (English)",
+    "action_copy_primary": "Copiar color Verde Pistacho (#E0F9B5)",
+    "action_copy_charcoal": "Copiar color Negro Carbón (#111111)"
+  }
+}
