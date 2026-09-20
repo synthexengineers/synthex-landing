@@ -1,0 +1,82 @@
+---
+import { useTranslations, type Language } from '../i18n/ui';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const currentYear = new Date().getFullYear();
+---
+
+<footer id="colophon" class="relative pt-16 pb-12 border-t border-white/5 bg-brand-charcoal-deep/80 noise-overlay overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 md:px-8">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-white/5">
+      <!-- Logotipo de Cierre en Verde Lima -->
+      <div>
+        <a href={`/${lang}/`} class="inline-block mb-3 focus-visible:outline-none">
+          <img
+            src="/brand/synthex-logo-horizontal-lime.svg"
+            alt="Synthex"
+            class="h-7 w-auto"
+            width="126"
+            height="30"
+          />
+        </a>
+        <p class="text-xs md:text-sm text-white/50 font-body max-w-sm">
+          {t.footer.tagline}
+        </p>
+      </div>
+
+      <!-- Datos de Sede & Botón Volver Arriba -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 text-xs font-code text-white/40">
+        <span>{t.footer.location}</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="text-brand-pistachio/80">{t.footer.seal}</span>
+        <span class="hidden sm:inline">•</span>
+        <a
+          href="#hero"
+          class="text-white/60 hover:text-brand-lime transition-colors focus-visible:outline-none"
+        >
+          {t.footer.back_to_top} ↑
+        </a>
+      </div>
+    </div>
+
+    <!-- Copyright y Créditos Institucionales -->
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-code text-white/30">
+      <div>
+        © {currentYear} Synthex. {t.footer.rights}
+      </div>
+      <div class="flex items-center gap-4">
+        <span>ISO 25010 • NIS2 Ready • RFC 8259</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    // GSAP Footer Bounce al alcanzar el final del scroll
+    ScrollTrigger.create({
+      trigger: '#colophon',
+      start: 'top 95%',
+      onEnter: () => {
+        gsap.from('#colophon', {
+          y: 25,
+          duration: 0.8,
+          ease: 'elastic.out(1, 0.75)',
+        });
+      },
+      once: true,
+    });
+  }
+</script>
