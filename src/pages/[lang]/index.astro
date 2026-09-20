@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Preloader from '../../components/Preloader.astro';
+import Navbar from '../../components/Navbar.astro';
+import CommandPalette from '../../components/CommandPalette.astro';
+import Hero from '../../components/Hero.astro';
+import Bento from '../../components/Bento.astro';
+import Manifesto from '../../components/Manifesto.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { type Language } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'es' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params as { lang: Language };
+---
+
+<Layout lang={lang}>
+  <!-- Preloader Vectorial Oficial -->
+  <Preloader />
+
+  <!-- Barra de Navegación Flotante Frosted -->
+  <Navbar lang={lang} />
+
+  <!-- Modal Interactivo Command Palette (Cmd+K / Ctrl+K) -->
+  <CommandPalette lang={lang} />
+
+  <!-- Contenido Principal Semántico Accesible -->
+  <main id="main-content" class="relative">
+    <Hero lang={lang} />
+    <Bento lang={lang} />
+    <Manifesto lang={lang} />
+    <Contact lang={lang} />
+  </main>
+
+  <!-- Pie de Página Institucional -->
+  <Footer lang={lang} />
+</Layout>

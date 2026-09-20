@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout lang="es" title="404 — Ruta No Encontrada • Synthex" description="La coordenada solicitada no existe en los registros del sistema.">
+  <main id="main-content" class="min-h-screen flex flex-col items-center justify-center text-center px-4">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] mb-6">
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
+      <span class="text-xs font-code font-semibold tracking-wider text-brand-lime uppercase">ESTADO 404</span>
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-display font-extrabold text-white tracking-tight mb-4">
+      Ruta No Encontrada
+    </h1>
+
+    <p class="text-base text-white/60 font-body max-w-md mb-8">
+      La coordenada solicitada no existe en la arquitectura del sistema o ha sido reubicada.
+    </p>
+
+    <a
+      href="/es/"
+      class="px-6 py-3 rounded-full bg-brand-pistachio text-brand-charcoal font-display font-semibold text-sm hover:bg-brand-lime transition-all duration-200 shadow-glow-pistachio"
+    >
+      Retornar a Synthex
+    </a>
+  </main>
+</Layout>

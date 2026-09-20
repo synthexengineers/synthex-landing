@@ -1,0 +1,16 @@
+---
+// Redirección estática fallback para hosts sin middleware dinámico
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0;url=/es/" />
+    <script is:inline>
+      const preferred = navigator.language && navigator.language.startsWith('en') ? 'en' : 'es';
+      window.location.replace('/' + preferred + '/');
+    </script>
+    <title>Synthex</title>
+  </head>
+  <body style="background: #111111;"></body>
+</html>
