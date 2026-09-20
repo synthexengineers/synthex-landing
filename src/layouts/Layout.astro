@@ -1,0 +1,157 @@
+---
+import '../styles/global.css';
+import { useTranslations, type Language } from '../i18n/ui';
+
+interface Props {
+  lang?: Language;
+  title?: string;
+  description?: string;
+}
+
+const { lang = 'es', title, description } = Astro.props;
+const t = useTranslations(lang);
+
+const pageTitle = title || t.meta.title;
+const pageDescription = description || t.meta.description;
+const canonicalUrl = new URL(`/${lang}/`, Astro.site || 'https://synthex.es');
+const baseUrl = (Astro.site || 'https://synthex.es').toString().replace(/\/$/, '');
+
+// JSON-LD Structured Data
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${baseUrl}/#organization`,
+      name: 'Synthex',
+      url: baseUrl,
+      logo: `${baseUrl}/brand/synthex-icon-squircle-pistachio.svg`,
+      description: 'Estudio de software y tecnología de alta precisión, sistemas deterministas y soberanía técnica.',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Huelva',
+        addressCountry: 'ES',
+      },
+      sameAs: [
+        'https://github.com/mininh1206',
+        'https://mininh.es/',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
+      url: baseUrl,
+      name: 'Synthex',
+      publisher: { '@id': `${baseUrl}/#organization` },
+      inLanguage: [
+        { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
+        { '@type': 'Language', name: 'English', alternateName: 'en' },
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} class="dark bg-brand-charcoal text-white selection:bg-brand-pistachio selection:text-brand-charcoal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#111111" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Multilingual Hreflang SEO -->
+    <link rel="alternate" hreflang="es" href={`${baseUrl}/es/`} />
+    <link rel="alternate" hreflang="en" href={`${baseUrl}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/`} />
+
+    <!-- Official Brand Favicons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/synthex-icon-squircle-pistachio.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Synthex" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${baseUrl}/brand/synthex-logo-horizontal-dark.svg`} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={`${baseUrl}/brand/synthex-logo-horizontal-dark.svg`} />
+
+    <!-- Typography: Outfit (Display), Inter (Body), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-brand-charcoal text-white antialiased min-h-screen relative overflow-x-hidden analog-noise">
+    <!-- Accessible Skip to Content Link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-pistachio focus:text-brand-charcoal focus:font-semibold focus:rounded-md shadow-glow-pistachio outline-none"
+    >
+      {t.a11y.skip_to_content}
+    </a>
+
+    <!-- Main Content Slot -->
+    <slot />
+
+    <!-- Lenis Smooth Scroll Engine & GSAP Synchronization -->
+    <script>
+      import Lenis from 'lenis';
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Verify prefers-reduced-motion
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion) {
+        const lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1,
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+
+        gsap.ticker.lagSmoothing(0);
+
+        // Make lenis globally accessible for in-page anchors
+        (window as any).__lenis = lenis;
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (href && href !== '#' && document.querySelector(href)) {
+              e.preventDefault();
+              lenis.scrollTo(href, { offset: -80 });
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
