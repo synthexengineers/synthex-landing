@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap');
+      .logo-text {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 600;
+        font-size: 54px;
+        fill: #111111;
+        letter-spacing: -0.5px;
+      }
+      .logo-icon {
+        stroke: #111111;
+        stroke-width: 6.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+    </style>
+  </defs>
+
+  <!-- Isotipo </> -->
+  <g class="logo-icon" transform="translate(10, 14)">
+    <!-- Apertura < -->
+    <polyline points="32,18 10,36 32,54" />
+    <!-- Barra Diagonal / -->
+    <line x1="42" y1="56" x2="56" y2="16" />
+    <!-- Cierre > -->
+    <polyline points="66,18 88,36 66,54" />
+  </g>
+
+  <!-- Logotipo Textual Synthex -->
+  <text x="120" y="68" class="logo-text">Synthex</text>
+</svg>

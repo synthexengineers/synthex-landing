@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="100%" height="100%">
+  <!-- Isotipo </> Puro sin Contenedor -->
+  <g stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(1, 4)">
+    <polyline points="38,26 12,50 38,74" />
+    <line x1="52" y1="76" x2="68" y2="24" />
+    <polyline points="82,26 108,50 82,74" />
+  </g>
+</svg>

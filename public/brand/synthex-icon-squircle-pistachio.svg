@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <!-- Synthex App Icon / Avatar Oficial (Captura 5) -->
+  <!-- Squircle Pistacho con Curvatura Continua Suave -->
+  <rect x="10" y="10" width="180" height="180" rx="52" fill="#E0F9B5" />
+  
+  <!-- Isotipo </> en Negro Carbón Centrado -->
+  <g stroke="#111111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(41, 56)">
+    <!-- Apertura < -->
+    <polyline points="40,24 14,46 40,68" />
+    <!-- Barra Diagonal / -->
+    <line x1="53" y1="72" x2="69" y2="20" />
+    <!-- Cierre > -->
+    <polyline points="82,24 108,46 82,68" />
+  </g>
+</svg>

@@ -1,0 +1,101 @@
+---
+// Preloader Vectorial Cinemático con convertToPath()
+---
+
+<div
+  id="preloader-curtain"
+  class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-brand-charcoal select-none"
+  aria-hidden="true"
+>
+  <div class="relative flex flex-col items-center justify-center">
+    <!-- SVG del Isotipo Oficial </> Puro -->
+    <svg
+      id="preloader-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 120 100"
+      class="w-20 h-20 md:w-24 md:h-24 overflow-visible"
+    >
+      <g
+        id="preloader-icon-group"
+        stroke="#CCF586"
+        stroke-width="7.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+        transform="translate(1, 4)"
+      >
+        <polyline class="preloader-stroke" points="38,26 12,50 38,74"></polyline>
+        <line class="preloader-stroke" x1="52" y1="76" x2="68" y2="24"></line>
+        <polyline class="preloader-stroke" points="82,26 108,50 82,74"></polyline>
+      </g>
+    </svg>
+
+    <!-- Wordmark Oficial Outfit -->
+    <span
+      id="preloader-wordmark"
+      class="mt-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-white opacity-0 transform translate-y-2"
+    >
+      Synthex
+    </span>
+  </div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+  import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+
+  gsap.registerPlugin(MotionPathPlugin);
+
+  const curtain = document.getElementById('preloader-curtain');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const alreadySeen = sessionStorage.getItem('synthex_preloaded_session');
+
+  if (curtain) {
+    if (prefersReducedMotion || alreadySeen) {
+      curtain.style.display = 'none';
+    } else {
+      sessionStorage.setItem('synthex_preloaded_session', 'true');
+
+      // Convert polyline and line to path elements dynamically
+      MotionPathPlugin.convertToPath('.preloader-stroke');
+
+      const paths = curtain.querySelectorAll('path');
+      paths.forEach((path) => {
+        const length = path.getTotalLength();
+        gsap.set(path, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+          stroke: '#CCF586',
+        });
+      });
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          gsap.to(curtain, {
+            yPercent: -100,
+            duration: 0.85,
+            ease: 'power4.inOut',
+            onComplete: () => {
+              curtain.style.display = 'none';
+            },
+          });
+        },
+      });
+
+      // Animate stroke drawing with surgical precision
+      tl.to(paths, {
+        strokeDashoffset: 0,
+        duration: 1.1,
+        ease: 'power2.out',
+        stagger: 0.1,
+      })
+      .to('#preloader-wordmark', {
+        opacity: 1,
+        y: 0,
+        duration: 0.45,
+        ease: 'power2.out',
+      }, '-=0.3')
+      .to({}, { duration: 0.2 }); // Brief pause before opening
+    }
+  }
+</script>

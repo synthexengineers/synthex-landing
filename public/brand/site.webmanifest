@@ -1,0 +1,17 @@
+{
+  "name": "Synthex",
+  "short_name": "Synthex",
+  "description": "Código de precisión para operaciones críticas.",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#E0F9B5",
+  "background_color": "#111111",
+  "display": "standalone",
+  "orientation": "portrait"
+}
