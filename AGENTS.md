@@ -129,6 +129,17 @@ brand/landing/
 9. **Desarrollo Guiado por Pruebas (TDD Obligatorio) y Estándares de Calidad en Features:**
    - Toda nueva funcionalidad, módulo interactivo o lógica de negocio (incluyendo shells, parsers de comandos, máquinas de estado y motores matemáticos/cinemáticos) debe diseñarse e implementarse obligatoriamente bajo **TDD estricto (Red -> Green -> Refactor)** con pruebas unitarias (`npm test` vía Vitest).
    - Se debe aislar la lógica nuclear en módulos TypeScript testeables de forma determinista antes de su acoplamiento visual al DOM, garantizando cobertura $\ge 80\%$, prevención estricta de XSS y cumplimiento de estándares ISO (ISO/IEC 25010, ISO/IEC 27001 e ISO/IEC/IEEE 29119).
+10. **Erradicación del Lima Cinético (#CCF586) y Enfoque en Pasteles:**
+    - Queda prohibido el uso de tonos lima estridentes, fosforitos o neón (`#CCF586`). Todos los acentos y superficies deben ceñirse a tonalidades suaves y pasteles derivadas del **Pistacho Corporativo (`#E0F9B5`)**, con máxima sobriedad y armonía visual.
+11. **Contención Cromática Estricta (Cero Dispersión de Paleta):**
+    - Queda terminantemente prohibido incorporar colores arbitrarios ajenos a la paleta oficial (rojos de alerta genéricos, púrpuras pesados o azules discordantes). La interfaz se construye exclusivamente con **Negro Carbón (`#111111`)**, **Gris Pizarra (`#1E1E1E` / `#2A2A2A`)**, **Pistacho Pastel (`#E0F9B5`)** y **Blanco Nieve (`#F4FDE4`)**.
+12. **Ergonomía Tipográfica y Erradicación de Tamaños Microscópicos:**
+    - Prohibido el uso de tamaños de fuente diminutos (`text-[10px]`, `text-[11px]`, abusos de `text-xs` en textos descriptivos). La jerarquía debe ser cómoda, descansada y proporcionada: mínimo 13-14px para metadatos y 15-16px para cuerpos explicativos.
+13. **Experiencia de Consola Unix Real (Stream Continuo):**
+    - En pseudo-terminales o consolas (como `BareMetalTerminal.astro`), la interacción debe seguir el comportamiento unificado de una terminal Linux nativa: un único flujo de texto continuo donde la línea de comandos activa y el cursor parpadeante fluyen inmediatamente tras la última línea emitida, acompañando el scroll de forma orgánica (sin divisiones rígidas de salida arriba e input estático abajo).
+14. **Acabado del Footer con Grano de Película, Tono Más Oscuro y Efecto Bounce:**
+    - El gradiente del pie de página debe presentar una presencia más sobria y oscura (evitando brillos blanquecinos excesivos), enriquecida con un grano analógico de película (*35mm film grain*) perceptible y palpable.
+    - El borde superior debe ejecutar el efecto **Footer Bounce** inercial mediante la curva SVG animada con GSAP MorphSVG y ScrollTrigger (`getVelocity()` y `elastic.out`), hundiéndose dinámicamente según la inercia del scroll y rebotando con amortiguación elástica al entrar en pantalla o frenar.
 
 
 ---
@@ -166,4 +177,5 @@ brand/landing/
   - Blindaje contra Errores ERESOLVE en CI/CD (Netlify): Inclusión mandatoria de `.npmrc` con `legacy-peer-deps=true` y configuración de `NPM_FLAGS = "--legacy-peer-deps"` en `netlify.toml` `[build.environment]` para neutralizar bloqueos por peer dependencies estrictas en runners de despliegue automatizado.
 - **2026-09-22**:
   - Incorporación mandatoria de TDD (Test-Driven Development) con Vitest para el desarrollo de features y lógica frontend interactiva (shells, parsers, VFS, máquinas de estado y física de juegos) en `brand/landing/`.
+  - Definición de directivas estéticas puras Synthex: erradicación definitiva del Lima Cinético (`#CCF586`) en favor de tonos pasteles inspirados en el Pistacho (`#E0F9B5`), suelo tipográfico ergonómico de 13-14px para metadatos y 15-16px para cuerpos, reestructuración de la terminal bare-metal a un stream continuo nativo Unix, y oscurecimiento con grano analógico 35mm para el pie de página.
 
