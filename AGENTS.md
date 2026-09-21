@@ -126,6 +126,10 @@ brand/landing/
    - Queda terminantemente prohibido ejecutar servidores de desarrollo en segundo plano (`npm run dev`, `astro dev`) o lanzar subagentes de navegación / herramientas de navegador a menos que Daniel lo pida explícitamente. Las verificaciones automáticas se limitan a `npm run check` y `npm run build`.
 8. **Prohibición Taxativa de Marcar Tareas como Hechas:**
    - El agente NUNCA debe marcar checkboxes como completadas (`[x]`) en planes, roadmaps o documentos de tareas. La verificación y marcado de tareas completadas corresponde única y exclusivamente a Daniel.
+9. **Desarrollo Guiado por Pruebas (TDD Obligatorio) y Estándares de Calidad en Features:**
+   - Toda nueva funcionalidad, módulo interactivo o lógica de negocio (incluyendo shells, parsers de comandos, máquinas de estado y motores matemáticos/cinemáticos) debe diseñarse e implementarse obligatoriamente bajo **TDD estricto (Red -> Green -> Refactor)** con pruebas unitarias (`npm test` vía Vitest).
+   - Se debe aislar la lógica nuclear en módulos TypeScript testeables de forma determinista antes de su acoplamiento visual al DOM, garantizando cobertura $\ge 80\%$, prevención estricta de XSS y cumplimiento de estándares ISO (ISO/IEC 25010, ISO/IEC 27001 e ISO/IEC/IEEE 29119).
+
 
 ---
 
@@ -160,3 +164,6 @@ brand/landing/
   - Corrección de Doble Scroll en Command Palette: Event listener en modal con `{ passive: false }` redirigiendo `e.deltaY` únicamente cuando el cursor interactúa fuera de `resultsContainer`.
   - Autonomía Determinista en Bento: Supresión de botones de simulación táctil manual en la tarjeta de arquitectura local-first; sustitución por telemetría autónoma y validación criptográfica dirigida por scroll.
   - Blindaje contra Errores ERESOLVE en CI/CD (Netlify): Inclusión mandatoria de `.npmrc` con `legacy-peer-deps=true` y configuración de `NPM_FLAGS = "--legacy-peer-deps"` en `netlify.toml` `[build.environment]` para neutralizar bloqueos por peer dependencies estrictas en runners de despliegue automatizado.
+- **2026-09-22**:
+  - Incorporación mandatoria de TDD (Test-Driven Development) con Vitest para el desarrollo de features y lógica frontend interactiva (shells, parsers, VFS, máquinas de estado y física de juegos) en `brand/landing/`.
+
