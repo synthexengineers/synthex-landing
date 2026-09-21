@@ -6,7 +6,6 @@ import CommandPalette from '../../components/CommandPalette.astro';
 import Hero from '../../components/Hero.astro';
 import Bento from '../../components/Bento.astro';
 import Manifesto from '../../components/Manifesto.astro';
-import Contact from '../../components/Contact.astro';
 import Footer from '../../components/Footer.astro';
 import { type Language } from '../../i18n/ui';
 
@@ -35,9 +34,8 @@ const { lang } = Astro.params as { lang: Language };
     <Hero lang={lang} />
     <Bento lang={lang} />
     <Manifesto lang={lang} />
-    <Contact lang={lang} />
   </main>
 
-  <!-- Pie de Página Institucional -->
+  <!-- Pie de Página Institucional y Terminal de Contacto (100vh) -->
   <Footer lang={lang} />
 </Layout>

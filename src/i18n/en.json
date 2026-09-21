@@ -13,119 +13,133 @@
     "close": "Close"
   },
   "nav": {
-    "architecture": "Architecture",
-    "benchmarks": "Benchmarks",
+    "study": "Studio",
     "manifesto": "Manifesto",
     "contact": "Contact",
     "cmd_k": "Search..."
   },
   "hero": {
-    "kicker": "SOFTWARE ENGINEERING STUDIO • SOVEREIGN SYSTEMS",
+    "headline_prefix": "The standard of excellence in",
+    "headline_highlight": "critical software.",
+    "kicker": "Software engineering studio • Sovereign systems",
     "title_line_1": "The standard of excellence",
     "title_line_2": "in mission-critical software.",
     "subtitle": "We engineer and build software architectures where visual elegance and interface ergonomics meet deterministic, auditable computational execution with zero latency.",
     "commitments": {
-      "latency_title": "Atomic Latency (< 5 ms)",
-      "latency_desc": "Execution without uncoordinated pauses or opaque dependencies.",
-      "sovereignty_title": "Technical Sovereignty",
-      "sovereignty_desc": "Zero captive dependencies; local decoupling and transparent data models.",
-      "ergonomics_title": "High-Performance Ergonomics",
-      "ergonomics_desc": "Ultra-fluid interfaces crafted for demanding workflows without cognitive fatigue."
+      "latency_title": "Immediate speed",
+      "latency_desc": "Instant response without freezes, slowdowns or waiting times.",
+      "sovereignty_title": "Total ownership",
+      "sovereignty_desc": "Your software and data belong 100% to you, with zero lock-in.",
+      "ergonomics_title": "Ergonomic design",
+      "ergonomics_desc": "Clean and intuitive interfaces built for comfortable everyday work."
     },
-    "cta_explore": "Explore Manifesto",
-    "cta_contact": "Start Dialogue"
+    "cta_explore": "Explore manifesto",
+    "cta_contact": "Start dialogue"
   },
   "bento": {
-    "section_kicker": "DEMONSTRABLE ENGINEERING",
-    "section_title": "Uncompromising Architecture",
+    "section_kicker": "Demonstrable engineering",
+    "section_title": "Uncompromising architecture",
     "section_desc": "Every parameter stems from deterministic decisions. We do not aggregate unnecessary complexity.",
     "card_focal": {
-      "badge": "SYNTHEX PARADIGM",
+      "badge": "Synthex paradigm",
       "title": "Fast by design, not by coincidence.",
       "desc": "Empirical comparison between our native architecture and conventional bloatware.",
       "metrics": {
-        "memory": "Idle Memory Footprint",
+        "memory": "Memory consumption",
         "memory_synthex": "8.5 MB",
         "memory_bloat": "140 MB",
-        "boot": "Cold Start Latency",
+        "boot": "Cold start boot",
         "boot_synthex": "< 4 ms",
         "boot_bloat": "2,400 ms",
-        "binary": "Compiled Binary Size",
-        "binary_synthex": "< 1.2 MB",
-        "binary_bloat": "48 MB"
+        "binary": "Compiled binary size",
+        "binary_synthex": "1.2 MB",
+        "binary_bloat": "85 MB"
       }
     },
     "card_palette": {
-      "title": "Official Color System",
-      "desc": "Rigorous contrast certified under WCAG AAA standards (≥ 7:1). Click token to copy.",
+      "title": "Canonical color tokens",
+      "desc": "High-luminance pistachio and lime contrasted over deep charcoal.",
       "copied": "Copied to clipboard"
     },
     "card_standards": {
-      "title": "Open Standards & Interoperability",
-      "desc": "Structured RFC 8259 contracts. Typed auditable schemas without vendor lock-in.",
-      "schema_badge": "RFC 8259 CERTIFIED",
-      "verify_btn": "Verify SHA-256 Signature",
-      "verified_msg": "Cryptographic Integrity Verified"
+      "badge": "Cloud independence",
+      "title": "Continuous operation without network connection",
+      "desc": "The software executes and stores data directly on your own hardware. If internet connectivity drops or cloud providers fail, operations continue uninterrupted, synchronizing securely once reconnected.",
+      "node_local_title": "Local workstation",
+      "node_local_desc": "Instant execution on your hardware",
+      "node_local_status": "Always available",
+      "node_db_title": "Local database",
+      "node_db_desc": "Encrypted storage on your device",
+      "node_db_status": "Zero intermediaries",
+      "node_cloud_title": "Cloud backup",
+      "node_cloud_desc": "Secure asynchronous sync",
+      "node_cloud_status": "Secondary channel",
+      "guarantee": "Guaranteed operational uptime during external network outages."
     },
     "card_principles": {
-      "title": "Immutable Principles",
-      "p1_title": "Operational Determinism",
+      "title": "Immutable principles",
+      "p1_title": "Operational determinism",
       "p1_desc": "Identical inputs yield identical, reproducible results under any load condition.",
-      "p2_title": "Disconnected Resilience",
+      "p2_title": "Disconnected resilience",
       "p2_desc": "Continuous operation without blocking external network dependencies.",
-      "p3_title": "Radical Simplicity",
+      "p3_title": "Radical simplicity",
       "p3_desc": "Zero superfluous runtime dependencies."
     }
   },
   "manifesto": {
-    "section_kicker": "STUDIO PHILOSOPHY",
-    "section_title": "Engineering Manifesto",
+    "section_kicker": "Declaration of principles",
+    "section_title": "Manifesto",
     "act_1": {
-      "num": "ACT I",
-      "title": "The Illusion of Rapid Complexity",
-      "text": "The modern tech industry confuses motion with progress. Layers of opaque dependencies are stacked indiscriminately, accumulating invisible debt. At Synthex, we build from first principles, auditing every dependency to the metal.",
-      "metric_label": "Dependency graph",
-      "metric_val": "100% Audited"
+      "num": "01",
+      "name": "Complexity",
+      "title": "The complexity trap",
+      "text": "The industry piles thousands of unverified libraries onto opaque layers, creating fragile and sluggish systems. At Synthex, we craft clean, independent code without superfluous dependencies."
     },
     "act_2": {
-      "num": "ACT II",
-      "title": "The Elegance of Deterministic Architecture",
-      "text": "Technical excellence means operating in total silence. A well-engineered system does not require rebooting or excuse latency spikes; it executes with mathematical precision at every single millisecond.",
-      "metric_label": "Sustained p99 latency",
-      "metric_val": "< 5 ms"
+      "num": "02",
+      "name": "Determinism",
+      "title": "Rock-solid reliability",
+      "text": "Software must operate with absolute certainty. No forced restarts, no blank screens, and stable resource consumption so your daily work is never disrupted."
     },
     "act_3": {
-      "num": "ACT III",
-      "title": "Data Sovereignty as an Ethical Mandate",
-      "text": "Software must never be a captive trap. Data belongs unconditionally to the entity that produces it. We champion universal formats and transparent schemas that ensure full autonomy without tollgates.",
-      "metric_label": "Data portability",
-      "metric_val": "Universal"
+      "num": "03",
+      "name": "Sovereignty",
+      "title": "Your data & code are yours",
+      "text": "We reject closed systems that trap organizations in perpetual subscriptions. We build on universal open standards so you retain absolute ownership."
     }
   },
   "contact": {
-    "section_kicker": "INSTITUTIONAL CHANNEL",
+    "section_kicker": "Institutional channel",
     "title": "Initiate an engineering dialogue.",
     "desc": "We evaluate engagements and partnerships where technical reliability is mission-critical. We do not take volume; we accept rigor.",
-    "guarantees": "Direct encrypted channel • Technical response by founding partners • Strict confidentiality by default",
+    "guarantees": "Direct email response • Engineering team based in Huelva, Spain",
     "form": {
       "name_label": "Full name and role",
       "name_placeholder": "Daniel Marchena — Systems Architect",
       "org_label": "Organization / Enterprise",
       "org_placeholder": "Enterprise / Studio / Agency",
+      "subject_label": "Inquiry subject",
+      "subject_placeholder": "E.g.: Critical architecture development / High-availability systems",
       "email_label": "Work email",
       "email_placeholder": "contact@enterprise.com",
       "context_label": "Technical challenge context",
       "context_placeholder": "Briefly describe your architectural requirements...",
-      "submit_btn": "Transmit Inquiry",
-      "submitting": "Transmitting encrypted payload...",
-      "success_msg": "Inquiry transmitted successfully. We will follow up directly from the engineering team."
+      "submit_btn": "Open email to send",
+      "or_direct": "Or write directly to",
+      "status_opening": "Opening your email client to compose to",
+      "mail_subject_default": "Engineering Inquiry",
+      "mail_body_name": "Name",
+      "mail_body_org": "Organization",
+      "mail_body_context": "Inquiry Details",
+      "mail_body_sent_from": "Sent from synthex.dev"
     }
   },
   "footer": {
     "tagline": "High-precision software and systems engineering studio.",
-    "location": "Operational Headquarters: Huelva, Spain",
+    "location": "Operational headquarters: Huelva, Spain",
+    "based_in": "Based in Spain",
+    "portfolio": "Portfolio",
     "rights": "All rights reserved.",
-    "seal": "Sovereign Architecture • Zero Vendor Lock-In",
     "back_to_top": "Back to top"
   },
   "command_palette": {

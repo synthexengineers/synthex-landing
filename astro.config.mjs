@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://synthex.es',
+  site: 'https://synthex-landing.netlify.app',
   integrations: [
     tailwind({
       applyBaseStyles: false,
@@ -23,8 +23,7 @@ export default defineConfig({
     defaultLocale: 'es',
     locales: ['es', 'en'],
     routing: {
-      prefixDefaultLocale: false,
-      redirectToDefaultLocale: false,
+      prefixDefaultLocale: true,
     },
   },
 });

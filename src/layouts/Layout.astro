@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { useTranslations, type Language } from '../i18n/ui';
+import { SITE_CONFIG } from '../config/site';
 
 interface Props {
   lang?: Language;
@@ -13,8 +14,8 @@ const t = useTranslations(lang);
 
 const pageTitle = title || t.meta.title;
 const pageDescription = description || t.meta.description;
-const canonicalUrl = new URL(`/${lang}/`, Astro.site || 'https://synthex.es');
-const baseUrl = (Astro.site || 'https://synthex.es').toString().replace(/\/$/, '');
+const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
+const canonicalUrl = new URL(`/${lang}/`, baseUrl);
 
 // JSON-LD Structured Data
 const jsonLd = {
@@ -97,6 +98,13 @@ const jsonLd = {
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Control Síncrono de Precarga para Erradicar FOUC -->
+    <script is:inline>
+      if (sessionStorage.getItem('synthex_preloaded_session')) {
+        document.documentElement.classList.add('synthex-preloaded');
+      }
+    </script>
   </head>
   <body class="bg-brand-charcoal text-white antialiased min-h-screen relative overflow-x-hidden analog-noise">
     <!-- Accessible Skip to Content Link -->
@@ -142,15 +150,28 @@ const jsonLd = {
         // Make lenis globally accessible for in-page anchors
         (window as any).__lenis = lenis;
 
-        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-          anchor.addEventListener('click', (e) => {
-            const href = anchor.getAttribute('href');
-            if (href && href !== '#' && document.querySelector(href)) {
-              e.preventDefault();
-              lenis.scrollTo(href, { offset: -80 });
-            }
+        if (!sessionStorage.getItem('synthex_preloaded_session') && !(window as any).__synthexPageReady) {
+          lenis.stop();
+          window.addEventListener('synthex:page-ready', () => {
+            lenis.start();
+            ScrollTrigger.refresh();
+          }, { once: true });
+        }
+
+        function setupAnchors() {
+          document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+              const href = anchor.getAttribute('href');
+              if (href && href !== '#' && document.querySelector(href)) {
+                e.preventDefault();
+                lenis.scrollTo(href, { offset: -80 });
+              }
+            });
           });
-        });
+        }
+
+        setupAnchors();
+        document.addEventListener('astro:page-load', setupAnchors);
       }
     </script>
   </body>
