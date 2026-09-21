@@ -122,6 +122,10 @@ brand/landing/
    - Antes de modificar animaciones complejas, consultar `gsap-scrolltrigger`.
    - Para iconos, usar exclusivamente `better-icons` (`Iconify`).
    - Para diseño frontend y tipografía, aplicar `frontend-design` y `ui-prompt-engineer`.
+7. **Prohibición Taxativa de Dev Servers y Navegador sin Petición Expresa:**
+   - Queda terminantemente prohibido ejecutar servidores de desarrollo en segundo plano (`npm run dev`, `astro dev`) o lanzar subagentes de navegación / herramientas de navegador a menos que Daniel lo pida explícitamente. Las verificaciones automáticas se limitan a `npm run check` y `npm run build`.
+8. **Prohibición Taxativa de Marcar Tareas como Hechas:**
+   - El agente NUNCA debe marcar checkboxes como completadas (`[x]`) en planes, roadmaps o documentos de tareas. La verificación y marcado de tareas completadas corresponde única y exclusivamente a Daniel.
 
 ---
 
@@ -145,5 +149,15 @@ brand/landing/
   - Integración de la skill `roadmap` y vinculación del plan formal de tareas en `vault/Requisitos/Plan de Tareas y Roadmap - Web de Marca Synthex.md`.
   - Configuración del despliegue en Netlify bajo el proyecto `synthex-landing` con `netlify.toml`, cabeceras de seguridad HTTP de grado bancario (HSTS, CSP, X-Frame-Options: DENY) y reglas de caché inmutable.
   - Inicialización de repositorio Git local en `brand/landing/` (`main`) con commits atómicos ordenados por fase para posterior push a GitHub por Daniel.
-  - Inclusión de estándares de calidad estrictos: SEO técnico (etiquetas canónicas, `hreflang`, OpenGraph, Twitter Cards, `@astrojs/sitemap`, JSON-LD Schema), accesibilidad WCAG AAA ($\ge 7:1$, focus-visible, skip-to-content, reduced-motion) y operaciones post-lanzamiento (alta en Google Search Console, Bing Webmaster Tools, uptime monitoring y analítica ética sin cookies).
+- **2026-09-21**:
+  - Directiva de optimización de tokens y recursos externos: Ante la necesidad de código de CodePen u otras demos bloqueadas o restringidas, solicitárselo directamente a Daniel en lugar de ejecutar búsquedas recursivas o gastar tokens innecesarios.
+  - Reestructuración del Manifiesto: Tarjetas compactas proporcionales a su contenido con apilado suave (*Stacking Cards Deck*), supresión definitiva de barras métricas innecesarias y corrección determinista del indicador de acto (`top 50%` con `onEnter` y `onLeaveBack`).
+  - Convención de Títulos en Sentence Case: Todos los títulos, kickers y etiquetas deben redactarse en minúsculas con solo la primera letra en mayúscula (ej. "Manifiesto", "Declaración de principios", "Ingeniería demostrable") eliminando transformaciones forzadas con `uppercase`.
+  - Reestructuración del Footer: Pantalla completa (`min-h-screen`) con color diferenciado (`#0E120D`), textura de micro-grano, eliminación de barras de telemetría y cabeceras redundantes, integración limpia del formulario de contacto (con fallback directo mailto), enlaces RRSS, marca de agua monumental, reloj en vivo en hora de España y ubicación.
+  - Animación Bouncy Footer Oficial: Implementada con `MorphSVGPlugin` de GSAP para interpolación cúbica fluida entre `down` y `center` con rebote elástico (`elastic.out(1+v, 1-v)`), eliminando cualquier franja oscura o desajuste de altura con el contenedor inferior.
+  - Cero Hardcoding y Mandato i18n Estricto: Absolutamente todo texto o etiqueta que aparezca en la interfaz debe provenir exclusivamente de los diccionarios `es.json` y `en.json`. Prohibido cualquier literal en el código JSX/Astro.
+  - Sincronización Estricta con el Preloader: Lenis y todas las animaciones GSAP esperan al evento `synthex:page-ready` (emitido al completarse la metamorfosis del logotipo y descorrerse el telón) para prevenir que los elementos se muevan o se activen antes de tiempo.
+  - Corrección de Doble Scroll en Command Palette: Event listener en modal con `{ passive: false }` redirigiendo `e.deltaY` únicamente cuando el cursor interactúa fuera de `resultsContainer`.
+  - Autonomía Determinista en Bento: Supresión de botones de simulación táctil manual en la tarjeta de arquitectura local-first; sustitución por telemetría autónoma y validación criptográfica dirigida por scroll.
+
 
