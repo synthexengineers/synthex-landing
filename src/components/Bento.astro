@@ -9,16 +9,16 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="rendimiento" class="py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
+<section id="estudio" class="py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
   <!-- Cabecera de Sección -->
   <div class="text-center max-w-2xl mx-auto mb-16">
-    <span class="text-xs font-code font-semibold tracking-wider text-brand-lime uppercase mb-3 inline-block">
+    <span class="text-xs font-code font-semibold tracking-wider text-brand-lime mb-3 inline-block" data-i18n="bento.section_kicker">
       {t.bento.section_kicker}
     </span>
-    <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-4">
+    <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-4" data-i18n="bento.section_title">
       {t.bento.section_title}
     </h2>
-    <p class="text-sm md:text-base text-white/60 font-body">
+    <p class="text-sm md:text-base text-white/60 font-body" data-i18n="bento.section_desc">
       {t.bento.section_desc}
     </p>
   </div>
@@ -27,6 +27,7 @@ const t = useTranslations(lang);
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- 1. Tarjeta Focal Radiante en Verde Pistacho (8 Columnas) -->
     <div
+      id="paradigma-synthex-card"
       class="lg:col-span-8 p-8 md:p-10 rounded-3xl bg-brand-pistachio text-brand-charcoal flex flex-col justify-between relative overflow-hidden shadow-2xl transition-all duration-300 group"
     >
       <!-- Squircle Dark Brand Icon en Marca de Agua -->
@@ -38,14 +39,29 @@ const t = useTranslations(lang);
         height="256"
       />
 
+      <!-- Fondo Interactivo Reactivo al Cursor: Haz de calibración y retícula milimétrica -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
+        <div
+          id="paradigma-cursor-glow"
+          class="absolute -top-32 -left-32 w-64 h-64 rounded-full bg-[#111111]/15 blur-2xl pointer-events-none transition-opacity duration-300 opacity-0"
+        ></div>
+        <div
+          id="paradigma-cursor-reticle"
+          class="absolute -top-6 -left-6 w-12 h-12 border border-[#111111]/30 rounded-full pointer-events-none transition-opacity duration-300 opacity-0 flex items-center justify-center"
+        >
+          <div class="w-1.5 h-1.5 bg-[#111111]/50 rounded-full"></div>
+        </div>
+      </div>
+
       <div class="relative z-10 mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-brand-charcoal text-brand-pistachio text-[11px] font-code font-bold tracking-wider uppercase mb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-brand-charcoal text-brand-pistachio text-[11px] font-code font-bold tracking-wider mb-4" data-i18n="bento.card_focal.badge">
           {t.bento.card_focal.badge}
         </span>
-        <h3 class="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight text-brand-charcoal max-w-xl leading-tight mb-3">
+        <h3 class="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight text-brand-charcoal max-w-xl leading-tight mb-3" data-i18n="bento.card_focal.title">
           {t.bento.card_focal.title}
         </h3>
-        <p class="text-sm md:text-base text-brand-charcoal/80 font-body max-w-lg">
+        <p class="text-sm md:text-base text-brand-charcoal/80 font-body max-w-lg" data-i18n="bento.card_focal.desc">
           {t.bento.card_focal.desc}
         </p>
       </div>
@@ -53,7 +69,7 @@ const t = useTranslations(lang);
       <!-- Widget de Telemetría Comparativa -->
       <div class="relative z-10 bg-brand-charcoal/90 text-white p-5 md:p-6 rounded-2xl border border-black/10 backdrop-blur-sm">
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10 text-xs font-code">
-          <span class="text-brand-lime font-semibold uppercase">Telemetría Comparativa</span>
+          <span class="text-brand-lime font-semibold">Telemetría comparativa</span>
           <span class="text-white/40">Entorno Bare-Metal</span>
         </div>
 
@@ -61,7 +77,7 @@ const t = useTranslations(lang);
           <!-- Métrica: Memoria -->
           <div>
             <div class="flex justify-between text-xs font-body mb-1.5">
-              <span class="text-white/80">{t.bento.card_focal.metrics.memory}</span>
+              <span class="text-white/80" data-i18n="bento.card_focal.metrics.memory">{t.bento.card_focal.metrics.memory}</span>
               <span class="font-code font-bold text-brand-pistachio">
                 {t.bento.card_focal.metrics.memory_synthex}
                 <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.memory_bloat}</span>
@@ -76,7 +92,7 @@ const t = useTranslations(lang);
           <!-- Métrica: Cold-Start -->
           <div>
             <div class="flex justify-between text-xs font-body mb-1.5">
-              <span class="text-white/80">{t.bento.card_focal.metrics.boot}</span>
+              <span class="text-white/80" data-i18n="bento.card_focal.metrics.boot">{t.bento.card_focal.metrics.boot}</span>
               <span class="font-code font-bold text-brand-lime">
                 {t.bento.card_focal.metrics.boot_synthex}
                 <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.boot_bloat}</span>
@@ -91,7 +107,7 @@ const t = useTranslations(lang);
           <!-- Métrica: Binario -->
           <div>
             <div class="flex justify-between text-xs font-body mb-1.5">
-              <span class="text-white/80">{t.bento.card_focal.metrics.binary}</span>
+              <span class="text-white/80" data-i18n="bento.card_focal.metrics.binary">{t.bento.card_focal.metrics.binary}</span>
               <span class="font-code font-bold text-brand-snow">
                 {t.bento.card_focal.metrics.binary_synthex}
                 <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.binary_bloat}</span>
@@ -110,13 +126,13 @@ const t = useTranslations(lang);
     <div class="lg:col-span-4 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card">
       <div>
         <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-code font-semibold text-brand-pistachio tracking-wider uppercase">WCAG AAA</span>
+          <span class="text-xs font-code font-semibold text-brand-pistachio tracking-wider">WCAG AAA</span>
           <span class="text-[11px] font-code text-white/40">Ratio ≥ 7:1</span>
         </div>
-        <h3 class="text-xl font-display font-bold text-white mb-2">
+        <h3 class="text-xl font-display font-bold text-white mb-2" data-i18n="bento.card_palette.title">
           {t.bento.card_palette.title}
         </h3>
-        <p class="text-xs md:text-sm text-white/60 font-body mb-6">
+        <p class="text-xs md:text-sm text-white/60 font-body mb-6" data-i18n="bento.card_palette.desc">
           {t.bento.card_palette.desc}
         </p>
       </div>
@@ -126,7 +142,7 @@ const t = useTranslations(lang);
         <button
           type="button"
           data-copy-swatch="#111111"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
         >
           <div class="flex items-center gap-3">
             <span class="w-5 h-5 rounded-md border border-white/20" style="background-color: #111111;"></span>
@@ -138,7 +154,7 @@ const t = useTranslations(lang);
         <button
           type="button"
           data-copy-swatch="#E0F9B5"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
         >
           <div class="flex items-center gap-3">
             <span class="w-5 h-5 rounded-md border border-black/20" style="background-color: #E0F9B5;"></span>
@@ -150,7 +166,7 @@ const t = useTranslations(lang);
         <button
           type="button"
           data-copy-swatch="#CCF586"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
         >
           <div class="flex items-center gap-3">
             <span class="w-5 h-5 rounded-md border border-black/20" style="background-color: #CCF586;"></span>
@@ -162,7 +178,7 @@ const t = useTranslations(lang);
         <button
           type="button"
           data-copy-swatch="#2A2A2A"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
         >
           <div class="flex items-center gap-3">
             <span class="w-5 h-5 rounded-md border border-white/10" style="background-color: #2A2A2A;"></span>
@@ -182,80 +198,135 @@ const t = useTranslations(lang);
         <svg class="w-4 h-4 text-brand-charcoal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
         </svg>
-        <span id="copy-toast-msg">{t.bento.card_palette.copied}</span>
+        <span id="copy-toast-msg" data-i18n="bento.card_palette.copied">{t.bento.card_palette.copied}</span>
       </div>
     </div>
 
-    <!-- 3. Tarjeta Estándares Abiertos RFC 8259 (6 Columnas) -->
-    <div class="lg:col-span-6 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card">
+    <!-- 3. Tarjeta Arquitectura Local-First (6 Columnas) -->
+    <div
+      id="local-first-card"
+      class="lg:col-span-6 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card relative overflow-hidden group"
+    >
       <div>
         <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-code font-semibold text-brand-lime tracking-wider uppercase">
-            {t.bento.card_standards.schema_badge}
+          <span class="text-xs font-code font-semibold text-brand-lime tracking-wider" data-i18n="bento.card_standards.badge">
+            {t.bento.card_standards.badge}
           </span>
-          <span class="text-[11px] font-code text-white/40">Cero Lock-In</span>
+          <span class="text-[11px] font-code text-brand-pistachio/90 bg-brand-pistachio/10 px-2.5 py-0.5 rounded-full border border-brand-pistachio/20" data-i18n="bento.card_standards.node_local_status">
+            {t.bento.card_standards.node_local_status}
+          </span>
         </div>
-        <h3 class="text-xl font-display font-bold text-white mb-2">
+        <h3 class="text-xl font-display font-bold text-white mb-2" data-i18n="bento.card_standards.title">
           {t.bento.card_standards.title}
         </h3>
-        <p class="text-xs md:text-sm text-white/60 font-body mb-5">
+        <p class="text-xs md:text-sm text-white/60 font-body mb-6" data-i18n="bento.card_standards.desc">
           {t.bento.card_standards.desc}
         </p>
 
-        <!-- Bloque de Código de Esquema Estructurado -->
-        <div class="p-4 rounded-xl bg-black/50 border border-white/5 font-code text-xs text-white/70 overflow-x-auto leading-relaxed mb-4">
-          <p><span class="text-brand-pistachio">contract</span> SynthexManifest &#123;</p>
-          <p class="pl-4 text-white/50">schema_version: <span class="text-brand-snow">"2026.1"</span>,</p>
-          <p class="pl-4 text-white/50">storage_topology: <span class="text-brand-lime">"local_first"</span>,</p>
-          <p class="pl-4 text-white/50">crypto_signature: <span class="text-brand-pistachio">"ed25519"</span></p>
-          <p>&#125;</p>
+        <!-- Diagrama Visual Arquitectura Local-First (3 Nodos Claros) -->
+        <div class="p-4 md:p-5 rounded-2xl bg-black/60 border border-white/10 relative space-y-4">
+          <div class="flex items-center justify-between text-xs font-code text-white/50 pb-2 border-b border-white/5">
+            <span class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
+              <span data-i18n="bento.card_standards.badge">{t.bento.card_standards.badge}</span>
+            </span>
+            <span class="text-brand-pistachio font-medium" data-i18n="bento.card_standards.node_db_status">{t.bento.card_standards.node_db_status}</span>
+          </div>
+
+          <!-- 3 Nodos Conectados -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 relative py-1">
+            <!-- Barra de conexión horizontal en pantallas sm+ -->
+            <div class="hidden sm:block absolute top-1/2 left-8 right-8 h-0.5 bg-white/10 -translate-y-1/2 pointer-events-none z-0">
+              <div id="pipeline-progress-bar" class="h-full bg-gradient-to-r from-brand-lime via-brand-pistachio to-brand-snow w-0"></div>
+            </div>
+
+            <!-- Nodo 1: Puesto de trabajo -->
+            <div id="pipe-node-1" class="relative z-10 p-3 rounded-xl bg-[#161815] border border-brand-lime/40 flex flex-col items-center text-center transition-all duration-300 shadow-sm">
+              <span class="w-7 h-7 rounded-full bg-brand-lime/15 border border-brand-lime/30 text-brand-lime font-code text-xs font-bold flex items-center justify-center mb-1.5">
+                01
+              </span>
+              <span class="text-xs font-display font-bold text-white leading-tight" data-i18n="bento.card_standards.node_local_title">
+                {t.bento.card_standards.node_local_title}
+              </span>
+              <span class="text-[11px] font-body text-white/60 mt-1 leading-snug" data-i18n="bento.card_standards.node_local_desc">
+                {t.bento.card_standards.node_local_desc}
+              </span>
+            </div>
+
+            <!-- Nodo 2: Base de datos local -->
+            <div id="pipe-node-2" class="relative z-10 p-3 rounded-xl bg-[#141613] border border-white/10 flex flex-col items-center text-center transition-all duration-300 shadow-sm">
+              <span class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-white/60 font-code text-xs font-bold flex items-center justify-center mb-1.5">
+                02
+              </span>
+              <span class="text-xs font-display font-bold text-white/90 leading-tight" data-i18n="bento.card_standards.node_db_title">
+                {t.bento.card_standards.node_db_title}
+              </span>
+              <span class="text-[11px] font-body text-white/60 mt-1 leading-snug" data-i18n="bento.card_standards.node_db_desc">
+                {t.bento.card_standards.node_db_desc}
+              </span>
+            </div>
+
+            <!-- Nodo 3: Copia en la nube -->
+            <div id="pipe-node-3" class="relative z-10 p-3 rounded-xl bg-[#141613] border border-white/10 flex flex-col items-center text-center transition-all duration-300 shadow-sm">
+              <span class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-white/60 font-code text-xs font-bold flex items-center justify-center mb-1.5">
+                03
+              </span>
+              <span class="text-xs font-display font-bold text-white/90 leading-tight" data-i18n="bento.card_standards.node_cloud_title">
+                {t.bento.card_standards.node_cloud_title}
+              </span>
+              <span class="text-[11px] font-body text-white/60 mt-1 leading-snug" data-i18n="bento.card_standards.node_cloud_desc">
+                {t.bento.card_standards.node_cloud_desc}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <button
-        id="verify-sha-btn"
-        type="button"
-        class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-brand-lime/40 text-xs font-code text-white/80 hover:text-white transition-all flex items-center justify-center gap-2"
-      >
-        <span id="verify-sha-icon" class="w-2 h-2 rounded-full bg-brand-lime"></span>
-        <span id="verify-sha-text">{t.bento.card_standards.verify_btn}</span>
-      </button>
+      <!-- Pie de la Tarjeta con Garantía Limpia -->
+      <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2.5 text-xs text-white/70">
+        <svg class="w-4 h-4 text-brand-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span class="font-body text-xs md:text-sm text-white/80" data-i18n="bento.card_standards.guarantee">
+          {t.bento.card_standards.guarantee}
+        </span>
+      </div>
     </div>
 
     <!-- 4. Tarjeta Principios Inmutables (6 Columnas) -->
     <div class="lg:col-span-6 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card">
       <div>
-        <span class="text-xs font-code font-semibold text-brand-pistachio tracking-wider uppercase mb-3 inline-block">
-          FUNDAMENTOS
+        <span class="text-xs font-code font-semibold text-brand-pistachio tracking-wider mb-3 inline-block" data-i18n="bento.card_principles.title">
+          {t.bento.card_principles.title}
         </span>
-        <h3 class="text-xl font-display font-bold text-white mb-4">
+        <h3 class="text-xl font-display font-bold text-white mb-4" data-i18n="bento.card_principles.title">
           {t.bento.card_principles.title}
         </h3>
 
         <div class="space-y-4">
           <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-            <h4 class="text-sm font-display font-semibold text-brand-pistachio mb-1">
+            <h4 class="text-sm font-display font-semibold text-brand-pistachio mb-1" data-i18n="bento.card_principles.p1_title">
               {t.bento.card_principles.p1_title}
             </h4>
-            <p class="text-xs text-white/60 font-body leading-relaxed">
+            <p class="text-xs text-white/60 font-body leading-relaxed" data-i18n="bento.card_principles.p1_desc">
               {t.bento.card_principles.p1_desc}
             </p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-            <h4 class="text-sm font-display font-semibold text-brand-lime mb-1">
+            <h4 class="text-sm font-display font-semibold text-brand-lime mb-1" data-i18n="bento.card_principles.p2_title">
               {t.bento.card_principles.p2_title}
             </h4>
-            <p class="text-xs text-white/60 font-body leading-relaxed">
+            <p class="text-xs text-white/60 font-body leading-relaxed" data-i18n="bento.card_principles.p2_desc">
               {t.bento.card_principles.p2_desc}
             </p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-            <h4 class="text-sm font-display font-semibold text-brand-snow mb-1">
+            <h4 class="text-sm font-display font-semibold text-brand-snow mb-1" data-i18n="bento.card_principles.p3_title">
               {t.bento.card_principles.p3_title}
             </h4>
-            <p class="text-xs text-white/60 font-body leading-relaxed">
+            <p class="text-xs text-white/60 font-body leading-relaxed" data-i18n="bento.card_principles.p3_desc">
               {t.bento.card_principles.p3_desc}
             </p>
           </div>
@@ -266,6 +337,11 @@ const t = useTranslations(lang);
 </section>
 
 <script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
   // Click to copy color swatches
   const copyButtons = document.querySelectorAll('[data-copy-swatch]');
   const toast = document.getElementById('copy-toast');
@@ -287,21 +363,89 @@ const t = useTranslations(lang);
     });
   });
 
-  // Verify SHA Signature simulation
-  const verifyBtn = document.getElementById('verify-sha-btn');
-  const verifyText = document.getElementById('verify-sha-text');
-  const verifyIcon = document.getElementById('verify-sha-icon');
+  // Pipeline Determinista y Soberanía Local-First Animado con el Scroll
+  function initPipelineScrollAnimation() {
+    const card = document.getElementById('local-first-card');
+    const progressBar = document.getElementById('pipeline-progress-bar');
+    const node1 = document.getElementById('pipe-node-1');
+    const node2 = document.getElementById('pipe-node-2');
+    const node3 = document.getElementById('pipe-node-3');
 
-  if (verifyBtn && verifyText && verifyIcon) {
-    verifyBtn.addEventListener('click', () => {
-      verifyText.textContent = 'Verificando con Ed25519...';
-      verifyIcon.classList.add('animate-ping');
+    if (!card || !progressBar || !node1 || !node2 || !node3) return;
 
-      setTimeout(() => {
-        verifyIcon.classList.remove('animate-ping');
-        verifyText.textContent = 'Firma Criptográfica Verificada ✓';
-        verifyBtn.classList.add('border-brand-lime', 'text-brand-lime');
-      }, 600);
+    // Timeline sincronizado con el scroll a través de la tarjeta
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: card,
+        start: 'top 75%',
+        end: 'bottom 45%',
+        scrub: 0.5,
+      },
+    });
+
+    tl.to(progressBar, { width: '100%', ease: 'none' })
+      .to(node2, {
+        borderColor: 'rgba(204, 245, 134, 0.6)',
+        backgroundColor: '#161914',
+        boxShadow: '0 0 16px rgba(204, 245, 134, 0.15)',
+        duration: 0.4,
+      }, 0.3)
+      .to(node3, {
+        borderColor: 'rgba(224, 249, 181, 0.6)',
+        backgroundColor: '#181A16',
+        boxShadow: '0 0 16px rgba(224, 249, 181, 0.15)',
+        duration: 0.4,
+      }, 0.7);
+  }
+
+  // Haz de luz y retículo reactivo al ratón en el Paradigma Synthex
+  function initParadigmaFollower() {
+    const card = document.getElementById('paradigma-synthex-card');
+    const glow = document.getElementById('paradigma-cursor-glow');
+    const reticle = document.getElementById('paradigma-cursor-reticle');
+
+    if (!card || !glow || !reticle) return;
+
+    const xGlow = gsap.quickTo(glow, 'x', { duration: 0.4, ease: 'power3.out' });
+    const yGlow = gsap.quickTo(glow, 'y', { duration: 0.4, ease: 'power3.out' });
+    const xReticle = gsap.quickTo(reticle, 'x', { duration: 0.12, ease: 'power2.out' });
+    const yReticle = gsap.quickTo(reticle, 'y', { duration: 0.12, ease: 'power2.out' });
+
+    card.addEventListener('mouseenter', () => {
+      glow.style.opacity = '1';
+      reticle.style.opacity = '1';
+    });
+
+    card.addEventListener('mouseleave', () => {
+      glow.style.opacity = '0';
+      reticle.style.opacity = '0';
+    });
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      xGlow(x);
+      yGlow(y);
+      xReticle(x);
+      yReticle(y);
     });
   }
+
+  function startBento() {
+    initPipelineScrollAnimation();
+    initParadigmaFollower();
+    ScrollTrigger.refresh();
+  }
+
+  if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {
+    startBento();
+  } else {
+    window.addEventListener('synthex:page-ready', startBento, { once: true });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    startBento();
+  });
 </script>

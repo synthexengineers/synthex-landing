@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Language } from '../i18n/ui';
+import { SITE_CONFIG } from '../config/site';
 
 interface Props {
   lang: Language;
@@ -21,6 +22,7 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
 >
   <div
     id="cmd-palette-modal"
+    data-lenis-prevent="true"
     class="w-full max-w-xl bg-brand-charcoal border border-white/10 rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-all duration-200"
   >
     <!-- Barra de Búsqueda Input -->
@@ -32,6 +34,7 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
         type="text"
         id="cmd-palette-input"
         placeholder={t.command_palette.placeholder}
+        data-i18n-placeholder="command_palette.placeholder"
         class="w-full bg-transparent text-sm text-white placeholder-white/40 focus:outline-none font-body"
         autocomplete="off"
         spellcheck="false"
@@ -39,33 +42,50 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
       <kbd class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-code text-white/50 bg-white/5 border border-white/10 rounded">ESC</kbd>
     </div>
 
+    <!-- Contenedor para Spotlight Calculator Dinámico -->
+    <div id="cmd-spotlight-container" class="hidden px-3 pt-3">
+      <div
+        id="cmd-spotlight-card"
+        class="cmd-item flex items-center justify-between p-3 rounded-xl bg-brand-pistachio/10 border border-brand-pistachio/30 text-brand-pistachio cursor-pointer hover:bg-brand-pistachio/20 transition-all group"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse"></span>
+          <div>
+            <span class="text-[10px] font-code text-brand-pistachio/60 uppercase block">Calculadora Spotlight</span>
+            <span id="cmd-calc-expression" class="font-code font-bold text-sm text-brand-snow">25 * 4 = 100</span>
+          </div>
+        </div>
+        <span class="text-xs font-code text-brand-lime group-hover:underline">Copiar resultado ↵</span>
+      </div>
+    </div>
+
     <!-- Lista de Acciones y Resultados -->
-    <div id="cmd-palette-results" class="max-h-80 overflow-y-auto p-2 space-y-1">
+    <div id="cmd-palette-results" data-lenis-prevent="true" class="max-h-80 overflow-y-auto p-2 space-y-1 overscroll-contain">
       <!-- Sección: Navegación Rápida -->
-      <div class="px-3 py-1.5 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase">
+      <div class="cmd-category px-3 py-1.5 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase" data-i18n="command_palette.quick_nav">
         {t.command_palette.quick_nav}
       </div>
 
       <a
-        href="#arquitectura"
-        class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group"
-      >
-        <div class="flex items-center gap-3">
-          <span class="w-2 h-2 rounded-full bg-brand-pistachio/60 group-hover:bg-brand-pistachio"></span>
-          <span>{t.nav.architecture}</span>
-        </div>
-        <span class="text-xs font-code text-white/30 group-hover:text-white/60">#arquitectura</span>
-      </a>
-
-      <a
-        href="#rendimiento"
+        href="#hero"
         class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group"
       >
         <div class="flex items-center gap-3">
           <span class="w-2 h-2 rounded-full bg-brand-lime/60 group-hover:bg-brand-lime"></span>
-          <span>{t.nav.benchmarks}</span>
+          <span>Inicio // Software Crítico</span>
         </div>
-        <span class="text-xs font-code text-white/30 group-hover:text-white/60">#rendimiento</span>
+        <span class="text-xs font-code text-white/30 group-hover:text-white/60">#hero</span>
+      </a>
+
+      <a
+        href="#estudio"
+        class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-brand-pistachio/60 group-hover:bg-brand-pistachio"></span>
+          <span data-i18n="nav.study">{t.nav.study}</span>
+        </div>
+        <span class="text-xs font-code text-white/30 group-hover:text-white/60">#estudio</span>
       </a>
 
       <a
@@ -74,7 +94,7 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
       >
         <div class="flex items-center gap-3">
           <span class="w-2 h-2 rounded-full bg-brand-pistachio/60 group-hover:bg-brand-pistachio"></span>
-          <span>{t.nav.manifesto}</span>
+          <span data-i18n="nav.manifesto">{t.nav.manifesto}</span>
         </div>
         <span class="text-xs font-code text-white/30 group-hover:text-white/60">#manifiesto</span>
       </a>
@@ -85,31 +105,63 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
       >
         <div class="flex items-center gap-3">
           <span class="w-2 h-2 rounded-full bg-brand-lime/60 group-hover:bg-brand-lime"></span>
-          <span>{t.nav.contact}</span>
+          <span data-i18n="nav.contact">{t.nav.contact}</span>
         </div>
         <span class="text-xs font-code text-white/30 group-hover:text-white/60">#contacto</span>
       </a>
 
+      <!-- Sección: Acciones de Contacto e Ingeniería -->
+      <div class="cmd-category px-3 pt-3 pb-1 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase border-t border-white/5 mt-2">
+        Contacto y Soporte
+      </div>
+
+      <a
+        href={`mailto:${SITE_CONFIG.contactEmail}?subject=Consulta%20de%20Ingenier%C3%ADa`}
+        class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group"
+      >
+        <div class="flex items-center gap-3">
+          <svg class="w-4 h-4 text-brand-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Abrir Correo de Ingeniería</span>
+        </div>
+        <span class="text-xs font-code text-brand-pistachio">{SITE_CONFIG.contactEmail}</span>
+      </a>
+
+      <button
+        type="button"
+        data-copy-text={SITE_CONFIG.contactEmail}
+        class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left"
+      >
+        <div class="flex items-center gap-3">
+          <svg class="w-4 h-4 text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Copiar Dirección de Correo</span>
+        </div>
+        <span class="text-xs font-code text-white/40 group-hover:text-brand-pistachio">Copiar</span>
+      </button>
+
       <!-- Sección: Tokens de Marca -->
-      <div class="px-3 pt-3 pb-1 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase border-t border-white/5 mt-2">
+      <div class="cmd-category px-3 pt-3 pb-1 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase border-t border-white/5 mt-2" data-i18n="command_palette.theme_tokens">
         {t.command_palette.theme_tokens}
       </div>
 
       <button
         type="button"
-        data-copy-token="#E0F9B5"
+        data-copy-text="#E0F9B5"
         class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left"
       >
         <div class="flex items-center gap-3">
           <span class="w-3.5 h-3.5 rounded border border-black/20" style="background-color: #E0F9B5;"></span>
-          <span>Verde Pistacho Primario</span>
+          <span data-i18n="command_palette.action_copy_primary">{t.command_palette.action_copy_primary}</span>
         </div>
         <span class="text-xs font-code text-brand-pistachio">#E0F9B5</span>
       </button>
 
       <button
         type="button"
-        data-copy-token="#CCF586"
+        data-copy-text="#CCF586"
         class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left"
       >
         <div class="flex items-center gap-3">
@@ -119,23 +171,37 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
         <span class="text-xs font-code text-brand-lime">#CCF586</span>
       </button>
 
-      <!-- Sección: Acciones de Sistema -->
-      <div class="px-3 pt-3 pb-1 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase border-t border-white/5 mt-2">
+      <button
+        type="button"
+        data-copy-text="#111111"
+        class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-3.5 h-3.5 rounded border border-white/20" style="background-color: #111111;"></span>
+          <span data-i18n="command_palette.action_copy_charcoal">{t.command_palette.action_copy_charcoal}</span>
+        </div>
+        <span class="text-xs font-code text-white/50">#111111</span>
+      </button>
+
+      <!-- Sección: Idioma y Sistema -->
+      <div class="cmd-category px-3 pt-3 pb-1 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase border-t border-white/5 mt-2" data-i18n="command_palette.system_actions">
         {t.command_palette.system_actions}
       </div>
 
-      <a
-        href={`/${otherLang}/`}
-        class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group"
+      <button
+        type="button"
+        id="cmd-switch-lang-btn"
+        data-target-lang={otherLang}
+        class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left"
       >
         <div class="flex items-center gap-3">
           <svg class="w-4 h-4 text-brand-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
           </svg>
-          <span>{lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}</span>
+          <span id="cmd-switch-lang-text" data-i18n="command_palette.action_lang">{t.command_palette.action_lang}</span>
         </div>
-        <span class="text-xs font-code text-white/40">{otherLangName}</span>
-      </a>
+        <span id="cmd-switch-lang-badge" class="text-xs font-code text-white/40">{otherLangName}</span>
+      </button>
     </div>
 
     <!-- Pie del Modal con atajos -->
@@ -143,6 +209,7 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
       <div class="flex items-center gap-3">
         <span>↑↓ navegar</span>
         <span>↵ seleccionar</span>
+        <span>calc activa</span>
       </div>
       <span>Synthex Command</span>
     </div>
@@ -150,19 +217,68 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
 </div>
 
 <script>
+  import { switchLanguageWithRipple, type Language } from '../i18n/client';
+
   const backdrop = document.getElementById('cmd-palette-backdrop');
   const modal = document.getElementById('cmd-palette-modal');
   const input = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
-  const items = document.querySelectorAll('.cmd-item');
+  const resultsContainer = document.getElementById('cmd-palette-results');
+  const spotlightContainer = document.getElementById('cmd-spotlight-container');
+  const spotlightCard = document.getElementById('cmd-spotlight-card');
+  const calcExpression = document.getElementById('cmd-calc-expression');
+
+  let activeIndex = -1;
+  let currentCalcResult: string | null = null;
+
+  function getVisibleItems(): HTMLElement[] {
+    const list: HTMLElement[] = [];
+    if (spotlightContainer && !spotlightContainer.classList.contains('hidden') && spotlightCard) {
+      list.push(spotlightCard);
+    }
+    const regularItems = document.querySelectorAll('.cmd-item:not(#cmd-spotlight-card)');
+    regularItems.forEach((item) => {
+      const el = item as HTMLElement;
+      if (el.style.display !== 'none') {
+        list.push(el);
+      }
+    });
+    return list;
+  }
+
+  function updateActiveHighlight(items: HTMLElement[]) {
+    items.forEach((item, idx) => {
+      if (idx === activeIndex) {
+        item.classList.add('bg-white/[0.12]', 'ring-1', 'ring-brand-lime/50', 'text-white');
+        item.scrollIntoView({ block: 'nearest' });
+      } else {
+        item.classList.remove('bg-white/[0.12]', 'ring-1', 'ring-brand-lime/50');
+      }
+    });
+  }
 
   function openPalette() {
     if (!backdrop || !modal) return;
     backdrop.classList.remove('hidden');
     backdrop.classList.add('flex');
+
+    // Bloquear scroll global estricto
+    document.documentElement.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden');
+    (window as any).__lenis?.stop();
+
+    if (input) {
+      input.value = '';
+      evaluateMath('');
+      filterItems('');
+    }
+
     requestAnimationFrame(() => {
       modal.classList.remove('scale-95');
       modal.classList.add('scale-100');
       input?.focus();
+      const visible = getVisibleItems();
+      activeIndex = visible.length > 0 ? 0 : -1;
+      updateActiveHighlight(visible);
     });
   }
 
@@ -170,13 +286,34 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
     if (!backdrop || !modal) return;
     modal.classList.remove('scale-100');
     modal.classList.add('scale-95');
+
     setTimeout(() => {
       backdrop.classList.remove('flex');
       backdrop.classList.add('hidden');
+
+      // Restaurar scroll global
+      document.documentElement.classList.remove('overflow-hidden');
+      document.body.classList.remove('overflow-hidden');
+      (window as any).__lenis?.start();
     }, 150);
   }
 
-  // Keyboard shortcut listener (Cmd+K / Ctrl+K / / key)
+  // Control de la rueda del ratón en el modal para redirigir scroll al contenedor de resultados si se interactúa en la cabecera o pie
+  modal?.addEventListener('wheel', (e) => {
+    if (resultsContainer && !resultsContainer.contains(e.target as Node)) {
+      e.preventDefault();
+      resultsContainer.scrollTop += e.deltaY;
+    }
+  }, { passive: false });
+
+  // Prevenir que la rueda del ratón haga scroll al fondo cuando se interactúa fuera del modal
+  backdrop?.addEventListener('wheel', (e) => {
+    if (!modal?.contains(e.target as Node)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Keyboard shortcut listener (Cmd+K / Ctrl+K / Escape)
   window.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -200,30 +337,133 @@ const otherLangName = otherLang === 'es' ? 'Español' : 'English';
     if (e.target === backdrop) closePalette();
   });
 
-  // Close on item click
-  items.forEach((item) => {
-    item.addEventListener('click', () => {
-      closePalette();
-    });
-  });
-
-  // Copy tokens functionality
-  document.querySelectorAll('[data-copy-token]').forEach((btn) => {
+  // Copiado de tokens y textos
+  document.querySelectorAll('[data-copy-text]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const token = btn.getAttribute('data-copy-token');
-      if (token) {
-        await navigator.clipboard.writeText(token);
+      const text = btn.getAttribute('data-copy-text');
+      if (text) {
+        await navigator.clipboard.writeText(text);
         closePalette();
       }
     });
   });
 
-  // Filter items in input
-  input?.addEventListener('input', () => {
-    const filter = input.value.toLowerCase().trim();
-    items.forEach((item) => {
+  // Click en Spotlight Calc
+  spotlightCard?.addEventListener('click', async () => {
+    if (currentCalcResult !== null) {
+      await navigator.clipboard.writeText(currentCalcResult);
+      closePalette();
+    }
+  });
+
+  // Cambio de idioma desde Command Palette
+  const switchLangBtn = document.getElementById('cmd-switch-lang-btn');
+  switchLangBtn?.addEventListener('click', () => {
+    closePalette();
+    const currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    const targetLang: Language = currentLang === 'es' ? 'en' : 'es';
+    setTimeout(() => {
+      switchLanguageWithRipple(targetLang);
+    }, 150);
+  });
+
+  window.addEventListener('synthex:lang-changed', (e: any) => {
+    const newLang = e.detail?.lang;
+    const badge = document.getElementById('cmd-switch-lang-badge');
+    const btn = document.getElementById('cmd-switch-lang-btn');
+    if (badge && btn) {
+      const nextLang = newLang === 'es' ? 'en' : 'es';
+      badge.textContent = nextLang === 'es' ? 'Español' : 'English';
+      btn.setAttribute('data-target-lang', nextLang);
+    }
+  });
+
+  // Evaluador aritmético seguro Spotlight
+  function evaluateMath(raw: string) {
+    const expr = raw.trim();
+    if (!expr || !spotlightContainer || !calcExpression) {
+      spotlightContainer?.classList.add('hidden');
+      currentCalcResult = null;
+      return;
+    }
+
+    // Comprobar si parece expresión matemática (contiene números y operadores matemáticos)
+    const mathPattern = /^[0-9+\-*/%^().\s,sqrtabsMathPIE]+$/;
+    const hasDigitAndOp = /\d/.test(expr) && /[+\-*/%^]/.test(expr);
+
+    if (mathPattern.test(expr) && hasDigitAndOp) {
+      try {
+        // Sustituir potencia y funciones seguras
+        const sanitized = expr
+          .replace(/\^/g, '**')
+          .replace(/sqrt\(/g, 'Math.sqrt(')
+          .replace(/abs\(/g, 'Math.abs(');
+
+        // Evaluación contenida sin acceso a variables globales
+        const result = Function(`"use strict"; return (${sanitized})`)();
+
+        if (typeof result === 'number' && Number.isFinite(result)) {
+          const formattedResult = Number.isInteger(result) ? result.toString() : result.toFixed(4).replace(/\.?0+$/, '');
+          calcExpression.textContent = `${expr} = ${formattedResult}`;
+          currentCalcResult = formattedResult;
+          spotlightContainer.classList.remove('hidden');
+          return;
+        }
+      } catch {
+        // Expresión incompleta o en edición
+      }
+    }
+
+    spotlightContainer.classList.add('hidden');
+    currentCalcResult = null;
+  }
+
+  // Filtrado de elementos
+  function filterItems(query: string) {
+    const filter = query.toLowerCase().trim();
+    const regularItems = document.querySelectorAll('.cmd-item:not(#cmd-spotlight-card)');
+    const categories = document.querySelectorAll('.cmd-category');
+
+    regularItems.forEach((item) => {
       const text = item.textContent?.toLowerCase() || '';
       (item as HTMLElement).style.display = text.includes(filter) ? 'flex' : 'none';
     });
+
+    categories.forEach((cat) => {
+      (cat as HTMLElement).style.display = filter ? 'none' : 'block';
+    });
+  }
+
+  // Escuchar inputs en barra de búsqueda
+  input?.addEventListener('input', () => {
+    const val = input.value;
+    evaluateMath(val);
+    filterItems(val);
+
+    const visible = getVisibleItems();
+    activeIndex = visible.length > 0 ? 0 : -1;
+    updateActiveHighlight(visible);
+  });
+
+  // Navegación por teclado con flechas y Enter
+  input?.addEventListener('keydown', (e) => {
+    const visible = getVisibleItems();
+    if (visible.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIndex = (activeIndex + 1) % visible.length;
+      updateActiveHighlight(visible);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIndex = (activeIndex - 1 + visible.length) % visible.length;
+      updateActiveHighlight(visible);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (activeIndex >= 0 && activeIndex < visible.length) {
+        const selected = visible[activeIndex];
+        selected.click();
+      }
+    }
   });
 </script>
