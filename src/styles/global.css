@@ -58,6 +58,39 @@
   background-size: 24px 24px;
 }
 
+/* View Transitions Circular Reveal Styling */
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  z-index: 9999;
+  mix-blend-mode: normal;
+}
+
+/* Erradicación de FOUC para tarjetas del Hero antes de GSAP */
+.hero-commitment-card {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Estado precargado inmediato */
+html.synthex-preloaded #preloader-curtain {
+  display: none !important;
+}
+
+/* Optimización de View Transitions para cambio suave de idioma */
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-new(root) {
+  animation: none;
+  z-index: 9999;
+}
+
 .noise-overlay {
   position: relative;
 }
