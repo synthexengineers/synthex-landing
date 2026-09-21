@@ -118,7 +118,7 @@ const jsonLd = {
     <!-- Main Content Slot -->
     <slot />
 
-    <!-- Lenis Smooth Scroll Engine & GSAP Synchronization -->
+    <!-- Lenis Smooth Scroll Engine (Solo Desktop) & Sincronización de Anclas -->
     <script>
       import Lenis from 'lenis';
       import gsap from 'gsap';
@@ -126,10 +126,14 @@ const jsonLd = {
 
       gsap.registerPlugin(ScrollTrigger);
 
-      // Verify prefers-reduced-motion
+      // Desactivar en modo accesibilidad de reducción de movimiento y en dispositivos móviles/táctiles
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobileOrTouch =
+        window.matchMedia('(max-width: 768px)').matches ||
+        window.matchMedia('(pointer: coarse)').matches;
 
-      if (!prefersReducedMotion) {
+      // Lenis Smooth Scroll exclusivo para escritorio con ratón/trackpad (en móvil se usa scroll nativo a 60/120Hz)
+      if (!prefersReducedMotion && !isMobileOrTouch) {
         const lenis = new Lenis({
           duration: 1.2,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -147,32 +151,49 @@ const jsonLd = {
 
         gsap.ticker.lagSmoothing(0);
 
-        // Make lenis globally accessible for in-page anchors
+        // Hacer lenis accesible globalmente para anclas en escritorio
         (window as any).__lenis = lenis;
 
         if (!sessionStorage.getItem('synthex_preloaded_session') && !(window as any).__synthexPageReady) {
           lenis.stop();
-          window.addEventListener('synthex:page-ready', () => {
-            lenis.start();
-            ScrollTrigger.refresh();
-          }, { once: true });
+          window.addEventListener(
+            'synthex:page-ready',
+            () => {
+              lenis.start();
+              ScrollTrigger.refresh();
+            },
+            { once: true }
+          );
         }
-
-        function setupAnchors() {
-          document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-            anchor.addEventListener('click', (e) => {
-              const href = anchor.getAttribute('href');
-              if (href && href !== '#' && document.querySelector(href)) {
-                e.preventDefault();
-                lenis.scrollTo(href, { offset: -80 });
-              }
-            });
-          });
-        }
-
-        setupAnchors();
-        document.addEventListener('astro:page-load', setupAnchors);
       }
+
+      // Configuración unificada de anclas internas con compensación fija de cabecera (-80px)
+      function setupAnchors() {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          if ((anchor as any).__synthexAnchorBound) return;
+          (anchor as any).__synthexAnchorBound = true;
+
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (href && href !== '#' && document.querySelector(href)) {
+              e.preventDefault();
+              const lenis = (window as any).__lenis;
+              if (lenis) {
+                lenis.scrollTo(href, { offset: -80 });
+              } else {
+                const target = document.querySelector(href);
+                if (target) {
+                  const targetY = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                  window.scrollTo({ top: targetY, behavior: 'smooth' });
+                }
+              }
+            }
+          });
+        });
+      }
+
+      setupAnchors();
+      document.addEventListener('astro:page-load', setupAnchors);
     </script>
   </body>
 </html>

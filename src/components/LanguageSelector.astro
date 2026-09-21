@@ -16,7 +16,7 @@ const targetUrl = `/${targetLang}/`;
     id="lang-toggle-btn"
     href={targetUrl}
     data-target-lang={targetLang}
-    aria-label={`Cambiar idioma a ${targetLang === 'es' ? 'Español' : 'Inglés'}`}
+    aria-label={`${currentLang.toUpperCase()} / ${targetLabel} - Cambiar idioma a ${targetLang === 'es' ? 'Español' : 'Inglés'}`}
     class="group relative inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-code font-medium text-white/80 hover:text-white rounded-full border border-white/10 hover:border-brand-pistachio/40 transition-all duration-200 bg-white/[0.04] hover:bg-white/[0.08]"
   >
     <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-lime"></span>

@@ -62,6 +62,7 @@
 ::view-transition-old(root) {
   animation: none;
   z-index: 1;
+  mix-blend-mode: normal;
 }
 
 ::view-transition-new(root) {
@@ -79,16 +80,6 @@
 /* Estado precargado inmediato */
 html.synthex-preloaded #preloader-curtain {
   display: none !important;
-}
-
-/* Optimización de View Transitions para cambio suave de idioma */
-::view-transition-old(root) {
-  animation: none;
-  z-index: 1;
-}
-::view-transition-new(root) {
-  animation: none;
-  z-index: 9999;
 }
 
 .noise-overlay {

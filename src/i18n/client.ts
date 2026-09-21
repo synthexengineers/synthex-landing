@@ -76,7 +76,7 @@ export function applyLanguage(targetLang: Language): void {
     toggleBtn.setAttribute('href', `/${nextLang}/`);
     toggleBtn.setAttribute(
       'aria-label',
-      `Cambiar idioma a ${nextLang === 'es' ? 'Español' : 'Inglés'}`
+      `${targetLang.toUpperCase()} / ${nextLang.toUpperCase()} - Cambiar idioma a ${nextLang === 'es' ? 'Español' : 'Inglés'}`
     );
 
     const currentSpan = toggleBtn.querySelector('.lang-current-label');
@@ -123,44 +123,18 @@ export function switchLanguageWithRipple(
     transition.ready.then(() => {
       const duration = 1600;
 
-      // Curva cinemática solicitada: empieza y termina rápido, tramo medio lento y suave
-      const ringKeyframes = [
-        { width: '0px', height: '0px', opacity: 1, offset: 0, easing: 'cubic-bezier(0.1, 0.9, 0.2, 1)' },
-        { width: `${endRadius * 2 * 0.42}px`, height: `${endRadius * 2 * 0.42}px`, opacity: 0.95, offset: 0.20, easing: 'cubic-bezier(0.4, 0.0, 0.6, 1)' },
-        { width: `${endRadius * 2 * 0.74}px`, height: `${endRadius * 2 * 0.74}px`, opacity: 0.85, offset: 0.75, easing: 'cubic-bezier(0.2, 0.0, 0.1, 1)' },
-        { width: `${endRadius * 2 + 60}px`, height: `${endRadius * 2 + 60}px`, opacity: 0, offset: 1.0 },
-      ];
-
-      const clipKeyframes = [
-        { clipPath: `circle(0px at ${x}px ${y}px)`, offset: 0, easing: 'cubic-bezier(0.1, 0.9, 0.2, 1)' },
-        { clipPath: `circle(${endRadius * 0.42}px at ${x}px ${y}px)`, offset: 0.20, easing: 'cubic-bezier(0.4, 0.0, 0.6, 1)' },
-        { clipPath: `circle(${endRadius * 0.74}px at ${x}px ${y}px)`, offset: 0.75, easing: 'cubic-bezier(0.2, 0.0, 0.1, 1)' },
-        { clipPath: `circle(${endRadius}px at ${x}px ${y}px)`, offset: 1.0 },
-      ];
-
-      // Aro perimetral visual con verde pistacho canónico y brillo difuso que delimita la onda
-      const ring = document.createElement('div');
-      ring.id = 'synthex-ripple-ring';
-      ring.style.position = 'fixed';
-      ring.style.left = `${x}px`;
-      ring.style.top = `${y}px`;
-      ring.style.width = '0px';
-      ring.style.height = '0px';
-      ring.style.borderRadius = '50%';
-      ring.style.transform = 'translate(-50%, -50%)';
-      ring.style.pointerEvents = 'none';
-      ring.style.zIndex = '999999';
-      ring.style.border = '2.5px solid rgba(204, 245, 134, 0.85)';
-      ring.style.boxShadow = '0 0 20px rgba(204, 245, 134, 0.5), inset 0 0 10px rgba(204, 245, 134, 0.25)';
-      document.body.appendChild(ring);
-
-      const ringAnim = ring.animate(ringKeyframes, { duration });
-      ringAnim.onfinish = () => ring.remove();
-
-      document.documentElement.animate(clipKeyframes, {
-        duration,
-        pseudoElement: '::view-transition-new(root)',
-      });
+      // Expansión radial circular continua a 1.6s: inicio decidido, desarrollo suave y asentamiento orgánico sin saltos
+      document.documentElement.animate(
+        [
+          { clipPath: `circle(0px at ${x}px ${y}px)` },
+          { clipPath: `circle(${endRadius}px at ${x}px ${y}px)` },
+        ],
+        {
+          duration,
+          easing: 'cubic-bezier(0.35, 0, 0.15, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
     });
   }
 }
