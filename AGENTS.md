@@ -159,5 +159,4 @@ brand/landing/
   - Sincronización Estricta con el Preloader: Lenis y todas las animaciones GSAP esperan al evento `synthex:page-ready` (emitido al completarse la metamorfosis del logotipo y descorrerse el telón) para prevenir que los elementos se muevan o se activen antes de tiempo.
   - Corrección de Doble Scroll en Command Palette: Event listener en modal con `{ passive: false }` redirigiendo `e.deltaY` únicamente cuando el cursor interactúa fuera de `resultsContainer`.
   - Autonomía Determinista en Bento: Supresión de botones de simulación táctil manual en la tarjeta de arquitectura local-first; sustitución por telemetría autónoma y validación criptográfica dirigida por scroll.
-
-
+  - Blindaje contra Errores ERESOLVE en CI/CD (Netlify): Inclusión mandatoria de `.npmrc` con `legacy-peer-deps=true` y configuración de `NPM_FLAGS = "--legacy-peer-deps"` en `netlify.toml` `[build.environment]` para neutralizar bloqueos por peer dependencies estrictas en runners de despliegue automatizado.
