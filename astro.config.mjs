@@ -26,4 +26,15 @@ export default defineConfig({
       prefixDefaultLocale: true,
     },
   },
+  vite: {
+    optimizeDeps: {
+      include: [
+        'gsap',
+        'gsap/ScrollTrigger',
+        'gsap/MorphSVGPlugin',
+        'gsap/MotionPathPlugin',
+        'lenis',
+      ],
+    },
+  },
 });
