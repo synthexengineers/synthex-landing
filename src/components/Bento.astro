@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Language } from '../i18n/ui';
+import BareMetalTerminal from './BareMetalTerminal.astro';
 
 interface Props {
   lang: Language;
@@ -25,99 +26,128 @@ const t = useTranslations(lang);
 
   <!-- Retícula Bento Asimétrica de 12 Columnas -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <!-- 1. Tarjeta Focal Radiante en Verde Pistacho (8 Columnas) -->
+    <!-- 1. Tarjeta Focal Radiante en Verde Pistacho (8 Columnas) con Flip Cinemático 3D -->
     <div
       id="paradigma-synthex-card"
-      class="lg:col-span-8 p-8 md:p-10 rounded-3xl bg-brand-pistachio text-brand-charcoal flex flex-col justify-between relative overflow-hidden shadow-2xl transition-all duration-300 group"
+      class="lg:col-span-8 rounded-3xl relative shadow-2xl transition-all duration-300 [perspective:1400px]"
     >
-      <!-- Squircle Dark Brand Icon en Marca de Agua -->
-      <img
-        src="/brand/synthex-icon-squircle-dark.svg"
-        alt="Synthex Isotipo"
-        class="absolute -right-8 -bottom-8 w-64 h-64 opacity-10 pointer-events-none transform rotate-12 transition-transform duration-500 group-hover:scale-105"
-        width="256"
-        height="256"
-      />
-
-      <!-- Fondo Interactivo Reactivo al Cursor: Haz de calibración y retícula milimétrica -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div class="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
+      <!-- Contenedor Flipper 3D -->
+      <div
+        id="paradigma-flipper"
+        class="relative w-full h-full min-h-[520px] transition-transform duration-700 [transform-style:preserve-3d]"
+      >
+        <!-- CARA FRONTAL: Telemetría Paradigma Synthex -->
         <div
-          id="paradigma-cursor-glow"
-          class="absolute -top-32 -left-32 w-64 h-64 rounded-full bg-[#111111]/15 blur-2xl pointer-events-none transition-opacity duration-300 opacity-0"
-        ></div>
-        <div
-          id="paradigma-cursor-reticle"
-          class="absolute -top-6 -left-6 w-12 h-12 border border-[#111111]/30 rounded-full pointer-events-none transition-opacity duration-300 opacity-0 flex items-center justify-center"
+          id="paradigma-front-face"
+          class="w-full h-full p-8 md:p-10 rounded-3xl bg-brand-pistachio text-brand-charcoal flex flex-col justify-between relative overflow-hidden [backface-visibility:hidden] shadow-lg group"
         >
-          <div class="w-1.5 h-1.5 bg-[#111111]/50 rounded-full"></div>
+          <!-- Squircle Dark Brand Icon en Marca de Agua -->
+          <img
+            src="/brand/synthex-icon-squircle-dark.svg"
+            alt="Synthex Isotipo"
+            class="absolute -right-8 -bottom-8 w-64 h-64 opacity-10 pointer-events-none transform rotate-12 transition-transform duration-500 group-hover:scale-105"
+            width="256"
+            height="256"
+          />
+
+          <!-- Fondo Interactivo Reactivo al Cursor: Haz de calibración y retícula milimétrica -->
+          <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <div class="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
+            <div
+              id="paradigma-cursor-glow"
+              class="absolute -top-32 -left-32 w-64 h-64 rounded-full bg-[#111111]/15 blur-2xl pointer-events-none transition-opacity duration-300 opacity-0"
+            ></div>
+            <div
+              id="paradigma-cursor-reticle"
+              class="absolute -top-6 -left-6 w-12 h-12 border border-[#111111]/30 rounded-full pointer-events-none transition-opacity duration-300 opacity-0 flex items-center justify-center"
+            >
+              <div class="w-1.5 h-1.5 bg-[#111111]/50 rounded-full"></div>
+            </div>
+          </div>
+
+          <div class="relative z-10 mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-charcoal text-brand-pistachio text-[11px] font-code font-bold tracking-wider mb-4" data-i18n="bento.card_focal.badge">
+              {t.bento.card_focal.badge}
+            </span>
+            <h3 class="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight text-brand-charcoal max-w-xl leading-tight mb-3" data-i18n="bento.card_focal.title">
+              {t.bento.card_focal.title}
+            </h3>
+            <p class="text-sm md:text-base text-brand-charcoal/80 font-body max-w-lg" data-i18n="bento.card_focal.desc">
+              {t.bento.card_focal.desc}
+            </p>
+          </div>
+
+          <!-- Widget de Telemetría Comparativa con Activador del Entorno Bare-Metal -->
+          <div class="relative z-10 bg-brand-charcoal/90 text-white p-5 md:p-6 rounded-2xl border border-black/10 backdrop-blur-sm">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10 text-xs font-code">
+              <span class="text-brand-lime font-semibold">Telemetría comparativa</span>
+              <button
+                id="trigger-bare-metal"
+                type="button"
+                class="text-white/60 hover:text-brand-lime transition-all duration-300 flex items-center gap-1.5 cursor-pointer font-code text-xs group/bm focus:outline-none focus:ring-1 focus:ring-brand-lime rounded px-1.5 py-0.5"
+                title="Acceder a la consola de depuración y pruebas de entorno bare-metal"
+                aria-label="Acceder al entorno bare-metal"
+              >
+                <span class="group-hover/bm:underline underline-offset-2">Entorno Bare-Metal</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime/60 group-hover/bm:bg-brand-lime transition-colors animate-pulse"></span>
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Métrica: Memoria -->
+              <div>
+                <div class="flex justify-between text-xs font-body mb-1.5">
+                  <span class="text-white/80" data-i18n="bento.card_focal.metrics.memory">{t.bento.card_focal.metrics.memory}</span>
+                  <span class="font-code font-bold text-brand-pistachio">
+                    {t.bento.card_focal.metrics.memory_synthex}
+                    <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.memory_bloat}</span>
+                  </span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
+                  <div class="h-full bg-brand-pistachio rounded-full" style="width: 8%;"></div>
+                  <div class="h-full bg-red-400/40 rounded-full" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <!-- Métrica: Cold-Start -->
+              <div>
+                <div class="flex justify-between text-xs font-body mb-1.5">
+                  <span class="text-white/80" data-i18n="bento.card_focal.metrics.boot">{t.bento.card_focal.metrics.boot}</span>
+                  <span class="font-code font-bold text-brand-lime">
+                    {t.bento.card_focal.metrics.boot_synthex}
+                    <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.boot_bloat}</span>
+                  </span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
+                  <div class="h-full bg-brand-lime rounded-full" style="width: 4%;"></div>
+                  <div class="h-full bg-red-400/40 rounded-full" style="width: 96%;"></div>
+                </div>
+              </div>
+
+              <!-- Métrica: Binario -->
+              <div>
+                <div class="flex justify-between text-xs font-body mb-1.5">
+                  <span class="text-white/80" data-i18n="bento.card_focal.metrics.binary">{t.bento.card_focal.metrics.binary}</span>
+                  <span class="font-code font-bold text-brand-snow">
+                    {t.bento.card_focal.metrics.binary_synthex}
+                    <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.binary_bloat}</span>
+                  </span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
+                  <div class="h-full bg-brand-snow rounded-full" style="width: 5%;"></div>
+                  <div class="h-full bg-red-400/40 rounded-full" style="width: 95%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="relative z-10 mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-brand-charcoal text-brand-pistachio text-[11px] font-code font-bold tracking-wider mb-4" data-i18n="bento.card_focal.badge">
-          {t.bento.card_focal.badge}
-        </span>
-        <h3 class="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight text-brand-charcoal max-w-xl leading-tight mb-3" data-i18n="bento.card_focal.title">
-          {t.bento.card_focal.title}
-        </h3>
-        <p class="text-sm md:text-base text-brand-charcoal/80 font-body max-w-lg" data-i18n="bento.card_focal.desc">
-          {t.bento.card_focal.desc}
-        </p>
-      </div>
-
-      <!-- Widget de Telemetría Comparativa -->
-      <div class="relative z-10 bg-brand-charcoal/90 text-white p-5 md:p-6 rounded-2xl border border-black/10 backdrop-blur-sm">
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10 text-xs font-code">
-          <span class="text-brand-lime font-semibold">Telemetría comparativa</span>
-          <span class="text-white/40">Entorno Bare-Metal</span>
-        </div>
-
-        <div class="space-y-4">
-          <!-- Métrica: Memoria -->
-          <div>
-            <div class="flex justify-between text-xs font-body mb-1.5">
-              <span class="text-white/80" data-i18n="bento.card_focal.metrics.memory">{t.bento.card_focal.metrics.memory}</span>
-              <span class="font-code font-bold text-brand-pistachio">
-                {t.bento.card_focal.metrics.memory_synthex}
-                <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.memory_bloat}</span>
-              </span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
-              <div class="h-full bg-brand-pistachio rounded-full" style="width: 8%;"></div>
-              <div class="h-full bg-red-400/40 rounded-full" style="width: 92%;"></div>
-            </div>
-          </div>
-
-          <!-- Métrica: Cold-Start -->
-          <div>
-            <div class="flex justify-between text-xs font-body mb-1.5">
-              <span class="text-white/80" data-i18n="bento.card_focal.metrics.boot">{t.bento.card_focal.metrics.boot}</span>
-              <span class="font-code font-bold text-brand-lime">
-                {t.bento.card_focal.metrics.boot_synthex}
-                <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.boot_bloat}</span>
-              </span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
-              <div class="h-full bg-brand-lime rounded-full" style="width: 4%;"></div>
-              <div class="h-full bg-red-400/40 rounded-full" style="width: 96%;"></div>
-            </div>
-          </div>
-
-          <!-- Métrica: Binario -->
-          <div>
-            <div class="flex justify-between text-xs font-body mb-1.5">
-              <span class="text-white/80" data-i18n="bento.card_focal.metrics.binary">{t.bento.card_focal.metrics.binary}</span>
-              <span class="font-code font-bold text-brand-snow">
-                {t.bento.card_focal.metrics.binary_synthex}
-                <span class="text-white/40 font-normal">vs {t.bento.card_focal.metrics.binary_bloat}</span>
-              </span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
-              <div class="h-full bg-brand-snow rounded-full" style="width: 5%;"></div>
-              <div class="h-full bg-red-400/40 rounded-full" style="width: 95%;"></div>
-            </div>
-          </div>
+        <!-- CARA TRASERA: Entorno Bare-Metal (Terminal Shell / Nano / Lock-in Breaker) -->
+        <div
+          id="paradigma-back-face"
+          class="absolute inset-0 w-full h-full rounded-3xl bg-[#111311] border border-brand-lime/30 text-white overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] shadow-2xl flex flex-col pointer-events-none"
+        >
+          <BareMetalTerminal />
         </div>
       </div>
     </div>
@@ -398,9 +428,59 @@ const t = useTranslations(lang);
       }, 0.7);
   }
 
-  // Haz de luz y retículo reactivo al ratón en el Paradigma Synthex
+  // Flip Cinemático 3D entre Telemetría y Entorno Bare-Metal
+  function initBareMetalFlip() {
+    const flipper = document.getElementById('paradigma-flipper');
+    const trigger = document.getElementById('trigger-bare-metal');
+    const frontFace = document.getElementById('paradigma-front-face');
+    const backFace = document.getElementById('paradigma-back-face');
+
+    if (!flipper || !trigger || !frontFace || !backFace) return;
+
+    let isFlipped = false;
+
+    const flipToTerminal = () => {
+      if (isFlipped) return;
+      isFlipped = true;
+
+      gsap.to(flipper, {
+        rotateY: 180,
+        duration: 0.7,
+        ease: 'power3.inOut',
+        onStart: () => {
+          frontFace.style.pointerEvents = 'none';
+        },
+        onComplete: () => {
+          backFace.style.pointerEvents = 'auto';
+          window.dispatchEvent(new CustomEvent('synthex:open-bare-metal'));
+        },
+      });
+    };
+
+    const flipToBento = () => {
+      if (!isFlipped) return;
+      isFlipped = false;
+
+      gsap.to(flipper, {
+        rotateY: 0,
+        duration: 0.7,
+        ease: 'power3.inOut',
+        onStart: () => {
+          backFace.style.pointerEvents = 'none';
+        },
+        onComplete: () => {
+          frontFace.style.pointerEvents = 'auto';
+        },
+      });
+    };
+
+    trigger.addEventListener('click', flipToTerminal);
+    window.addEventListener('synthex:close-bare-metal', flipToBento);
+  }
+
+  // Haz de luz y retículo reactivo al ratón en la cara frontal del Paradigma Synthex
   function initParadigmaFollower() {
-    const card = document.getElementById('paradigma-synthex-card');
+    const card = document.getElementById('paradigma-front-face');
     const glow = document.getElementById('paradigma-cursor-glow');
     const reticle = document.getElementById('paradigma-cursor-reticle');
 
@@ -436,6 +516,7 @@ const t = useTranslations(lang);
   function startBento() {
     initPipelineScrollAnimation();
     initParadigmaFollower();
+    initBareMetalFlip();
     ScrollTrigger.refresh();
   }
 

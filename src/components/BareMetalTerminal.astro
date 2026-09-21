@@ -1,0 +1,623 @@
+---
+// BareMetalTerminal.astro - Shell Virtual, GNU Nano y Minijuego Lock-in Breaker
+---
+
+<div id="bare-metal-workspace" class="relative w-full h-full flex flex-col bg-[#111311] text-white font-code select-none overflow-hidden rounded-3xl">
+  <!-- Barra Superior Unificada de Ventana Bare-Metal -->
+  <div class="h-11 px-4 bg-[#161916] border-b border-white/10 flex items-center justify-between shrink-0">
+    <div class="flex items-center gap-2">
+      <!-- Botones de Control de Ventana (Estilo Unix) -->
+      <button
+        id="bm-btn-close"
+        type="button"
+        class="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-500 border border-red-600/50 transition-colors cursor-pointer"
+        title="Cerrar y volver a Bento (ESC)"
+        aria-label="Cerrar entorno bare-metal"
+      ></button>
+      <span class="w-3 h-3 rounded-full bg-yellow-500/80 border border-yellow-600/50 opacity-60"></span>
+      <span class="w-3 h-3 rounded-full bg-green-500/80 border border-green-600/50 opacity-60"></span>
+
+      <!-- Título de la Sesión Activa -->
+      <span id="bm-window-title" class="ml-2 text-xs font-semibold text-white/80 tracking-wide flex items-center gap-2">
+        <span>synthex@bare-metal:~</span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-3 text-xs">
+      <!-- Indicador de Latencia Bare-Metal -->
+      <div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-brand-lime/10 border border-brand-lime/30 text-brand-lime text-[11px] font-bold">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-lime animate-pulse"></span>
+        <span>0.0 ms</span>
+      </div>
+
+      <!-- Botón Salir visible -->
+      <button
+        id="bm-btn-exit"
+        type="button"
+        class="text-white/40 hover:text-white transition-colors text-xs font-code cursor-pointer flex items-center gap-1"
+      >
+        <span>[ ✕ Salir ]</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ESTADO 1: PSEUDO-TERMINAL SHELL -->
+  <div id="bm-view-shell" class="flex-1 flex flex-col p-4 overflow-hidden relative">
+    <!-- Buffer de Salida de Líneas Históricas -->
+    <div
+      id="bm-shell-history"
+      class="flex-1 overflow-y-auto space-y-1 text-xs text-white/90 font-code pr-2 scrollbar-thin scrollbar-thumb-white/20"
+      tabindex="0"
+      role="log"
+      aria-live="polite"
+    >
+      <!-- Mensaje Inicial del Kernel -->
+      <div class="text-white/40 mb-2 leading-relaxed">
+        Synthex Bare-Metal OS v1.0.4 (x86_64-baremetal)<br />
+        Escribe <span class="text-brand-lime font-bold">help</span> para consultar los comandos disponibles o <span class="text-brand-pistachio font-bold">break</span> para arrancar el purgador.
+      </div>
+    </div>
+
+    <!-- Línea Activa de Prompt -->
+    <div class="mt-2 pt-2 border-t border-white/5 flex items-center gap-2 text-xs shrink-0">
+      <span id="bm-shell-prompt" class="text-brand-lime font-bold shrink-0">synthex@bare-metal:~$ </span>
+      <div class="relative flex-1 flex items-center">
+        <input
+          id="bm-shell-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          class="w-full bg-transparent text-white font-code text-xs outline-none border-none p-0 focus:ring-0"
+          aria-label="Línea de comandos de la terminal bare-metal"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTADO 2: MINI-EDITOR GNU NANO -->
+  <div id="bm-view-nano" class="hidden flex-1 flex-col bg-[#121412] text-xs font-code overflow-hidden relative">
+    <!-- Barra Superior de Nano -->
+    <div class="h-7 px-3 bg-brand-slate border-b border-white/10 flex items-center justify-between text-[11px] text-white/90 shrink-0">
+      <span class="font-bold text-brand-lime">GNU nano 2.9.3</span>
+      <span class="text-white/70">Fichero: <strong class="text-white">/bin/break</strong></span>
+      <div class="flex items-center gap-2">
+        <button
+          id="nano-btn-save-top"
+          type="button"
+          class="px-2 py-0.5 rounded bg-brand-lime/20 hover:bg-brand-lime/30 text-brand-lime font-bold transition-colors cursor-pointer border border-brand-lime/40"
+        >
+          ^O Guardar
+        </button>
+        <button
+          id="nano-btn-exit-top"
+          type="button"
+          class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white font-bold transition-colors cursor-pointer border border-white/20"
+        >
+          ^X Salir
+        </button>
+      </div>
+    </div>
+
+    <!-- Área de Edición de Texto -->
+    <div class="flex-1 p-3 overflow-hidden relative flex flex-col">
+      <textarea
+        id="nano-textarea"
+        spellcheck="false"
+        class="w-full flex-1 bg-transparent text-brand-pistachio font-code text-xs leading-relaxed outline-none border-none resize-none p-0 focus:ring-0"
+      ></textarea>
+      <div id="nano-status-msg" class="text-[11px] text-brand-lime font-bold py-1 hidden"></div>
+    </div>
+
+    <!-- Barra Inferior de Atajos Nano -->
+    <div class="p-2 bg-[#161916] border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-1 text-[10px] text-white/70 shrink-0">
+      <div><span class="text-brand-lime font-bold">^O</span> Guardar</div>
+      <div><span class="text-brand-lime font-bold">^R</span> Leer Fich.</div>
+      <div><span class="text-brand-lime font-bold">^W</span> Dónde está</div>
+      <div><span class="text-brand-lime font-bold">^K</span> Cortar</div>
+      <div><span class="text-brand-lime font-bold">^X</span> Salir</div>
+      <div><span class="text-brand-lime font-bold">^J</span> Justificar</div>
+      <div><span class="text-brand-lime font-bold">^C</span> Posición</div>
+      <div><span class="text-brand-lime font-bold">^T</span> Ortografía</div>
+    </div>
+  </div>
+
+  <!-- ESTADO 3: MINIJUEGO ARCADE LOCK-IN BREAKER (CANVAS 2D) -->
+  <div id="bm-view-game" class="hidden flex-1 flex-col relative overflow-hidden bg-[#0D0F0D]">
+    <!-- HUD Superior de Puntuación -->
+    <div class="h-9 px-4 bg-[#141714] border-b border-white/10 flex items-center justify-between text-xs font-code shrink-0">
+      <div class="flex items-center gap-4">
+        <div><span class="text-white/40">SCORE:</span> <span id="hud-score" class="text-brand-lime font-bold">000000</span></div>
+        <div class="hidden sm:block"><span class="text-white/40">HIGH:</span> <span id="hud-high" class="text-brand-pistachio font-bold">000000</span></div>
+        <div><span class="text-white/40">COMBO:</span> <span id="hud-combo" class="text-white font-bold">x1</span></div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div><span class="text-white/40">BALLS:</span> <span id="hud-balls" class="text-brand-lime font-bold">1</span></div>
+        <div><span class="text-white/40">CORES:</span> <span id="hud-lives" class="text-red-400 font-bold">◆ ◆ ◆</span></div>
+        <button
+          id="btn-quit-game"
+          type="button"
+          class="text-white/40 hover:text-white transition-colors cursor-pointer text-[11px]"
+        >
+          [ ESC ]
+        </button>
+      </div>
+    </div>
+
+    <!-- Lienzo Canvas 2D -->
+    <div class="flex-1 relative w-full h-full">
+      <canvas id="lockin-breaker-canvas" class="w-full h-full block cursor-none touch-none"></canvas>
+
+      <!-- Overlay Retro: Kernel Panic / Game Over -->
+      <div
+        id="kernel-panic-modal"
+        class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20"
+      >
+        <div class="p-6 rounded-2xl bg-[#171917] border border-red-500/40 max-w-sm w-full shadow-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold mb-3">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+            <span id="panic-title">KERNEL PANIC: MEMORY PURGED</span>
+          </div>
+          <p id="panic-desc" class="text-xs text-white/70 mb-4 leading-relaxed">
+            Se agotaron las esferas cuánticas. El proceso de purga ha concluido.
+          </p>
+          <div class="p-3 rounded-xl bg-black/60 border border-white/10 mb-5 flex justify-between text-xs">
+            <span class="text-white/50">Puntuación:</span>
+            <span id="panic-final-score" class="font-bold text-brand-lime">0 pts</span>
+          </div>
+          <div class="flex gap-2">
+            <button
+              id="btn-panic-restart"
+              type="button"
+              class="flex-1 py-2 px-3 rounded-xl bg-brand-lime text-brand-charcoal font-bold text-xs hover:bg-brand-pistachio transition-colors cursor-pointer"
+            >
+              [ Espacio ] Reintentar
+            </button>
+            <button
+              id="btn-panic-terminal"
+              type="button"
+              class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors cursor-pointer"
+            >
+              Terminal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { SynthexShell, escapeHtml } from '../easter-egg/shell';
+  import { parseInitialBalls } from '../easter-egg/vfs';
+  import { GameEngine } from '../easter-egg/game-engine';
+
+  // Inicializar componentes del workspace
+  const shell = new SynthexShell();
+  const vfs = shell.getVfs();
+
+  // Elementos del DOM
+  const viewShell = document.getElementById('bm-view-shell');
+  const viewNano = document.getElementById('bm-view-nano');
+  const viewGame = document.getElementById('bm-view-game');
+
+  const shellHistory = document.getElementById('bm-shell-history');
+  const shellPrompt = document.getElementById('bm-shell-prompt');
+  const shellInput = document.getElementById('bm-shell-input') as HTMLInputElement | null;
+  const windowTitle = document.getElementById('bm-window-title');
+
+  const nanoTextarea = document.getElementById('nano-textarea') as HTMLTextAreaElement | null;
+  const nanoStatusMsg = document.getElementById('nano-status-msg');
+  const nanoBtnSaveTop = document.getElementById('nano-btn-save-top');
+  const nanoBtnExitTop = document.getElementById('nano-btn-exit-top');
+
+  const canvas = document.getElementById('lockin-breaker-canvas') as HTMLCanvasElement | null;
+  const hudScore = document.getElementById('hud-score');
+  const hudHigh = document.getElementById('hud-high');
+  const hudCombo = document.getElementById('hud-combo');
+  const hudBalls = document.getElementById('hud-balls');
+  const hudLives = document.getElementById('hud-lives');
+  const btnQuitGame = document.getElementById('btn-quit-game');
+
+  const panicModal = document.getElementById('kernel-panic-modal');
+  const panicFinalScore = document.getElementById('panic-final-score');
+  const btnPanicRestart = document.getElementById('btn-panic-restart');
+  const btnPanicTerminal = document.getElementById('btn-panic-terminal');
+
+  const btnClose = document.getElementById('bm-btn-close');
+  const btnExit = document.getElementById('bm-btn-exit');
+
+  // Historial de comandos tecleados en la sesión (navegación con Flecha Arriba / Abajo)
+  const commandHistory: string[] = [];
+  let historyIndex = -1;
+
+  // Estado activo
+  let currentView: 'SHELL' | 'NANO' | 'GAME' = 'SHELL';
+  let gameEngine: GameEngine | null = null;
+  let gameAnimFrame = 0;
+  let lastFrameTime = 0;
+
+  // Récord persistente
+  function getHighScore(): number {
+    const raw = localStorage.getItem('synthex_breaker_record');
+    return raw ? parseInt(raw, 10) || 0 : 0;
+  }
+
+  function saveHighScore(score: number) {
+    const prev = getHighScore();
+    if (score > prev) {
+      localStorage.setItem('synthex_breaker_record', String(score));
+    }
+  }
+
+  // Despachar evento para cerrar y volver a Bento
+  function emitCloseEvent() {
+    window.dispatchEvent(new CustomEvent('synthex:close-bare-metal'));
+  }
+
+  if (btnClose) btnClose.addEventListener('click', emitCloseEvent);
+  if (btnExit) btnExit.addEventListener('click', emitCloseEvent);
+
+  // Conmutador de vistas
+  function switchView(view: 'SHELL' | 'NANO' | 'GAME') {
+    currentView = view;
+    if (viewShell) viewShell.classList.toggle('hidden', view !== 'SHELL');
+    if (viewShell) viewShell.classList.toggle('flex', view === 'SHELL');
+    if (viewNano) viewNano.classList.toggle('hidden', view !== 'NANO');
+    if (viewNano) viewNano.classList.toggle('flex', view === 'NANO');
+    if (viewGame) viewGame.classList.toggle('hidden', view !== 'GAME');
+    if (viewGame) viewGame.classList.toggle('flex', view === 'GAME');
+
+    if (view === 'SHELL') {
+      if (windowTitle) windowTitle.textContent = `${shell.getUser()}@bare-metal:~`;
+      if (shellInput) {
+        shellInput.focus();
+        shellInput.type = 'text';
+      }
+    } else if (view === 'NANO') {
+      if (windowTitle) windowTitle.textContent = `nano /bin/break`;
+      if (nanoTextarea) {
+        const fileRes = vfs.readFile('/bin/break', shell.getUser());
+        nanoTextarea.value = fileRes.content || '';
+        nanoTextarea.focus();
+      }
+    } else if (view === 'GAME') {
+      if (windowTitle) windowTitle.textContent = `Lock-in Breaker [60/120 FPS]`;
+      startGame();
+    }
+  }
+
+  // Renderizar historial de shell
+  function renderHistory() {
+    if (!shellHistory) return;
+    const lines = shell.getHistoryLines();
+    shellHistory.innerHTML = lines
+      .map((line) => {
+        const escaped = escapeHtml(line);
+        // Resaltar prompt
+        if (escaped.startsWith('synthex@bare-metal:~$') || escaped.startsWith('root@bare-metal:~#')) {
+          return `<div class="text-brand-lime font-bold">${escaped}</div>`;
+        }
+        if (escaped.includes('[SIGKILL]') || escaped.includes('0.0%')) {
+          return `<div class="text-brand-pistachio font-semibold">${escaped}</div>`;
+        }
+        if (escaped.includes('Error:') || escaped.includes('EPERM') || escaped.includes('incorrect')) {
+          return `<div class="text-red-400 font-semibold">${escaped}</div>`;
+        }
+        return `<div>${escaped}</div>`;
+      })
+      .join('');
+
+    shellHistory.scrollTop = shellHistory.scrollHeight;
+    if (shellPrompt) shellPrompt.textContent = shell.getPrompt();
+  }
+
+  // Ejecución de comandos desde el input
+  if (shellInput) {
+    shellInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = shellInput.value;
+        shellInput.value = '';
+
+        if (cmd.trim()) {
+          commandHistory.push(cmd);
+          historyIndex = commandHistory.length;
+        }
+
+        const res = shell.execute(cmd);
+
+        if (res.requestPassword) {
+          shellInput.type = 'password';
+          if (shellPrompt) shellPrompt.textContent = '[sudo] password: ';
+        } else {
+          shellInput.type = 'text';
+        }
+
+        renderHistory();
+
+        if (res.action === 'CLEAR') {
+          renderHistory();
+        } else if (res.action === 'OPEN_NANO') {
+          switchView('NANO');
+        } else if (res.action === 'START_GAME') {
+          switchView('GAME');
+        } else if (res.action === 'EXIT') {
+          emitCloseEvent();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (historyIndex > 0) {
+          historyIndex--;
+          shellInput.value = commandHistory[historyIndex];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (historyIndex < commandHistory.length - 1) {
+          historyIndex++;
+          shellInput.value = commandHistory[historyIndex];
+        } else {
+          historyIndex = commandHistory.length;
+          shellInput.value = '';
+        }
+      }
+    });
+  }
+
+  // --- LÓGICA DEL EDITOR NANO ---
+  function saveNanoFile() {
+    if (!nanoTextarea) return;
+    const content = nanoTextarea.value;
+    const writeRes = vfs.writeFile('/bin/break', content, shell.getUser());
+
+    if (nanoStatusMsg) {
+      nanoStatusMsg.classList.remove('hidden');
+      if (writeRes.success) {
+        const lineCount = content.split('\n').length;
+        nanoStatusMsg.textContent = `[ ${lineCount} líneas escritas en /bin/break ]`;
+        nanoStatusMsg.className = 'text-[11px] text-brand-lime font-bold py-1';
+      } else {
+        nanoStatusMsg.textContent = writeRes.error || '[ Error al escribir archivo ]';
+        nanoStatusMsg.className = 'text-[11px] text-red-400 font-bold py-1';
+      }
+      setTimeout(() => {
+        nanoStatusMsg.classList.add('hidden');
+      }, 3000);
+    }
+  }
+
+  function exitNano() {
+    switchView('SHELL');
+  }
+
+  if (nanoBtnSaveTop) nanoBtnSaveTop.addEventListener('click', saveNanoFile);
+  if (nanoBtnExitTop) nanoBtnExitTop.addEventListener('click', exitNano);
+
+  if (nanoTextarea) {
+    nanoTextarea.addEventListener('keydown', (e) => {
+      // Ctrl+O / Cmd+O: Guardar
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'o' || e.key === 'O')) {
+        e.preventDefault();
+        saveNanoFile();
+      }
+      // Ctrl+X / Cmd+X: Salir
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'x' || e.key === 'X')) {
+        e.preventDefault();
+        exitNano();
+      }
+      // Permitir tabulación dentro del textarea
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = nanoTextarea.selectionStart;
+        const end = nanoTextarea.selectionEnd;
+        nanoTextarea.value = nanoTextarea.value.substring(0, start) + '  ' + nanoTextarea.value.substring(end);
+        nanoTextarea.selectionStart = nanoTextarea.selectionEnd = start + 2;
+      }
+    });
+  }
+
+  // --- LÓGICA DEL MOTOR ARCADE 2D ---
+  function startGame() {
+    if (!canvas) return;
+
+    // Obtener configuración de /bin/break
+    const breakFile = vfs.readFile('/bin/break', shell.getUser());
+    const initialBalls = parseInitialBalls(breakFile.content || '');
+
+    // Ajustar dimensiones del Canvas al contenedor real
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = (rect.width || 640) * dpr;
+    canvas.height = (rect.height || 420) * dpr;
+
+    gameEngine = new GameEngine({
+      width: canvas.width,
+      height: canvas.height,
+      initialBalls,
+    });
+
+    if (hudHigh) hudHigh.textContent = String(getHighScore()).padStart(6, '0');
+    if (panicModal) panicModal.classList.add('hidden');
+
+    cancelAnimationFrame(gameAnimFrame);
+    lastFrameTime = performance.now();
+    gameLoop(lastFrameTime);
+  }
+
+  function gameLoop(now: number) {
+    if (!gameEngine || !canvas) return;
+    const deltaMs = Math.min(now - lastFrameTime, 32); // Limitar a max 30 FPS delta
+    lastFrameTime = now;
+
+    gameEngine.updatePhysics(deltaMs);
+    renderGame(canvas, gameEngine);
+    updateHud(gameEngine);
+
+    if (gameEngine.isGameOver) {
+      saveHighScore(gameEngine.score);
+      if (panicModal) {
+        panicModal.classList.remove('hidden');
+        if (panicFinalScore) panicFinalScore.textContent = `${gameEngine.score} pts`;
+      }
+      return;
+    }
+
+    gameAnimFrame = requestAnimationFrame(gameLoop);
+  }
+
+  function updateHud(engine: GameEngine) {
+    if (hudScore) hudScore.textContent = String(engine.score).padStart(6, '0');
+    if (hudCombo) hudCombo.textContent = `x${engine.combo}`;
+    if (hudBalls) hudBalls.textContent = String(engine.balls.length);
+    if (hudLives) {
+      const cores = engine.lives;
+      hudLives.textContent = Array.from({ length: Math.max(0, cores) }, () => '◆').join(' ') || 'NINGUNO';
+    }
+  }
+
+  function renderGame(c: HTMLCanvasElement, engine: GameEngine) {
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+
+    // Limpiar pantalla con fondo carbón profundo
+    ctx.fillStyle = '#0D0F0D';
+    ctx.fillRect(0, 0, engine.width, engine.height);
+
+    // Retícula de fondo sutil
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+    ctx.lineWidth = 1;
+    const gridSpacing = 32;
+    for (let x = 0; x < engine.width; x += gridSpacing) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, engine.height);
+      ctx.stroke();
+    }
+    for (let y = 0; y < engine.height; y += gridSpacing) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(engine.width, y);
+      ctx.stroke();
+    }
+
+    // Dibujar Bloques
+    for (const b of engine.bricks) {
+      if (b.destroyed) continue;
+
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.roundRect(b.x, b.y, b.width, b.height, 4);
+      ctx.fill();
+
+      // Etiqueta de bloque
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.font = 'bold 9px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(b.label, b.x + b.width / 2, b.y + b.height / 2);
+    }
+
+    // Dibujar Power-ups
+    for (const p of engine.powerups) {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.roundRect(p.x, p.y, p.width, p.height, 4);
+      ctx.fill();
+
+      ctx.fillStyle = '#111111';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(p.type, p.x + p.width / 2, p.y + p.height / 2);
+    }
+
+    // Dibujar Lásers
+    ctx.fillStyle = '#F43F5E';
+    for (const l of engine.lasers) {
+      ctx.fillRect(l.x - 1.5, l.y, 3, 10);
+    }
+
+    // Dibujar Pala (Pistacho / Lima con resplandor)
+    ctx.fillStyle = '#CCF586';
+    ctx.shadowColor = 'rgba(204, 245, 134, 0.4)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.roundRect(engine.paddle.x, engine.paddle.y, engine.paddle.width, engine.paddle.height, 6);
+    ctx.fill();
+    ctx.shadowBlur = 0; // Reset
+
+    // Dibujar Bolas Cuánticas
+    for (const ball of engine.balls) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(204, 245, 134, 0.8)';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  // Controles de Pala por Ratón y Táctil
+  if (canvas) {
+    const handleMove = (clientX: number) => {
+      if (!gameEngine || !canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const localX = (clientX - rect.left) * scaleX;
+      gameEngine.setPaddleX(localX);
+    };
+
+    canvas.addEventListener('mousemove', (e) => handleMove(e.clientX));
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        handleMove(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('click', () => {
+      if (gameEngine) gameEngine.shootLaser();
+    });
+  }
+
+  // Atajos de Teclado Globales para el Minijuego y Salida
+  window.addEventListener('keydown', (e) => {
+    if (currentView === 'GAME' && gameEngine) {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        gameEngine.paddle.x = Math.max(0, gameEngine.paddle.x - 24);
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        gameEngine.paddle.x = Math.min(gameEngine.width - gameEngine.paddle.width, gameEngine.paddle.x + 24);
+      } else if (e.key === ' ') {
+        if (gameEngine.isGameOver) {
+          startGame();
+        } else {
+          gameEngine.shootLaser();
+        }
+      } else if (e.key === 'Escape') {
+        switchView('SHELL');
+      }
+    } else if (e.key === 'Escape') {
+      emitCloseEvent();
+    }
+  });
+
+  if (btnQuitGame) {
+    btnQuitGame.addEventListener('click', () => switchView('SHELL'));
+  }
+
+  if (btnPanicRestart) {
+    btnPanicRestart.addEventListener('click', startGame);
+  }
+
+  if (btnPanicTerminal) {
+    btnPanicTerminal.addEventListener('click', () => switchView('SHELL'));
+  }
+
+  // Manejador cuando la tarjeta se voltea desde Bento
+  window.addEventListener('synthex:open-bare-metal', () => {
+    switchView('SHELL');
+    setTimeout(() => {
+      if (shellInput) shellInput.focus();
+    }, 300);
+  });
+</script>
