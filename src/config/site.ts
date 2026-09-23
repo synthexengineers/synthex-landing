@@ -4,7 +4,10 @@
  */
 
 export const SITE_CONFIG = {
+  /** Nombre visual y marca comercial limpia (empleado en UI, navbar, hero, footer) */
   name: 'Synthex',
+  /** Nombre corporativo e institucional (LinkedIn, entidades y registro) */
+  corporateName: 'Synthex Engineers',
   tagline: 'Estudio de ingeniería de software y sistemas deterministas',
   description: 'Estudio de software y tecnología de alta precisión, sistemas deterministas y soberanía técnica.',
   url: 'https://synthex-engineers.netlify.app',

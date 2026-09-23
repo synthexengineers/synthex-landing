@@ -32,8 +32,8 @@
 ---
 
 ## 3. Comandos de Flujo de Trabajo y Despliegue
-- **Control de Versiones (Git & GitHub):** Repositorio local inicializado en `brand/landing/` (`git init -b main`) con commits atómicos por fase, listo para conectar al repositorio GitHub `synthex-landing`.
-- **Despliegue Continuo (Netlify):** Configurado vía `netlify.toml` con `publish = "dist"`, `command = "npm run build"`, cabeceras de seguridad bancarias y caché inmutable.
+- **Control de Versiones (Git & GitHub):** Repositorio local inicializado en `brand/landing/` (`git init -b main`) con commits atómicos por fase, conectado al repositorio GitHub `synthex-engineers`.
+- **Despliegue Continuo (Netlify):** Configurado vía `netlify.toml` con `publish = "dist"`, `command = "npm run build"`, cabeceras de seguridad bancarias y caché inmutable en `https://synthex-engineers.netlify.app/`.
 - **Instalación de Dependencias:** `npm install`.
 - **Servidor de Desarrollo Local:** `npm run dev` (ejecuta Astro en `http://localhost:4321`).
 - **Auditoría de Tipos y Linters:** `npm run check`.
@@ -46,7 +46,7 @@
 ```
 brand/landing/
 ├── .gitignore              # Ignora node_modules, dist, .astro, .env*
-├── netlify.toml            # Configuración de despliegue Netlify (synthex-landing) y cabeceras de seguridad
+├── netlify.toml            # Configuración de despliegue Netlify (synthex-engineers) y cabeceras de seguridad
 ├── public/                 # Favicons oficiales, robots.txt, webmanifest y fuentes
 │   ├── brand/              # Vectores maestros e isotipos copiados de brand/01-identity/
 │   │   ├── synthex-icon-pure.svg
