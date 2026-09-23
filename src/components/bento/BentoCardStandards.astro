@@ -1,0 +1,159 @@
+---
+import { useTranslations, type Language } from "../../i18n/ui";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!-- 4. Tarjeta Estándares que Seguimos (6 Columnas) -->
+<div
+  class="lg:col-span-6 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card"
+>
+  <div>
+    <div class="flex items-center justify-between mb-4">
+      <span
+        class="text-xs md:text-sm font-code font-semibold text-brand-pistachio tracking-wider"
+        data-i18n="bento.card_standards.badge"
+      >
+        {t.bento.card_standards.badge}
+      </span>
+      <span class="text-xs md:text-sm font-code text-white/50"
+        >Certificación Técnica</span
+      >
+    </div>
+    <h3
+      class="text-xl md:text-2xl font-display font-bold text-white mb-2"
+      data-i18n="bento.card_standards.title"
+    >
+      {t.bento.card_standards.title}
+    </h3>
+    <p
+      class="text-sm md:text-base text-white/70 font-body mb-6"
+      data-i18n="bento.card_standards.desc"
+    >
+      {t.bento.card_standards.desc}
+    </p>
+
+    <!-- Cuadrícula 2x2 de Estándares Formales -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <!-- Estándar 1: ISO 25010 -->
+      <div
+        class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5 hover:border-brand-pistachio/30 transition-colors"
+      >
+        <span
+          class="inline-block px-2.5 py-0.5 rounded bg-brand-pistachio/10 text-brand-pistachio text-xs font-code font-bold border border-brand-pistachio/20 mb-1"
+          data-i18n="bento.card_standards.s1_code"
+        >
+          {t.bento.card_standards.s1_code}
+        </span>
+        <h4
+          class="text-sm md:text-base font-display font-bold text-white"
+          data-i18n="bento.card_standards.s1_title"
+        >
+          {t.bento.card_standards.s1_title}
+        </h4>
+        <p
+          class="text-xs md:text-sm text-white/70 font-body leading-relaxed"
+          data-i18n="bento.card_standards.s1_desc"
+        >
+          {t.bento.card_standards.s1_desc}
+        </p>
+      </div>
+
+      <!-- Estándar 2: ISO 27001 -->
+      <div
+        class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5 hover:border-brand-snow/30 transition-colors"
+      >
+        <span
+          class="inline-block px-2.5 py-0.5 rounded bg-brand-snow/10 text-brand-pistachio text-xs font-code font-bold border border-brand-snow/20 mb-1"
+          data-i18n="bento.card_standards.s2_code"
+        >
+          {t.bento.card_standards.s2_code}
+        </span>
+        <h4
+          class="text-sm md:text-base font-display font-bold text-white"
+          data-i18n="bento.card_standards.s2_title"
+        >
+          {t.bento.card_standards.s2_title}
+        </h4>
+        <p
+          class="text-xs md:text-sm text-white/70 font-body leading-relaxed"
+          data-i18n="bento.card_standards.s2_desc"
+        >
+          {t.bento.card_standards.s2_desc}
+        </p>
+      </div>
+
+      <!-- Estándar 3: ISO 29119 -->
+      <div
+        class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5 hover:border-brand-pistachio/30 transition-colors"
+      >
+        <span
+          class="inline-block px-2.5 py-0.5 rounded bg-brand-pistachio/10 text-brand-pistachio text-xs font-code font-bold border border-brand-pistachio/20 mb-1"
+          data-i18n="bento.card_standards.s3_code"
+        >
+          {t.bento.card_standards.s3_code}
+        </span>
+        <h4
+          class="text-sm md:text-base font-display font-bold text-white"
+          data-i18n="bento.card_standards.s3_title"
+        >
+          {t.bento.card_standards.s3_title}
+        </h4>
+        <p
+          class="text-xs md:text-sm text-white/70 font-body leading-relaxed"
+          data-i18n="bento.card_standards.s3_desc"
+        >
+          {t.bento.card_standards.s3_desc}
+        </p>
+      </div>
+
+      <!-- Estándar 4: Clean Architecture -->
+      <div
+        class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5 hover:border-brand-snow/30 transition-colors"
+      >
+        <span
+          class="inline-block px-2.5 py-0.5 rounded bg-brand-snow/10 text-brand-pistachio text-xs font-code font-bold border border-brand-snow/20 mb-1"
+          data-i18n="bento.card_standards.s4_code"
+        >
+          {t.bento.card_standards.s4_code}
+        </span>
+        <h4
+          class="text-sm md:text-base font-display font-bold text-white"
+          data-i18n="bento.card_standards.s4_title"
+        >
+          {t.bento.card_standards.s4_title}
+        </h4>
+        <p
+          class="text-xs md:text-sm text-white/70 font-body leading-relaxed"
+          data-i18n="bento.card_standards.s4_desc"
+        >
+          {t.bento.card_standards.s4_desc}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de la Tarjeta -->
+  <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2.5">
+    <svg
+      class="w-4 h-4 text-brand-pistachio shrink-0"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+    </svg>
+    <span class="font-body text-xs md:text-sm text-white/80">
+      Metodología sistemática de ingeniería y calidad continua.
+    </span>
+  </div>
+</div>

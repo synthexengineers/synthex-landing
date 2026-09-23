@@ -1,0 +1,121 @@
+---
+import { useTranslations, type Language } from "../../i18n/ui";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!-- 3. Tarjeta Principios de Ingeniería (6 Columnas) -->
+<div
+  id="engineering-principles-card"
+  class="lg:col-span-6 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card relative overflow-hidden group"
+>
+  <div>
+    <div class="flex items-center justify-between mb-4">
+      <span
+        class="text-xs md:text-sm font-code font-semibold text-brand-pistachio tracking-wider"
+        data-i18n="bento.card_engineering.badge"
+      >
+        {t.bento.card_engineering.badge}
+      </span>
+      <span
+        class="text-xs md:text-sm font-code text-brand-pistachio/90 bg-brand-pistachio/10 px-3 py-0.5 rounded-full border border-brand-pistachio/20"
+      >
+        3 Pilares
+      </span>
+    </div>
+    <h3
+      class="text-xl md:text-2xl font-display font-bold text-white mb-2"
+      data-i18n="bento.card_engineering.title"
+    >
+      {t.bento.card_engineering.title}
+    </h3>
+    <p
+      class="text-sm md:text-base text-white/70 font-body mb-6"
+      data-i18n="bento.card_engineering.desc"
+    >
+      {t.bento.card_engineering.desc}
+    </p>
+
+    <!-- 3 Pilares Fundamentales -->
+    <div class="space-y-3.5">
+      <!-- Pilar 1: Ingeniería -->
+      <div
+        class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5 hover:border-brand-pistachio/30 transition-colors"
+      >
+        <h4
+          class="text-base font-display font-bold text-brand-pistachio"
+          data-i18n="bento.card_engineering.p1_title"
+        >
+          {t.bento.card_engineering.p1_title}
+        </h4>
+        <p
+          class="text-xs md:text-sm text-white/70 font-body leading-relaxed"
+          data-i18n="bento.card_engineering.p1_desc"
+        >
+          {t.bento.card_engineering.p1_desc}
+        </p>
+      </div>
+
+      <!-- Pilar 2: Limpieza -->
+      <div
+        class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5 hover:border-brand-snow/30 transition-colors"
+      >
+        <h4
+          class="text-base font-display font-bold text-brand-pistachio"
+          data-i18n="bento.card_engineering.p2_title"
+        >
+          {t.bento.card_engineering.p2_title}
+        </h4>
+        <p
+          class="text-xs md:text-sm text-white/70 font-body leading-relaxed"
+          data-i18n="bento.card_engineering.p2_desc"
+        >
+          {t.bento.card_engineering.p2_desc}
+        </p>
+      </div>
+
+      <!-- Pilar 3: Seguridad y Calidad -->
+      <div
+        class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5 hover:border-brand-pistachio/30 transition-colors"
+      >
+        <h4
+          class="text-base font-display font-bold text-brand-pistachio"
+          data-i18n="bento.card_engineering.p3_title"
+        >
+          {t.bento.card_engineering.p3_title}
+        </h4>
+        <p
+          class="text-xs md:text-sm text-white/70 font-body leading-relaxed"
+          data-i18n="bento.card_engineering.p3_desc"
+        >
+          {t.bento.card_engineering.p3_desc}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de la Tarjeta -->
+  <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2.5">
+    <svg
+      class="w-4 h-4 text-brand-pistachio shrink-0"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+      ></path>
+    </svg>
+    <span class="font-body text-xs md:text-sm text-white/80">
+      Arquitectura concebida para resistir el paso del tiempo.
+    </span>
+  </div>
+</div>
