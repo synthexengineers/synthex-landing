@@ -1,0 +1,88 @@
+---
+import { useTranslations, type Language } from '../../i18n/ui';
+import { SITE_CONFIG } from '../../config/site';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const currentYear = new Date().getFullYear();
+---
+
+<!-- BARRA INFERIOR BIEN DIFERENCIADA A TODO EL ANCHO -->
+<div class="relative z-30 w-full px-6 sm:px-12 md:px-16 py-4 sm:py-5 border-t border-brand-charcoal/10 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-xs font-mono text-brand-charcoal/70 select-none">
+  <!-- RRSS -->
+  <div class="flex items-center gap-6">
+    <a
+      href={SITE_CONFIG.links.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hover:text-brand-charcoal transition-colors font-medium"
+    >
+      GitHub
+    </a>
+    <span class="text-brand-charcoal/25">•</span>
+    <a
+      href={SITE_CONFIG.links.portfolio}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hover:text-brand-charcoal transition-colors font-medium"
+      data-i18n="footer.portfolio"
+    >
+      {t.footer.portfolio}
+    </a>
+    <span class="text-brand-charcoal/25">•</span>
+    <a
+      href={SITE_CONFIG.links.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hover:text-brand-charcoal transition-colors font-medium"
+    >
+      LinkedIn
+    </a>
+  </div>
+
+  <!-- Ubicación y Reloj en Vivo -->
+  <div class="flex items-center gap-4 text-center md:text-left">
+    <span data-i18n="footer.location">{t.footer.location}</span>
+    <span class="text-brand-charcoal/25">•</span>
+    <span class="flex items-center gap-1.5 text-brand-charcoal font-bold font-mono">
+      <span id="footer-live-clock">00:00:00</span>
+      <span class="text-[10px] text-brand-charcoal/50 font-normal">CET</span>
+    </span>
+  </div>
+
+  <!-- Copyright y Volver Arriba -->
+  <div class="flex items-center gap-6">
+    <span>© {currentYear} Synthex</span>
+    <span class="text-brand-charcoal/25">•</span>
+    <a
+      href="#hero"
+      class="hover:text-brand-charcoal transition-colors flex items-center gap-1 font-medium"
+    >
+      <span data-i18n="footer.back_to_top">{t.footer.back_to_top}</span>
+      <span>↑</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  function updateClock() {
+    const clockEl = document.getElementById('footer-live-clock');
+    if (!clockEl) return;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('es-ES', {
+      timeZone: 'Europe/Madrid',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+    clockEl.textContent = timeStr;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>

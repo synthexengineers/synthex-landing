@@ -1,385 +1,85 @@
 ---
-import { useTranslations, type Language } from '../i18n/ui';
-import { SITE_CONFIG } from '../config/site';
+import { type Language } from '../i18n/ui';
+import FooterBounceCurve from './footer/FooterBounceCurve.astro';
+import ContactCard from './footer/ContactCard.astro';
+import FooterBottomBar from './footer/FooterBottomBar.astro';
 
 interface Props {
   lang: Language;
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const currentYear = new Date().getFullYear();
-const contactEmail = SITE_CONFIG.contactEmail;
 ---
 
 <footer
   id="contacto"
   class="relative overflow-visible text-brand-charcoal select-none flex flex-col"
-  style="background: linear-gradient(180deg, #E0F9B5 0%, #ECFDD6 45%, #F4FDE4 100%);"
+  style="background: linear-gradient(180deg, #E0F9B5 0%, #F4FDE4 100%);"
 >
-  <!-- Curva Superior de Rebote Elástico GSAP (MorphSVG - CodePen bGeZvpO) en Verde Pistacho Flotando sobre el Fondo Oscuro -->
-  <div class="absolute -top-12 sm:-top-16 md:-top-20 left-0 w-full h-12 sm:h-16 md:h-20 overflow-visible pointer-events-none z-20">
-    <svg
-      preserveAspectRatio="none"
-      id="footer-img"
-      class="w-full h-full block"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 2278 683"
-    >
-      <path
-        class="footer-svg"
-        id="bouncy-path"
-        fill="#E0F9B5"
-        d="M0-0.3C0-0.3,464,156,1139,156S2278-0.3,2278-0.3V683H0V-0.3z"
-      />
-    </svg>
-  </div>
+  <!-- Curva de Rebote Elástico Exagerado y Filtro 35mm Palpable -->
+  <FooterBounceCurve />
 
-  <!-- Efecto de Granulado de Película (35mm Film Grain) que cubre desde la Curva de Rebote hasta la Base del Footer -->
-  <div class="absolute -top-12 sm:-top-16 md:-top-20 inset-x-0 bottom-0 pointer-events-none overflow-hidden opacity-[0.28] mix-blend-multiply select-none z-[25]" aria-hidden="true">
-    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-      <filter id="film-grain-footer">
-        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#film-grain-footer)" />
-    </svg>
-  </div>
+  <!-- Tarjeta Unificada de Contacto -->
+  <ContactCard lang={lang} />
 
-  <!-- ZONA DE CONTACTO: Gran Tarjeta Blanca Unificada Vertical Centrada -->
-  <div class="relative z-30 flex flex-col items-center justify-center px-4 sm:px-8 py-10 sm:py-14 md:py-16 w-full">
-    <div class="bg-white/85 backdrop-blur-md rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 border border-black/10 shadow-xl max-w-4xl mx-auto w-full space-y-5 sm:space-y-6">
-      <!-- Header de Contacto Centrado -->
-      <div class="text-center max-w-2xl mx-auto space-y-2.5">
-        <span class="text-xs font-code font-semibold tracking-wider text-brand-charcoal/70 inline-block uppercase" data-i18n="contact.section_kicker">
-          {t.contact.section_kicker}
-        </span>
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-black text-brand-charcoal tracking-tight leading-tight" data-i18n="contact.title">
-          {t.contact.title}
-        </h2>
-        <p class="text-sm md:text-base text-brand-charcoal/80 font-body leading-relaxed max-w-xl mx-auto" data-i18n="contact.desc">
-          {t.contact.desc}
-        </p>
-        <div class="inline-flex items-center gap-2.5 text-xs font-code text-brand-charcoal bg-black/[0.04] px-3.5 py-1.5 rounded-full border border-black/10">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-charcoal"></span>
-          <span data-i18n="contact.guarantees">{t.contact.guarantees}</span>
-        </div>
-      </div>
-
-      <!-- Formulario Directo -->
-      <form
-        id="footer-contact-form"
-        data-contact-email={contactEmail}
-        autocomplete="on"
-        class="space-y-5 w-full"
-      >
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <!-- Campo: Nombre y Cargo -->
-          <div class="relative">
-            <label for="footer-contact-name" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-              <span data-i18n="contact.form.name_label">{t.contact.form.name_label}</span> *
-            </label>
-            <input
-              type="text"
-              id="footer-contact-name"
-              name="name"
-              required
-              autocomplete="name"
-              placeholder={t.contact.form.name_placeholder}
-              data-i18n-placeholder="contact.form.name_placeholder"
-              class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
-            />
-          </div>
-
-          <!-- Campo: Correo Corporativo -->
-          <div class="relative">
-            <label for="footer-contact-email" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-              <span data-i18n="contact.form.email_label">{t.contact.form.email_label}</span> *
-            </label>
-            <input
-              type="email"
-              id="footer-contact-email"
-              name="email"
-              required
-              autocomplete="email"
-              placeholder={t.contact.form.email_placeholder}
-              data-i18n-placeholder="contact.form.email_placeholder"
-              class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <!-- Campo: Organización -->
-          <div class="relative">
-            <label for="footer-contact-org" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-              <span data-i18n="contact.form.org_label">{t.contact.form.org_label}</span> *
-            </label>
-            <input
-              type="text"
-              id="footer-contact-org"
-              name="organization"
-              required
-              autocomplete="organization"
-              placeholder={t.contact.form.org_placeholder}
-              data-i18n-placeholder="contact.form.org_placeholder"
-              class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
-            />
-          </div>
-
-          <!-- Campo: Asunto -->
-          <div class="relative">
-            <label for="footer-contact-subject" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-              <span data-i18n="contact.form.subject_label">{t.contact.form.subject_label}</span> *
-            </label>
-            <input
-              type="text"
-              id="footer-contact-subject"
-              name="subject"
-              required
-              autocomplete="off"
-              placeholder={t.contact.form.subject_placeholder}
-              data-i18n-placeholder="contact.form.subject_placeholder"
-              class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
-            />
-          </div>
-        </div>
-
-        <!-- Campo: Contexto -->
-        <div class="relative">
-          <label for="footer-contact-context" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-            <span data-i18n="contact.form.context_label">{t.contact.form.context_label}</span> *
-          </label>
-          <textarea
-            id="footer-contact-context"
-            name="context"
-            rows="3"
-            required
-            autocomplete="off"
-            spellcheck="true"
-            placeholder={t.contact.form.context_placeholder}
-            data-i18n-placeholder="contact.form.context_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body resize-none"
-          ></textarea>
-        </div>
-
-        <!-- Acciones: Enviar por mailto & Enlace Directo -->
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <button
-            type="submit"
-            class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-charcoal text-brand-pistachio font-display font-semibold text-sm hover:bg-black transition-all duration-200 shadow-md hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span data-i18n="contact.form.submit_btn">{t.contact.form.submit_btn}</span>
-          </button>
-
-          <a
-            href={`mailto:${contactEmail}`}
-            class="text-xs font-code text-brand-charcoal/70 hover:text-brand-charcoal transition-colors flex items-center gap-1.5"
-          >
-            <span data-i18n="contact.form.or_direct">{t.contact.form.or_direct}</span>
-            <span class="text-brand-charcoal font-bold underline underline-offset-4">{contactEmail}</span>
-            <span class="text-[10px]">↗</span>
-          </a>
-        </div>
-
-        <!-- Notificación de Apertura -->
-        <div
-          id="footer-contact-status"
-          class="hidden p-3.5 rounded-xl bg-brand-charcoal/5 border border-brand-charcoal/15 text-brand-charcoal text-xs font-code items-center gap-2.5"
-          role="status"
-        >
-          <svg class="w-4 h-4 shrink-0 text-brand-charcoal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-          </svg>
-          <span id="footer-contact-status-msg" data-i18n="contact.form.status_opening">
-            {t.contact.form.status_opening} {contactEmail}...
-          </span>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- BARRA INFERIOR BIEN DIFERENCIADA A TODO EL ANCHO -->
-  <div class="relative z-30 w-full px-6 sm:px-12 md:px-16 py-4 sm:py-5 border-t border-brand-charcoal/15 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-xs font-mono text-brand-charcoal/70">
-    <!-- RRSS -->
-    <div class="flex items-center gap-6">
-      <a
-        href={SITE_CONFIG.links.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-brand-charcoal transition-colors font-medium"
-      >
-        GitHub
-      </a>
-      <span class="text-brand-charcoal/20">•</span>
-      <a
-        href={SITE_CONFIG.links.portfolio}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-brand-charcoal transition-colors font-medium"
-        data-i18n="footer.portfolio"
-      >
-        {t.footer.portfolio}
-      </a>
-      <span class="text-brand-charcoal/20">•</span>
-      <a
-        href={SITE_CONFIG.links.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-brand-charcoal transition-colors font-medium"
-      >
-        LinkedIn
-      </a>
-    </div>
-
-    <!-- Ubicación y Reloj en Vivo -->
-    <div class="flex items-center gap-4 text-center md:text-left">
-      <span data-i18n="footer.location">{t.footer.location}</span>
-      <span class="text-brand-charcoal/20">•</span>
-      <span class="flex items-center gap-1.5 text-brand-charcoal font-bold">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-        <span id="footer-live-clock">00:00:00</span>
-        <span class="text-[10px] text-brand-charcoal/50 font-normal">CET</span>
-      </span>
-    </div>
-
-    <!-- Copyright y Volver Arriba -->
-    <div class="flex items-center gap-6">
-      <span>© {currentYear} Synthex</span>
-      <span class="text-brand-charcoal/20">•</span>
-      <a
-        href="#hero"
-        class="hover:text-brand-charcoal transition-colors flex items-center gap-1 font-medium"
-      >
-        <span data-i18n="footer.back_to_top">{t.footer.back_to_top}</span>
-        <span>↑</span>
-      </a>
-    </div>
-  </div>
+  <!-- Barra Inferior de Navegación, Reloj CET y Copyright -->
+  <FooterBottomBar lang={lang} />
 </footer>
 
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
 
-  gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
+  gsap.registerPlugin(ScrollTrigger);
 
-  function initFooter() {
+  function initFooterBounce() {
     const colophon = document.getElementById('contacto');
     const bouncyPath = document.getElementById('bouncy-path');
+    const bounceWrap = document.getElementById('footer-bounce-wrap') || colophon;
 
-    if (!colophon || !bouncyPath) return;
+    if (!colophon || !bouncyPath || !bounceWrap) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Rutas SVG con comandos idénticos para compatibilidad dual (MorphSVGPlugin y Tweening nativo de GSAP)
-    const down = 'M0-0.3C0-0.3,464,156,1139,156S2278-0.3,2278-0.3V683H0V-0.3z';
-    const center = 'M0-0.3C0-0.3,464,0,1139,0S2278-0.3,2278-0.3V683H0V-0.3z';
+    // Rutas SVG idénticas en comando para interpolación matemática pura nativa de GSAP
+    // En viewBox 0 0 1440 320:
+    const rest = 'M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z';
+    const down = 'M 0,160 Q 720,310 1440,160 L 1440,320 L 0,320 Z';
+    const up   = 'M 0,160 Q 720,10 1440,160 L 1440,320 L 0,320 Z';
 
     if (!prefersReducedMotion) {
-      ScrollTrigger.create({
-        trigger: bouncyPath,
-        start: 'top 85%',
-        onEnter: (self) => {
-          const velocity = Math.min(Math.max(self.getVelocity ? self.getVelocity() : 0, -3000), 3000);
-          const variation = Math.min(Math.abs(velocity) / 10000, 0.4);
+      const triggerBounce = (direction: 'down' | 'up' = 'down') => {
+        gsap.killTweensOf(bouncyPath);
+        const startPath = direction === 'down' ? down : up;
 
-          gsap.fromTo(
-            bouncyPath,
-            { morphSVG: down, attr: { d: down } },
-            {
-              duration: 2.2,
-              morphSVG: center,
-              attr: { d: center },
-              ease: `elastic.out(${1.2 + variation}, ${0.35 - variation * 0.1})`,
-              overwrite: 'auto',
-            }
-          );
-        },
-        onEnterBack: (self) => {
-          const velocity = Math.min(Math.max(self.getVelocity ? self.getVelocity() : 0, -3000), 3000);
-          const variation = Math.min(Math.abs(velocity) / 10000, 0.4);
-
-          gsap.fromTo(
-            bouncyPath,
-            { morphSVG: down, attr: { d: down } },
-            {
-              duration: 2.2,
-              morphSVG: center,
-              attr: { d: center },
-              ease: `elastic.out(${1.2 + variation}, ${0.35 - variation * 0.1})`,
-              overwrite: 'auto',
-            }
-          );
-        },
-      });
-    }
-
-    // Reloj en vivo (HH:MM:SS) en hora de España (Europe/Madrid)
-    function updateClock() {
-      const clockEl = document.getElementById('footer-live-clock');
-      if (!clockEl) return;
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('es-ES', {
-        timeZone: 'Europe/Madrid',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      });
-      clockEl.textContent = timeStr;
-    }
-
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    // Formulario de contacto con soporte multilenguaje para el correo saliente
-    const form = document.getElementById('footer-contact-form') as HTMLFormElement | null;
-    const statusBox = document.getElementById('footer-contact-status');
-
-    if (form) {
-      const contactEmail = form.dataset.contactEmail || 'contacto@synthex.dev';
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const formData = new FormData(form);
-        const name = (formData.get('name') as string) || '';
-        const email = (formData.get('email') as string) || '';
-        const org = (formData.get('organization') as string) || '';
-        const isEn = document.documentElement.lang === 'en';
-        const defaultSubject = isEn ? 'Engineering Inquiry' : 'Consulta de Ingeniería';
-        const subject = (formData.get('subject') as string) || defaultSubject;
-        const context = (formData.get('context') as string) || '';
-
-        const lblName = isEn ? 'Name' : 'Nombre';
-        const lblEmail = isEn ? 'Work email' : 'Correo corporativo';
-        const lblOrg = isEn ? 'Organization' : 'Organización';
-        const lblDetails = isEn ? 'Inquiry details' : 'Detalle de la Consulta';
-        const lblSentFrom = isEn ? 'Sent from synthex.dev' : 'Enviado desde synthex.dev';
-
-        const emailSubject = encodeURIComponent(`[Synthex] ${subject} - ${name} (${org})`);
-        const emailBody = encodeURIComponent(
-          `${lblName}: ${name}\n${lblEmail}: ${email}\n${lblOrg}: ${org}\n\n${lblDetails}:\n${context}\n\n---\n${lblSentFrom}`
+        gsap.fromTo(
+          bouncyPath,
+          { attr: { d: startPath } },
+          {
+            duration: 2.4,
+            attr: { d: rest },
+            ease: 'elastic.out(1.8, 0.22)',
+            overwrite: 'auto',
+          }
         );
+      };
 
-        const mailtoUrl = `mailto:${contactEmail}?subject=${emailSubject}&body=${emailBody}`;
+      ScrollTrigger.create({
+        trigger: bounceWrap,
+        start: 'top 98%',
+        onEnter: () => triggerBounce('down'),
+        onEnterBack: () => triggerBounce('up'),
+      });
 
-        if (statusBox) {
-          statusBox.classList.remove('hidden');
-          statusBox.classList.add('flex');
-        }
-
-        window.location.href = mailtoUrl;
+      // Efecto interactivo al pasar el cursor cerca del borde superior
+      bounceWrap.addEventListener('pointerenter', () => {
+        triggerBounce('down');
       });
     }
   }
 
   function startFooter() {
-    initFooter();
+    initFooterBounce();
     ScrollTrigger.refresh();
   }
 
