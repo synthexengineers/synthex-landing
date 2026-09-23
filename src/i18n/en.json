@@ -13,6 +13,7 @@
     "close": "Close"
   },
   "nav": {
+    "home": "Home // Critical Software",
     "study": "Studio",
     "manifesto": "Manifesto",
     "contact": "Contact",
@@ -39,51 +40,56 @@
   "bento": {
     "section_kicker": "Demonstrable engineering",
     "section_title": "Uncompromising architecture",
-    "section_desc": "Every parameter stems from deterministic decisions. We do not aggregate unnecessary complexity.",
+    "section_desc": "Every decision stems from clear technical criteria. We do not aggregate unnecessary complexity.",
     "card_focal": {
-      "badge": "Synthex paradigm",
-      "title": "Fast by design, not by coincidence.",
-      "desc": "Empirical comparison between our native architecture and conventional bloatware.",
-      "metrics": {
-        "memory": "Memory consumption",
-        "memory_synthex": "8.5 MB",
-        "memory_bloat": "140 MB",
-        "boot": "Cold start boot",
-        "boot_synthex": "< 4 ms",
-        "boot_bloat": "2,400 ms",
-        "binary": "Compiled binary size",
-        "binary_synthex": "1.2 MB",
-        "binary_bloat": "85 MB"
-      }
+      "badge": "The Synthex Paradigm",
+      "title": "Precision software built directly on bare hardware.",
+      "desc": "At Synthex, we avoid intermediaries and superfluous libraries. We build direct, fast, and auditable architectures designed for instantaneous response.",
+      "feature_1_title": "Direct engineering",
+      "feature_1_desc": "Clean and optimized code without intermediate tools that slow down systems.",
+      "feature_2_title": "Instant speed",
+      "feature_2_desc": "Smooth response and near-zero latency from the very first millisecond of runtime.",
+      "feature_3_title": "Total sovereignty",
+      "feature_3_desc": "Your applications and data run under your exclusive control, free from vendor lock-in.",
+      "bare_metal_btn": "Interactive terminal"
     },
     "card_palette": {
-      "title": "Canonical color tokens",
-      "desc": "High-luminance pistachio and lime contrasted over deep charcoal.",
+      "badge": "Corporate palette",
+      "title": "Corporate colors",
+      "desc": "Optimal contrast and natural readability designed for day-long visual comfort.",
+      "swatch_charcoal": "Charcoal",
+      "swatch_pistachio": "Pistachio",
+      "swatch_snow": "Snow",
+      "swatch_slate": "Slate",
       "copied": "Copied to clipboard"
     },
-    "card_standards": {
-      "badge": "Cloud independence",
-      "title": "Continuous operation without network connection",
-      "desc": "The software executes and stores data directly on your own hardware. If internet connectivity drops or cloud providers fail, operations continue uninterrupted, synchronizing securely once reconnected.",
-      "node_local_title": "Local workstation",
-      "node_local_desc": "Instant execution on your hardware",
-      "node_local_status": "Always available",
-      "node_db_title": "Local database",
-      "node_db_desc": "Encrypted storage on your device",
-      "node_db_status": "Zero intermediaries",
-      "node_cloud_title": "Cloud backup",
-      "node_cloud_desc": "Secure asynchronous sync",
-      "node_cloud_status": "Secondary channel",
-      "guarantee": "Guaranteed operational uptime during external network outages."
+    "card_engineering": {
+      "badge": "Engineering principles",
+      "title": "Less is more: rigor, clarity, and safety.",
+      "desc": "We guide every development by three non-negotiable technical convictions:",
+      "p1_title": "1. Engineering",
+      "p1_desc": "Solid construction from the ground up. Strict typing, efficient algorithms, and zero superfluous dependencies.",
+      "p2_title": "2. Cleanliness",
+      "p2_desc": "Absolute clarity in source code and clean, well-spaced visual interfaces for effortless daily work.",
+      "p3_title": "3. Quality & Security",
+      "p3_desc": "Secure-by-design development, systematic testing prior to every release, and continuous data protection."
     },
-    "card_principles": {
-      "title": "Immutable principles",
-      "p1_title": "Operational determinism",
-      "p1_desc": "Identical inputs yield identical, reproducible results under any load condition.",
-      "p2_title": "Disconnected resilience",
-      "p2_desc": "Continuous operation without blocking external network dependencies.",
-      "p3_title": "Radical simplicity",
-      "p3_desc": "Zero superfluous runtime dependencies."
+    "card_standards": {
+      "badge": "Professional rigor",
+      "title": "Standards we follow",
+      "desc": "We enforce established international standards to guarantee enterprise reliability:",
+      "s1_code": "ISO/IEC 25010",
+      "s1_title": "Product Quality",
+      "s1_desc": "Rigorous evaluation of performance, resource efficiency, maintainability, and usability.",
+      "s2_code": "ISO/IEC 27001",
+      "s2_title": "Information Security",
+      "s2_desc": "Holistic information security and data confidentiality management across every layer.",
+      "s3_code": "ISO/IEC 29119",
+      "s3_title": "Systematic Testing",
+      "s3_desc": "Continuous verification and test-driven development (TDD) to prevent regressions.",
+      "s4_code": "Clean Architecture",
+      "s4_title": "Clean Architecture",
+      "s4_desc": "Clear separation of concerns, decoupled components, and long-term modular stability."
     }
   },
   "manifesto": {
@@ -143,12 +149,22 @@
     "back_to_top": "Back to top"
   },
   "command_palette": {
-    "placeholder": "Type a command or navigate...",
+    "placeholder": "Search section, run action or calculate...",
     "quick_nav": "Quick Navigation",
+    "tools": "Engineering Tools",
+    "contact_support": "Contact & Support",
     "theme_tokens": "Design Tokens",
     "system_actions": "System Actions",
-    "action_lang": "Switch language to Spanish (Español)",
-    "action_copy_primary": "Copy Pistachio Color (#E0F9B5)",
-    "action_copy_charcoal": "Copy Charcoal Color (#111111)"
+    "open_terminal": "Open Interactive Terminal",
+    "open_mail": "Open Engineering Email",
+    "copy_mail": "Copy Email Address",
+    "action_lang": "Switch language to",
+    "swatch_pistachio": "Pistachio Green (#E0F9B5)",
+    "swatch_snow": "Snow White (#F4FDE4)",
+    "swatch_slate": "Slate Gray (#2A2A2A)",
+    "swatch_charcoal": "Charcoal Black (#111111)",
+    "footer_nav": "↑↓ navigate",
+    "footer_select": "↵ select",
+    "footer_calc": "calc active"
   }
 }

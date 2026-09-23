@@ -1,5 +1,5 @@
 ---
-import { useTranslations, type Language } from '../i18n/ui';
+import { useTranslations, type Language } from "../i18n/ui";
 
 interface Props {
   lang: Language;
@@ -9,11 +9,15 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 // Separar las palabras y caracteres para animación tipográfica de precisión sin romper palabras en saltos de línea
-const prefixText = lang === 'es' ? 'El estándar de excelencia en' : 'The standard of excellence in';
-const highlightText = lang === 'es' ? 'software crítico.' : 'critical software.';
+const prefixText =
+  lang === "es"
+    ? "El estándar de excelencia en"
+    : "The standard of excellence in";
+const highlightText =
+  lang === "es" ? "software crítico." : "critical software.";
 
-const prefixWords = prefixText.split(' ');
-const highlightWords = highlightText.split(' ');
+const prefixWords = prefixText.split(" ");
+const highlightWords = highlightText.split(" ");
 ---
 
 <section
@@ -22,9 +26,10 @@ const highlightWords = highlightText.split(' ');
 >
   <!-- Ambient Glow en Verde Lima 5% -->
   <div
-    class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] md:w-[750px] md:h-[450px] bg-brand-lime/5 rounded-full blur-[140px] pointer-events-none -z-10"
+    class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] md:w-[750px] md:h-[450px] bg-brand-pistachio rounded-full blur-[140px] pointer-events-none -z-10"
     aria-hidden="true"
-  ></div>
+  >
+  </div>
 
   <!-- Titular Monumental Centrado (Animado Letra a Letra) -->
   <h1
@@ -37,22 +42,26 @@ const highlightWords = highlightText.split(' ');
       {
         prefixWords.map((word) => (
           <span class="hero-word inline-block whitespace-nowrap mr-[0.22em]">
-            {word.split('').map((char) => (
-              <span class="hero-char inline-block opacity-0 transform translate-y-3 will-change-transform">{char}</span>
+            {word.split("").map((char) => (
+              <span class="hero-char inline-block opacity-0 transform translate-y-3 will-change-transform">
+                {char}
+              </span>
             ))}
           </span>
         ))
       }
     </span>
-    {' '}
+    {" "}
     <!-- Parte Destacada con Subrayado Ondulado -->
     <span class="hero-highlight-container inline-block relative text-[#E0F9B5]">
       <span id="hero-headline-highlight" class="inline">
         {
           highlightWords.map((word) => (
             <span class="hero-word inline-block whitespace-nowrap mr-[0.22em] last:mr-0">
-              {word.split('').map((char) => (
-                <span class="hero-char inline-block opacity-0 transform translate-y-3 will-change-transform">{char}</span>
+              {word.split("").map((char) => (
+                <span class="hero-char inline-block opacity-0 transform translate-y-3 will-change-transform">
+                  {char}
+                </span>
               ))}
             </span>
           ))
@@ -73,8 +82,7 @@ const highlightWords = highlightText.split(' ');
           d="M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9"
           stroke="#CCF586"
           stroke-width="3"
-          stroke-linecap="round"
-        />
+          stroke-linecap="round"></path>
       </svg>
     </span>
   </h1>
@@ -89,7 +97,10 @@ const highlightWords = highlightText.split(' ');
   </p>
 
   <!-- Botones de Acción Centrados -->
-  <div id="hero-actions" class="hero-rest flex flex-wrap items-center justify-center gap-4 mb-14 md:mb-16 opacity-0 transform translate-y-4">
+  <div
+    id="hero-actions"
+    class="hero-rest flex flex-wrap items-center justify-center gap-4 mb-14 md:mb-16 opacity-0 transform translate-y-4"
+  >
     <a
       href="#contacto"
       class="flex items-center gap-2 bg-[#E0F9B5] hover:bg-[#CCF586] text-[#111111] font-display font-bold text-sm px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:scale-105 active:scale-95 shadow-glow-pistachio"
@@ -115,13 +126,17 @@ const highlightWords = highlightText.split(' ');
     <div
       class="hero-commitment-card p-5 rounded-2xl bg-[#1E1E1E]/80 border border-[#2A2A2A] hover:border-[#CCF586]/40 transition-colors duration-300 group"
     >
-      <div class="font-mono text-sm text-[#CCF586] font-bold mb-2">
-        1.
-      </div>
-      <h2 data-i18n="hero.commitments.latency_title" class="font-display font-bold text-base md:text-lg text-white mb-1.5">
+      <div class="font-mono text-sm text-[#CCF586] font-bold mb-2">1.</div>
+      <h2
+        data-i18n="hero.commitments.latency_title"
+        class="font-display font-bold text-base md:text-lg text-white mb-1.5"
+      >
         {t.hero.commitments.latency_title}
       </h2>
-      <p data-i18n="hero.commitments.latency_desc" class="text-xs text-zinc-400 leading-relaxed font-body">
+      <p
+        data-i18n="hero.commitments.latency_desc"
+        class="text-xs text-zinc-400 leading-relaxed font-body"
+      >
         {t.hero.commitments.latency_desc}
       </p>
     </div>
@@ -130,13 +145,17 @@ const highlightWords = highlightText.split(' ');
     <div
       class="hero-commitment-card p-5 rounded-2xl bg-[#1E1E1E]/80 border border-[#2A2A2A] hover:border-[#CCF586]/40 transition-colors duration-300 group"
     >
-      <div class="font-mono text-sm text-[#E0F9B5] font-bold mb-2">
-        2.
-      </div>
-      <h2 data-i18n="hero.commitments.sovereignty_title" class="font-display font-bold text-base md:text-lg text-white mb-1.5">
+      <div class="font-mono text-sm text-[#E0F9B5] font-bold mb-2">2.</div>
+      <h2
+        data-i18n="hero.commitments.sovereignty_title"
+        class="font-display font-bold text-base md:text-lg text-white mb-1.5"
+      >
         {t.hero.commitments.sovereignty_title}
       </h2>
-      <p data-i18n="hero.commitments.sovereignty_desc" class="text-xs text-zinc-400 leading-relaxed font-body">
+      <p
+        data-i18n="hero.commitments.sovereignty_desc"
+        class="text-xs text-zinc-400 leading-relaxed font-body"
+      >
         {t.hero.commitments.sovereignty_desc}
       </p>
     </div>
@@ -145,13 +164,17 @@ const highlightWords = highlightText.split(' ');
     <div
       class="hero-commitment-card p-5 rounded-2xl bg-[#1E1E1E]/80 border border-[#2A2A2A] hover:border-[#CCF586]/40 transition-colors duration-300 group"
     >
-      <div class="font-mono text-sm text-[#F4FDE4] font-bold mb-2">
-        3.
-      </div>
-      <h2 data-i18n="hero.commitments.ergonomics_title" class="font-display font-bold text-base md:text-lg text-white mb-1.5">
+      <div class="font-mono text-sm text-[#F4FDE4] font-bold mb-2">3.</div>
+      <h2
+        data-i18n="hero.commitments.ergonomics_title"
+        class="font-display font-bold text-base md:text-lg text-white mb-1.5"
+      >
         {t.hero.commitments.ergonomics_title}
       </h2>
-      <p data-i18n="hero.commitments.ergonomics_desc" class="text-xs text-zinc-400 leading-relaxed font-body">
+      <p
+        data-i18n="hero.commitments.ergonomics_desc"
+        class="text-xs text-zinc-400 leading-relaxed font-body"
+      >
         {t.hero.commitments.ergonomics_desc}
       </p>
     </div>
@@ -159,21 +182,27 @@ const highlightWords = highlightText.split(' ');
 </section>
 
 <script>
-  import gsap from 'gsap';
+  import gsap from "gsap";
 
   function initHeroAnimation() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const chars = document.querySelectorAll('.hero-char');
-    const underlineSvg = document.getElementById('hero-wavy-underline');
-    const underlinePath = document.getElementById('hero-wavy-path') as SVGPathElement | null;
-    const restElements = document.querySelectorAll('.hero-rest');
-    const commitmentCards = document.querySelectorAll('.hero-commitment-card');
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const chars = document.querySelectorAll(".hero-char");
+    const underlineSvg = document.getElementById("hero-wavy-underline");
+    const underlinePath = document.getElementById(
+      "hero-wavy-path",
+    ) as SVGPathElement | null;
+    const restElements = document.querySelectorAll(".hero-rest");
+    const commitmentCards = document.querySelectorAll(".hero-commitment-card");
 
     if (prefersReducedMotion) {
       chars.forEach((c) => gsap.set(c, { opacity: 1, y: 0 }));
       if (underlineSvg) gsap.set(underlineSvg, { opacity: 1 });
       restElements.forEach((el) => gsap.set(el, { opacity: 1, y: 0 }));
-      commitmentCards.forEach((el) => gsap.set(el, { autoAlpha: 1, y: 0, clearProps: 'transform' }));
+      commitmentCards.forEach((el) =>
+        gsap.set(el, { autoAlpha: 1, y: 0, clearProps: "transform" }),
+      );
       return;
     }
 
@@ -196,37 +225,47 @@ const highlightWords = highlightText.split(' ');
       opacity: 1,
       y: 0,
       duration: 0.35,
-      ease: 'power2.out',
+      ease: "power2.out",
       stagger: 0.022,
     });
 
     // 2. SOLO cuando todas las letras terminan de mostrarse: dibujar el subrayado ondulado
-    masterHeroTl.to(underlineSvg, {
-      opacity: 1,
-      duration: 0.08,
-    })
-    .to(underlinePath, {
-      strokeDashoffset: 0,
-      duration: 0.5,
-      ease: 'power2.inOut',
-    });
+    masterHeroTl
+      .to(underlineSvg, {
+        opacity: 1,
+        duration: 0.08,
+      })
+      .to(underlinePath, {
+        strokeDashoffset: 0,
+        duration: 0.5,
+        ease: "power2.inOut",
+      });
 
     // 3. Tras completarse el subrayado: revelar el resto de la página centrado
-    masterHeroTl.to(restElements, {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      stagger: 0.12,
-      ease: 'power3.out',
-    }, '+=0.05')
-    .to(commitmentCards, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: 'power3.out',
-      clearProps: 'transform',
-    }, '-=0.3');
+    masterHeroTl
+      .to(
+        restElements,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: "power3.out",
+        },
+        "+=0.05",
+      )
+      .to(
+        commitmentCards,
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform",
+        },
+        "-=0.3",
+      );
   }
 
   let heroAnimated = false;
@@ -237,31 +276,58 @@ const highlightWords = highlightText.split(' ');
   }
 
   // Escuchar evento de sincronización con el Preloader
-  window.addEventListener('synthex:page-ready', runHero, { once: true });
+  window.addEventListener("synthex:page-ready", runHero, { once: true });
 
   // Fallback si la página ya está lista o en navegaciones subsecuentes
-  if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {
+  if (
+    (window as any).__synthexPageReady ||
+    sessionStorage.getItem("synthex_preloaded_session")
+  ) {
     setTimeout(runHero, 80);
   }
 
   // Re-partir texto en caracteres cuando cambia el idioma sin desbordar
-  window.addEventListener('synthex:lang-changed', (e: any) => {
-    const lang = e.detail?.lang || 'es';
-    const prefixText = lang === 'es' ? 'El estándar de excelencia en' : 'The standard of excellence in';
-    const highlightText = lang === 'es' ? 'software crítico.' : 'critical software.';
+  window.addEventListener("synthex:lang-changed", (e: any) => {
+    const lang = e.detail?.lang || "es";
+    const prefixText =
+      lang === "es"
+        ? "El estándar de excelencia en"
+        : "The standard of excellence in";
+    const highlightText =
+      lang === "es" ? "software crítico." : "critical software.";
 
-    const prefixEl = document.getElementById('hero-headline-prefix');
-    const highlightEl = document.getElementById('hero-headline-highlight');
+    const prefixEl = document.getElementById("hero-headline-prefix");
+    const highlightEl = document.getElementById("hero-headline-highlight");
 
     if (prefixEl) {
-      prefixEl.innerHTML = prefixText.split(' ').map((word: string) =>
-        `<span class="hero-word inline-block whitespace-nowrap mr-[0.22em]">${word.split('').map((char: string) => `<span class="hero-char inline-block">${char}</span>`).join('')}</span>`
-      ).join('');
+      prefixEl.innerHTML = prefixText
+        .split(" ")
+        .map(
+          (word: string) =>
+            `<span class="hero-word inline-block whitespace-nowrap mr-[0.22em]">${word
+              .split("")
+              .map(
+                (char: string) =>
+                  `<span class="hero-char inline-block">${char}</span>`,
+              )
+              .join("")}</span>`,
+        )
+        .join("");
     }
     if (highlightEl) {
-      highlightEl.innerHTML = highlightText.split(' ').map((word: string) =>
-        `<span class="hero-word inline-block whitespace-nowrap mr-[0.22em] last:mr-0">${word.split('').map((char: string) => `<span class="hero-char inline-block">${char}</span>`).join('')}</span>`
-      ).join('');
+      highlightEl.innerHTML = highlightText
+        .split(" ")
+        .map(
+          (word: string) =>
+            `<span class="hero-word inline-block whitespace-nowrap mr-[0.22em] last:mr-0">${word
+              .split("")
+              .map(
+                (char: string) =>
+                  `<span class="hero-char inline-block">${char}</span>`,
+              )
+              .join("")}</span>`,
+        )
+        .join("");
     }
   });
 </script>

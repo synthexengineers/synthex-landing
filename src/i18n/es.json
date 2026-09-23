@@ -13,6 +13,7 @@
     "close": "Cerrar"
   },
   "nav": {
+    "home": "Inicio // Software Crítico",
     "study": "Estudio",
     "manifesto": "Manifiesto",
     "contact": "Contacto",
@@ -39,51 +40,56 @@
   "bento": {
     "section_kicker": "Ingeniería demostrable",
     "section_title": "Arquitectura sin concesiones",
-    "section_desc": "Cada parámetro responde a decisiones deterministas. No agregamos complejidad innecesaria.",
+    "section_desc": "Cada decisión responde a criterios técnicos claros. No agregamos complejidad innecesaria.",
     "card_focal": {
-      "badge": "Paradigma Synthex",
-      "title": "Rápido por definición, no por casualidad.",
-      "desc": "Medición real entre nuestra arquitectura nativa y el software convencional inflado.",
-      "metrics": {
-        "memory": "Consumo de memoria",
-        "memory_synthex": "8.5 MB",
-        "memory_bloat": "140 MB",
-        "boot": "Arranque en frío",
-        "boot_synthex": "< 4 ms",
-        "boot_bloat": "2.400 ms",
-        "binary": "Tamaño del binario",
-        "binary_synthex": "1.2 MB",
-        "binary_bloat": "85 MB"
-      }
+      "badge": "El Paradigma Synthex",
+      "title": "Software de precisión creado directamente sobre el hardware.",
+      "desc": "En Synthex prescindimos de capas intermedias y librerías innecesarias. Construimos arquitecturas directas, rápidas y transparentes para que el software responda al instante.",
+      "feature_1_title": "Desarrollo directo",
+      "feature_1_desc": "Código limpio y optimizado sin herramientas intermedias que ralenticen el sistema.",
+      "feature_2_title": "Velocidad inmediata",
+      "feature_2_desc": "Respuesta fluida y latencia mínima desde el primer milisegundo de ejecución.",
+      "feature_3_title": "Soberanía total",
+      "feature_3_desc": "Tus aplicaciones y tus datos se ejecutan bajo tu control, sin ataduras a plataformas externas.",
+      "bare_metal_btn": "Terminal interactiva"
     },
     "card_palette": {
-      "title": "Tokens canónicos de color",
-      "desc": "Verde pistacho y lima de alta luminancia contrastados sobre carbón puro.",
+      "badge": "Paleta corporativa",
+      "title": "Colores corporativos",
+      "desc": "Contraste óptimo y legibilidad natural diseñados para trabajar sin fatiga visual.",
+      "swatch_charcoal": "Carbón",
+      "swatch_pistachio": "Pistacho",
+      "swatch_snow": "Nieve",
+      "swatch_slate": "Pizarra",
       "copied": "Copiado al portapapeles"
     },
-    "card_standards": {
-      "badge": "Independencia de la nube",
-      "title": "Operación continua sin conexión a la red",
-      "desc": "El software se ejecuta y almacena los datos directamente en tus propios equipos. Si se corta Internet o falla el proveedor de nube, tu trabajo no se interrumpe y la información se sincroniza automáticamente al restablecerse el enlace.",
-      "node_local_title": "Puesto de trabajo",
-      "node_local_desc": "Ejecución inmediata en tu hardware",
-      "node_local_status": "Siempre disponible",
-      "node_db_title": "Base de datos local",
-      "node_db_desc": "Almacenamiento cifrado en tu equipo",
-      "node_db_status": "Sin intermediarios",
-      "node_cloud_title": "Copia en la nube",
-      "node_cloud_desc": "Sincronización asíncrona segura",
-      "node_cloud_status": "Canal secundario",
-      "guarantee": "Disponibilidad operativa garantizada ante caídas externas de red."
+    "card_engineering": {
+      "badge": "Principios de ingeniería",
+      "title": "Menos es más: rigor, claridad y seguridad.",
+      "desc": "Guiamos cada desarrollo por tres convicciones técnicas irrenunciables:",
+      "p1_title": "1. Ingeniería",
+      "p1_desc": "Construcción sólida desde los cimientos. Código con tipado estricto, algoritmos eficientes y cero dependencias superfluas.",
+      "p2_title": "2. Limpieza",
+      "p2_desc": "Claridad absoluta en el código fuente e interfaces visuales diáfanas, ordenadas y con amplio aire para trabajar a diario.",
+      "p3_title": "3. Seguridad y calidad",
+      "p3_desc": "Desarrollo seguro por diseño, pruebas sistemáticas antes de cada entrega y protección continua de la información."
     },
-    "card_principles": {
-      "title": "Principios inmutables",
-      "p1_title": "Determinismo operativo",
-      "p1_desc": "Mismas entradas producen idénticos resultados bajo cualquier condición de red o carga.",
-      "p2_title": "Resiliencia desconectada",
-      "p2_desc": "Operación continua sin dependencias remotas bloqueantes.",
-      "p3_title": "Simplicidad radical",
-      "p3_desc": "Cero dependencias superfluas en tiempo de ejecución."
+    "card_standards": {
+      "badge": "Rigor profesional",
+      "title": "Estándares que seguimos",
+      "desc": "Aplicamos normas internacionales reconocidas para garantizar la fiabilidad del software:",
+      "s1_code": "ISO/IEC 25010",
+      "s1_title": "Calidad del producto",
+      "s1_desc": "Evaluación de rendimiento, eficiencia de recursos, fiabilidad y facilidad de uso.",
+      "s2_code": "ISO/IEC 27001",
+      "s2_title": "Seguridad de la información",
+      "s2_desc": "Gestión integral de la seguridad y confidencialidad de datos en cada sistema.",
+      "s3_code": "ISO/IEC 29119",
+      "s3_title": "Pruebas sistemáticas",
+      "s3_desc": "Verificación continua y desarrollo guiado por pruebas (TDD) para evitar fallos.",
+      "s4_code": "Clean Architecture",
+      "s4_title": "Arquitectura limpia",
+      "s4_desc": "Separación clara de responsabilidades y modularidad duradera en el tiempo."
     }
   },
   "manifesto": {
@@ -143,12 +149,22 @@
     "back_to_top": "Volver arriba"
   },
   "command_palette": {
-    "placeholder": "Escribe un comando o navega...",
+    "placeholder": "Buscar sección, ejecutar acción o calcular...",
     "quick_nav": "Navegación Rápida",
+    "tools": "Herramientas de Ingeniería",
+    "contact_support": "Contacto y Soporte",
     "theme_tokens": "Tokens de Diseño",
     "system_actions": "Acciones del Sistema",
-    "action_lang": "Cambiar idioma a Inglés (English)",
-    "action_copy_primary": "Copiar color Verde Pistacho (#E0F9B5)",
-    "action_copy_charcoal": "Copiar color Negro Carbón (#111111)"
+    "open_terminal": "Abrir Terminal Interactiva",
+    "open_mail": "Abrir Correo de Ingeniería",
+    "copy_mail": "Copiar Dirección de Correo",
+    "action_lang": "Cambiar idioma a",
+    "swatch_pistachio": "Verde Pistacho (#E0F9B5)",
+    "swatch_snow": "Blanco Nieve (#F4FDE4)",
+    "swatch_slate": "Gris Pizarra (#2A2A2A)",
+    "swatch_charcoal": "Negro Carbón (#111111)",
+    "footer_nav": "↑↓ navegar",
+    "footer_select": "↵ seleccionar",
+    "footer_calc": "calc activa"
   }
 }

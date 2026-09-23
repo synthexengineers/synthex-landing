@@ -1,5 +1,5 @@
 ---
-import { useTranslations, type Language } from '../i18n/ui';
+import { useTranslations, type Language } from "../i18n/ui";
 
 interface Props {
   lang: Language;
@@ -9,32 +9,54 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="manifiesto" class="relative py-24 md:py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-visible">
-  <div id="manifesto-stage" class="flex flex-col lg:flex-row gap-8 lg:gap-14 items-start relative">
-    
+<section
+  id="manifiesto"
+  class="relative py-24 md:py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-visible"
+>
+  <div
+    id="manifesto-stage"
+    class="flex flex-col lg:flex-row gap-8 lg:gap-14 items-start relative"
+  >
     <!-- COLUMNA IZQUIERDA (26%): Encabezado Manifiesto y navegación interactiva de Actos -->
-    <div id="manifesto-nav-col" class="w-full lg:w-[26%] lg:sticky lg:top-32 self-start space-y-6">
+    <div
+      id="manifesto-nav-col"
+      class="w-full lg:w-[26%] lg:sticky lg:top-32 self-start space-y-6"
+    >
       <div class="space-y-2">
-        <span class="text-xs font-code font-semibold tracking-wider text-brand-lime block" data-i18n="manifesto.section_kicker">
+        <span
+          class="text-xs font-code font-semibold tracking-wider text-brand-pistachio block"
+          data-i18n="manifesto.section_kicker"
+        >
           {t.manifesto.section_kicker}
         </span>
-        <h2 class="text-4xl sm:text-5xl font-display font-black text-white tracking-tight leading-none" data-i18n="manifesto.section_title">
+        <h2
+          class="text-4xl sm:text-5xl font-display font-black text-white tracking-tight leading-none"
+          data-i18n="manifesto.section_title"
+        >
           {t.manifesto.section_title}
         </h2>
       </div>
 
       <!-- Navegación Interactiva de Actos con Indicador Activo Dinámico -->
-      <nav class="space-y-2 font-mono text-sm pt-2" aria-label="Actos del manifiesto">
+      <nav
+        class="space-y-2 font-mono text-sm pt-2"
+        aria-label="Actos del manifiesto"
+      >
         <button
           type="button"
           id="nav-act-1"
           data-act-idx="0"
-          class="manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-brand-lime/30 bg-white/[0.06] text-left transition-all duration-300 group cursor-pointer"
+          class="manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-brand-pistachio bg-white/[0.06] text-left transition-all duration-300 group cursor-pointer"
         >
-          <span class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-bold bg-brand-lime text-brand-charcoal transition-all">
+          <span
+            class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-bold bg-brand-pistachio text-brand-charcoal transition-all"
+          >
             1
           </span>
-          <span class="nav-act-name font-sans font-semibold text-sm sm:text-base text-white tracking-wide transition-colors" data-i18n="manifesto.act_1.name">
+          <span
+            class="nav-act-name font-sans font-semibold text-sm sm:text-base text-white tracking-wide transition-colors"
+            data-i18n="manifesto.act_1.name"
+          >
             {t.manifesto.act_1.name}
           </span>
         </button>
@@ -45,10 +67,15 @@ const t = useTranslations(lang);
           data-act-idx="1"
           class="manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-transparent bg-transparent text-left transition-all duration-300 group cursor-pointer"
         >
-          <span class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80">
+          <span
+            class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80"
+          >
             2
           </span>
-          <span class="nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80" data-i18n="manifesto.act_2.name">
+          <span
+            class="nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80"
+            data-i18n="manifesto.act_2.name"
+          >
             {t.manifesto.act_2.name}
           </span>
         </button>
@@ -59,10 +86,15 @@ const t = useTranslations(lang);
           data-act-idx="2"
           class="manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-transparent bg-transparent text-left transition-all duration-300 group cursor-pointer"
         >
-          <span class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80">
+          <span
+            class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80"
+          >
             3
           </span>
-          <span class="nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80" data-i18n="manifesto.act_3.name">
+          <span
+            class="nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80"
+            data-i18n="manifesto.act_3.name"
+          >
             {t.manifesto.act_3.name}
           </span>
         </button>
@@ -70,23 +102,36 @@ const t = useTranslations(lang);
     </div>
 
     <!-- COLUMNA DERECHA (74%): Tarjetas Proporcionadas con Apilado Elegante Stacking Deck -->
-    <div id="manifesto-panels-container" class="w-full lg:w-[74%] space-y-8 lg:space-y-10 pb-16">
+    <div
+      id="manifesto-panels-container"
+      class="w-full lg:w-[74%] space-y-8 lg:space-y-10 pb-16"
+    >
       <!-- ACTO 01 -->
       <article
-        class="manifesto-panel w-full rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 bg-[#121411] border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative transition-all duration-300"
+        class="manifesto-panel w-full rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 bg-[#121411] border border-brand-snow/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative transition-all duration-300"
         data-index="0"
       >
         <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-pistachio/10 text-brand-pistachio text-xs font-mono font-bold border border-brand-pistachio/20">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs font-mono font-bold border border-brand-pistachio"
+          >
             <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio"></span>
-            <span data-i18n="manifesto.act_1.name">{t.manifesto.act_1.name}</span>
+            <span data-i18n="manifesto.act_1.name"
+              >{t.manifesto.act_1.name}</span
+            >
           </div>
 
-          <h3 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug" data-i18n="manifesto.act_1.title">
+          <h3
+            class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug"
+            data-i18n="manifesto.act_1.title"
+          >
             {t.manifesto.act_1.title}
           </h3>
 
-          <p class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl" data-i18n="manifesto.act_1.text">
+          <p
+            class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl"
+            data-i18n="manifesto.act_1.text"
+          >
             {t.manifesto.act_1.text}
           </p>
         </div>
@@ -94,20 +139,30 @@ const t = useTranslations(lang);
 
       <!-- ACTO 02 -->
       <article
-        class="manifesto-panel w-full rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 bg-[#121411] border border-brand-lime/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative transition-all duration-300"
+        class="manifesto-panel w-full rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 bg-[#121411] border border-brand-snow/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative transition-all duration-300"
         data-index="1"
       >
         <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-lime/10 text-brand-lime text-xs font-mono font-bold border border-brand-lime/30">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>
-            <span data-i18n="manifesto.act_2.name">{t.manifesto.act_2.name}</span>
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs font-mono font-bold border border-brand-pistachio"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio"></span>
+            <span data-i18n="manifesto.act_2.name"
+              >{t.manifesto.act_2.name}</span
+            >
           </div>
 
-          <h3 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug" data-i18n="manifesto.act_2.title">
+          <h3
+            class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug"
+            data-i18n="manifesto.act_2.title"
+          >
             {t.manifesto.act_2.title}
           </h3>
 
-          <p class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl" data-i18n="manifesto.act_2.text">
+          <p
+            class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl"
+            data-i18n="manifesto.act_2.text"
+          >
             {t.manifesto.act_2.text}
           </p>
         </div>
@@ -119,16 +174,26 @@ const t = useTranslations(lang);
         data-index="2"
       >
         <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-snow/10 text-brand-snow text-xs font-mono font-bold border border-brand-snow/30">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-snow"></span>
-            <span data-i18n="manifesto.act_3.name">{t.manifesto.act_3.name}</span>
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs font-mono font-bold border border-brand-pistachio"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio"></span>
+            <span data-i18n="manifesto.act_3.name"
+              >{t.manifesto.act_3.name}</span
+            >
           </div>
 
-          <h3 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug" data-i18n="manifesto.act_3.title">
+          <h3
+            class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug"
+            data-i18n="manifesto.act_3.title"
+          >
             {t.manifesto.act_3.title}
           </h3>
 
-          <p class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl" data-i18n="manifesto.act_3.text">
+          <p
+            class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl"
+            data-i18n="manifesto.act_3.text"
+          >
             {t.manifesto.act_3.text}
           </p>
         </div>
@@ -138,17 +203,17 @@ const t = useTranslations(lang);
 </section>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
 
   gsap.registerPlugin(ScrollTrigger);
 
   function initManifesto() {
-    const panels = gsap.utils.toArray('.manifesto-panel') as HTMLElement[];
+    const panels = gsap.utils.toArray(".manifesto-panel") as HTMLElement[];
     const navItems = [
-      document.getElementById('nav-act-1'),
-      document.getElementById('nav-act-2'),
-      document.getElementById('nav-act-3'),
+      document.getElementById("nav-act-1"),
+      document.getElementById("nav-act-2"),
+      document.getElementById("nav-act-3"),
     ];
 
     if (panels.length === 0) return;
@@ -157,24 +222,30 @@ const t = useTranslations(lang);
     function setActiveAct(idx: number) {
       navItems.forEach((btn, i) => {
         if (!btn) return;
-        const badge = btn.querySelector('.nav-act-badge');
-        const name = btn.querySelector('.nav-act-name');
+        const badge = btn.querySelector(".nav-act-badge");
+        const name = btn.querySelector(".nav-act-name");
 
         if (i === idx) {
-          btn.className = 'manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-brand-lime/40 bg-white/[0.08] text-left transition-all duration-300 shadow-sm';
+          btn.className =
+            "manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-brand-pistachio bg-white/[0.08] text-left transition-all duration-300 shadow-sm";
           if (badge) {
-            badge.className = 'nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-bold bg-brand-lime text-brand-charcoal transition-all shadow-glow-lime';
+            badge.className =
+              "nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-bold bg-brand-pistachio text-brand-charcoal transition-all shadow-glow-lime";
           }
           if (name) {
-            name.className = 'nav-act-name font-sans font-semibold text-sm sm:text-base text-white tracking-wide transition-colors';
+            name.className =
+              "nav-act-name font-sans font-semibold text-sm sm:text-base text-white tracking-wide transition-colors";
           }
         } else {
-          btn.className = 'manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-transparent bg-transparent text-left transition-all duration-300 group cursor-pointer hover:bg-white/[0.03]';
+          btn.className =
+            "manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-transparent bg-transparent text-left transition-all duration-300 group cursor-pointer hover:bg-white/[0.03]";
           if (badge) {
-            badge.className = 'nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80';
+            badge.className =
+              "nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80";
           }
           if (name) {
-            name.className = 'nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80';
+            name.className =
+              "nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80";
           }
         }
       });
@@ -183,27 +254,29 @@ const t = useTranslations(lang);
     // Permitir clic en los botones de navegación para desplazarse suavemente
     navItems.forEach((btn, i) => {
       if (!btn) return;
-      btn.addEventListener('click', () => {
+      btn.addEventListener("click", () => {
         const targetPanel = panels[i];
         if (targetPanel) {
           const lenis = (window as any).__lenis;
           if (lenis) {
             lenis.scrollTo(targetPanel, { offset: -120 });
           } else {
-            targetPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetPanel.scrollIntoView({ behavior: "smooth", block: "center" });
           }
           setActiveAct(i);
         }
       });
     });
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     // En pantallas grandes (>= 1024px) aplicamos el Stacking Deck suave con sticky y GSAP
     if (window.innerWidth >= 1024 && !prefersReducedMotion) {
       // Posicionamiento sticky escalonado
       panels.forEach((panel, i) => {
-        panel.style.position = 'sticky';
+        panel.style.position = "sticky";
         panel.style.top = `${7 + i * 1.5}rem`;
         panel.style.zIndex = `${i + 1}`;
       });
@@ -214,11 +287,11 @@ const t = useTranslations(lang);
           const nextPanel = panels[i + 1];
           gsap.to(panel, {
             scale: 0.98,
-            ease: 'power1.out',
+            ease: "power1.out",
             scrollTrigger: {
               trigger: nextPanel,
-              start: 'top 50%',
-              end: 'top 15%',
+              start: "top 50%",
+              end: "top 15%",
               scrub: true,
             },
           });
@@ -228,9 +301,9 @@ const t = useTranslations(lang);
 
     // Detección continua y precisa del acto activo según el solapamiento físico real de las tarjetas
     ScrollTrigger.create({
-      trigger: '#manifesto-stage',
-      start: 'top 80%',
-      end: 'bottom 20%',
+      trigger: "#manifesto-stage",
+      start: "top 80%",
+      end: "bottom 20%",
       onUpdate: () => {
         const isDesktop = window.innerWidth >= 1024;
         // En desktop, la tarjeta se considera activa cuando ha subido y solapado físicamente a la anterior
@@ -258,13 +331,18 @@ const t = useTranslations(lang);
     ScrollTrigger.refresh();
   }
 
-  if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {
+  if (
+    (window as any).__synthexPageReady ||
+    sessionStorage.getItem("synthex_preloaded_session")
+  ) {
     startManifesto();
   } else {
-    window.addEventListener('synthex:page-ready', startManifesto, { once: true });
+    window.addEventListener("synthex:page-ready", startManifesto, {
+      once: true,
+    });
   }
 
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener("astro:page-load", () => {
     startManifesto();
   });
 </script>
