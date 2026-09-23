@@ -1,0 +1,73 @@
+---
+// TerminalGameView.astro - Vista del minijuego arcade Lock-in Breaker (Canvas 2D)
+---
+
+<div id="bm-view-game" class="hidden flex-1 flex-col relative overflow-hidden bg-[#0D0F0D]">
+  <!-- HUD Superior de Puntuación -->
+  <div class="h-11 px-4 bg-[#141714] border-b border-white/10 flex items-center justify-between text-xs md:text-sm font-code shrink-0 select-none">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.04] border border-white/10">
+        <span class="text-white/40 font-medium">SCORE</span>
+        <span id="hud-score" class="text-brand-pistachio font-bold">000000</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.04] border border-white/10">
+        <span class="text-white/40 font-medium">HIGH</span>
+        <span id="hud-high" class="text-brand-snow font-bold">000000</span>
+      </div>
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.04] border border-white/10">
+        <span class="text-white/40 font-medium">COMBO</span>
+        <span id="hud-combo" class="text-white font-bold">x1</span>
+      </div>
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.04] border border-white/10">
+        <span class="text-white/40 font-medium">BALLS</span>
+        <span id="hud-balls" class="text-brand-pistachio font-bold">1</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button
+        id="btn-quit-game"
+        type="button"
+        class="px-2.5 py-1 rounded-lg text-white/50 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-colors cursor-pointer text-xs flex items-center gap-1"
+        title="Salir a la terminal (Escape)"
+      >
+        <span>Terminal</span>
+        <span class="text-white/30 text-[10px]">[ESC]</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Lienzo Canvas 2D -->
+  <div class="flex-1 relative w-full h-full">
+    <canvas id="lockin-breaker-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+
+    <!-- Overlay Limpio: Game Over -->
+    <div
+      id="kernel-panic-modal"
+      class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20 select-none"
+    >
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#171917] border border-white/10 max-w-sm w-full shadow-2xl space-y-4">
+        <h3 class="text-2xl font-display font-bold text-white tracking-tight">Game Over</h3>
+        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/5 flex items-center justify-between text-xs md:text-sm">
+          <span class="text-white/60">Puntuación</span>
+          <span id="panic-final-score" class="font-bold text-brand-pistachio font-code text-base">0 pts</span>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button
+            id="btn-panic-restart"
+            type="button"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-brand-pistachio text-brand-charcoal font-bold text-xs md:text-sm hover:bg-white transition-colors cursor-pointer"
+          >
+            Reintentar
+          </button>
+          <button
+            id="btn-panic-terminal"
+            type="button"
+            class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs md:text-sm transition-colors cursor-pointer border border-white/10"
+          >
+            Terminal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

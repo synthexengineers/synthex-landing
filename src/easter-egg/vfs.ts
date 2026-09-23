@@ -111,6 +111,11 @@ Elimina el vendor lock-in. Ejecuta en bare-metal.
     return this.files.has(norm);
   }
 
+  public getEntry(path: string): VfsEntry | undefined {
+    const norm = this.normalizePath(path);
+    return this.files.get(norm);
+  }
+
   public readFile(path: string, _user?: string): { success: boolean; content?: string; error?: string } {
     const norm = this.normalizePath(path);
     const entry = this.files.get(norm);
@@ -207,6 +212,10 @@ Elimina el vendor lock-in. Ejecuta en bare-metal.
     }
 
     return results;
+  }
+
+  public getAllPaths(): string[] {
+    return Array.from(this.files.keys());
   }
 }
 

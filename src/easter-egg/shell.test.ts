@@ -31,12 +31,28 @@ describe('SynthexShell State Machine & Commands', () => {
     expect(shell.getPrompt()).toBe('synthex@bare-metal:~$ ');
   });
 
-  it('debe responder al comando help con catálogo de comandos', () => {
+  it('debe responder al comando help con catálogo de comandos sin revelar claves secretas', () => {
     const res = shell.execute('help');
     expect(res.output).toContain('Comandos disponibles:');
     expect(res.output).toContain('status');
     expect(res.output).toContain('break');
     expect(res.output).toContain('sudo');
+    expect(res.output).not.toContain('synthex2026');
+  });
+
+  it('debe bloquear el comando break si existen procesos activos en memoria', () => {
+    const res = shell.execute('break');
+    expect(res.action).toBeUndefined();
+    expect(res.output).toContain('memoria insuficiente');
+    expect(res.output).toContain('status');
+    expect(res.output).toContain('kill');
+  });
+
+  it('debe permitir ejecutar break con éxito tras liberar la memoria con kill all', () => {
+    shell.execute('kill all');
+    const res = shell.execute('break');
+    expect(res.action).toBe('START_GAME');
+    expect(res.output).toContain('Lock-in Breaker');
   });
 
   it('debe listar procesos con status y permitir purgarlos con kill', () => {
@@ -88,5 +104,43 @@ describe('SynthexShell State Machine & Commands', () => {
       shell.execute(`echo linea_${i}`);
     }
     expect(shell.getHistoryLines().length).toBeLessThanOrEqual(60);
+  });
+
+  describe('Autocompletado con Tab (Estilo Linux)', () => {
+    it('debe autocompletar un comando único con espacio final', () => {
+      const res = shell.autocomplete('he');
+      expect(res.completed).toBe('help ');
+      expect(res.candidates).toEqual(['help']);
+    });
+
+    it('debe autocompletar break con br', () => {
+      const res = shell.autocomplete('br');
+      expect(res.completed).toBe('break ');
+      expect(res.candidates).toEqual(['break']);
+    });
+
+    it('debe devolver candidatos múltiples y el prefijo común para coincidencias parciales', () => {
+      const res = shell.autocomplete('s');
+      expect(res.candidates).toContain('status');
+      expect(res.candidates).toContain('sudo');
+      expect(res.hasMultiple).toBe(true);
+      expect(res.completed.startsWith('s')).toBe(true);
+    });
+
+    it('debe autocompletar argumentos de ficheros para cat y nano', () => {
+      const resCat = shell.autocomplete('cat R');
+      expect(resCat.completed).toBe('cat README.md');
+
+      const resDir = shell.autocomplete('ls /b');
+      expect(resDir.completed).toBe('ls /bin/');
+
+      const resNano = shell.autocomplete('nano /bin/b');
+      expect(resNano.completed).toBe('nano /bin/break');
+    });
+
+    it('debe autocompletar procesos para kill', () => {
+      const resKill = shell.autocomplete('kill ven');
+      expect(resKill.completed).toBe('kill vendor_lockin.daemon');
+    });
   });
 });

@@ -67,6 +67,24 @@ export interface ShellResult {
   success?: boolean;
 }
 
+export interface AutocompleteResult {
+  completed: string;
+  candidates: string[];
+  hasMultiple: boolean;
+}
+
+function findLongestCommonPrefix(strings: string[]): string {
+  if (strings.length === 0) return '';
+  let prefix = strings[0];
+  for (let i = 1; i < strings.length; i++) {
+    while (!strings[i].startsWith(prefix)) {
+      prefix = prefix.slice(0, -1);
+      if (prefix === '') return '';
+    }
+  }
+  return prefix;
+}
+
 export class SynthexShell {
   private user: 'synthex' | 'root' = 'synthex';
   private vfs: VirtualFilesystem;
@@ -176,15 +194,15 @@ export class SynthexShell {
 Comandos disponibles:
   help            - Muestra este catálogo de comandos del sistema
   clear           - Limpia el buffer visual de la terminal
-  status          - Muestra procesos activos y telemetría de memoria
-  kill <proceso>  - Envía señal SIGKILL virtual para purgar procesos ('kill all')
+  status          - Muestra procesos activos y uso de memoria
+  kill <proceso>  - Envía señal para terminar procesos ('kill all')
   ls [-la]        - Lista los ficheros del directorio actual
-  cat <fichero>   - Vuelca el contenido de un fichero
-  man break       - Muestra el manual de arquitectura de Lock-in Breaker
+  cat <fichero>   - Muestra el contenido de un fichero
+  man break       - Muestra el manual de Lock-in Breaker
   base64 [-d] <s> - Codifica o decodifica cadenas en Base64
-  sudo <comando>  - Ejecuta un comando con privilegios de root (password: synthex2026)
+  sudo <comando>  - Ejecuta un comando con privilegios de superusuario
   nano <fichero>  - Abre el editor interactivo de ficheros
-  break           - Compila y ejecuta el purgador cuántico Lock-in Breaker
+  break           - Inicia el entorno de pruebas Lock-in Breaker
   exit            - Cierra la consola y regresa al Bento de Synthex`;
         this.addOutput(out);
         return { output: out };
@@ -286,21 +304,18 @@ Memoria residual en 0.0%. Núcleo bare-metal en ejecución de alta precisión.`;
         }
         const manPage = `LOCKIN-BREAKER(1)              Synthex System Manual             LOCKIN-BREAKER(1)
 
-NAME
-       break - Compila y ejecuta el purgador cuántico Lock-in Breaker
+NOMBRE
+       break - Inicia el entorno de pruebas Lock-in Breaker
 
-SYNOPSIS
+SINOPSIS
        break
 
-DESCRIPTION
-       Destruye bloques de vendor lock-in y bloatware en tiempo real utilizando
-       esferas cuánticas aceleradas por hardware a 60/120 FPS.
+DESCRIPCIÓN
+       Ejecuta el juego arcade de colisiones físicas vectoriales en tiempo real.
+       Los parámetros de inicio se encuentran en el archivo /bin/break.
+       (Nota: La edición de dicho archivo requiere privilegios de superusuario).
 
-       El comportamiento y la densidad de partículas del ejecutable están
-       gobernados por las variables del script de entorno /bin/break.
-       (Aviso: Modificar los parámetros del núcleo requiere privilegios de superusuario).
-
-SEE ALSO
+VÉASE TAMBIÉN
        status(1), kill(1), nano(1), sudo(8)
 
 Synthex Bare-Metal OS           Septiembre 2026                 LOCKIN-BREAKER(1)`.trim();
@@ -370,7 +385,13 @@ Synthex Bare-Metal OS           Septiembre 2026                 LOCKIN-BREAKER(1
       }
 
       case 'break': {
-        const out = `Compilando parámetros cuánticos y arrancando Lock-in Breaker...`;
+        if (this.processes.length > 0) {
+          const err = `break: error: memoria insuficiente. Hay procesos en segundo plano bloqueando la ejecución.\nUsa 'status' para consultar los procesos activos y 'kill all' para liberarla.`;
+          this.addOutput(err);
+          return { output: err };
+        }
+
+        const out = `Iniciando Lock-in Breaker...`;
         this.addOutput(out);
         return {
           output: out,
@@ -394,4 +415,87 @@ Synthex Bare-Metal OS           Septiembre 2026                 LOCKIN-BREAKER(1
       }
     }
   }
+
+  public autocomplete(rawInput: string): AutocompleteResult {
+    const commands = ['help', 'clear', 'status', 'kill', 'ls', 'cat', 'man', 'base64', 'sudo', 'nano', 'break', 'exit'];
+
+    if (!rawInput.includes(' ')) {
+      const prefix = rawInput.toLowerCase();
+      const matches = commands.filter((cmd) => cmd.startsWith(prefix));
+      if (matches.length === 0) {
+        return { completed: rawInput, candidates: [], hasMultiple: false };
+      }
+      if (matches.length === 1) {
+        return { completed: matches[0] + ' ', candidates: matches, hasMultiple: false };
+      }
+      const lcp = findLongestCommonPrefix(matches);
+      return { completed: lcp, candidates: matches, hasMultiple: true };
+    }
+
+    // Hay argumentos
+    const parts = rawInput.split(' ');
+    const cmd = parts[0].toLowerCase();
+    const lastArg = parts[parts.length - 1];
+    const prefixArgs = parts.slice(0, -1).join(' ') + ' ';
+
+    if (cmd === 'sudo' && parts.length === 2) {
+      const subPrefix = lastArg.toLowerCase();
+      const matches = commands.filter((c) => c !== 'sudo' && c.startsWith(subPrefix));
+      if (matches.length === 1) {
+        return { completed: prefixArgs + matches[0] + ' ', candidates: matches, hasMultiple: false };
+      }
+      if (matches.length > 1) {
+        const lcp = findLongestCommonPrefix(matches);
+        return { completed: prefixArgs + lcp, candidates: matches, hasMultiple: true };
+      }
+      return { completed: rawInput, candidates: [], hasMultiple: false };
+    }
+
+    if (cmd === 'kill') {
+      const processCandidates = [...this.processes.map((p) => p.name), 'all'];
+      const matches = processCandidates.filter((p) => p.toLowerCase().startsWith(lastArg.toLowerCase()));
+      if (matches.length === 1) {
+        return { completed: prefixArgs + matches[0], candidates: matches, hasMultiple: false };
+      }
+      if (matches.length > 1) {
+        const lcp = findLongestCommonPrefix(matches);
+        return { completed: prefixArgs + lcp, candidates: matches, hasMultiple: true };
+      }
+      return { completed: rawInput, candidates: [], hasMultiple: false };
+    }
+
+    if (cmd === 'cat' || cmd === 'nano' || cmd === 'ls') {
+      const allPaths = this.vfs.getAllPaths();
+      const fileOptions = new Set<string>();
+      for (const p of allPaths) {
+        const entry = this.vfs.getEntry(p);
+        const isDir = entry?.isDirectory || p === '/bin';
+        const formatted = isDir ? (p.endsWith('/') ? p : p + '/') : p;
+        fileOptions.add(formatted);
+        if (formatted.startsWith('/')) {
+          const rel = formatted.substring(1);
+          fileOptions.add(rel);
+        }
+      }
+      const fileList = Array.from(fileOptions);
+      const matches = fileList.filter((f) => f.startsWith(lastArg));
+      if (matches.length === 1) {
+        return { completed: prefixArgs + matches[0], candidates: matches, hasMultiple: false };
+      }
+      if (matches.length > 1) {
+        const lcp = findLongestCommonPrefix(matches);
+        return { completed: prefixArgs + lcp, candidates: matches, hasMultiple: true };
+      }
+      return { completed: rawInput, candidates: [], hasMultiple: false };
+    }
+
+    if (cmd === 'man') {
+      if ('break'.startsWith(lastArg.toLowerCase())) {
+        return { completed: prefixArgs + 'break', candidates: ['break'], hasMultiple: false };
+      }
+    }
+
+    return { completed: rawInput, candidates: [], hasMultiple: false };
+  }
 }
+

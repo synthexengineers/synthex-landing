@@ -1,0 +1,49 @@
+---
+// TerminalNanoView.astro - Mini-editor GNU Nano para edición de ficheros virtuales
+---
+
+<div id="bm-view-nano" class="hidden flex-1 flex-col bg-[#121412] text-xs md:text-sm font-code overflow-hidden relative">
+  <!-- Barra Superior de Nano -->
+  <div class="h-8 px-3.5 bg-brand-slate border-b border-white/10 flex items-center justify-between text-xs text-white/90 shrink-0 select-none">
+    <span class="font-bold text-brand-pistachio">GNU nano 2.9.3</span>
+    <span class="text-white/70">Fichero: <strong class="text-white">/bin/break</strong></span>
+    <div class="flex items-center gap-2">
+      <button
+        id="nano-btn-save-top"
+        type="button"
+        class="px-2.5 py-0.5 rounded bg-brand-pistachio/20 hover:bg-brand-pistachio/30 text-brand-pistachio font-bold transition-colors cursor-pointer border border-brand-pistachio/40"
+      >
+        ^O Guardar
+      </button>
+      <button
+        id="nano-btn-exit-top"
+        type="button"
+        class="px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white font-bold transition-colors cursor-pointer border border-white/20"
+      >
+        ^X Salir
+      </button>
+    </div>
+  </div>
+
+  <!-- Área de Edición de Texto -->
+  <div class="flex-1 p-3.5 overflow-hidden relative flex flex-col">
+    <textarea
+      id="nano-textarea"
+      spellcheck="false"
+      class="w-full flex-1 bg-transparent text-brand-pistachio font-code text-xs md:text-sm leading-relaxed outline-none border-none resize-none p-0 focus:ring-0"
+    ></textarea>
+    <div id="nano-status-msg" class="text-xs text-brand-pistachio font-bold py-1 hidden"></div>
+  </div>
+
+  <!-- Barra Inferior de Atajos Nano -->
+  <div class="p-2.5 bg-[#161916] border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs text-white/70 shrink-0 select-none">
+    <div><span class="text-brand-pistachio font-bold">^O</span> Guardar</div>
+    <div><span class="text-brand-pistachio font-bold">^R</span> Leer Fich.</div>
+    <div><span class="text-brand-pistachio font-bold">^W</span> Dónde está</div>
+    <div><span class="text-brand-pistachio font-bold">^K</span> Cortar</div>
+    <div><span class="text-brand-pistachio font-bold">^X</span> Salir</div>
+    <div><span class="text-brand-pistachio font-bold">^J</span> Justificar</div>
+    <div><span class="text-brand-pistachio font-bold">^C</span> Posición</div>
+    <div><span class="text-brand-pistachio font-bold">^T</span> Ortografía</div>
+  </div>
+</div>
