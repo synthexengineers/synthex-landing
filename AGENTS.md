@@ -126,8 +126,8 @@ brand/landing/
    - Queda terminantemente prohibido ejecutar servidores de desarrollo en segundo plano (`npm run dev`, `astro dev`) o lanzar subagentes de navegación / herramientas de navegador a menos que Daniel lo pida explícitamente. Las verificaciones automáticas se limitan a `npm run check` y `npm run build`.
 8. **Prohibición Taxativa de Marcar Tareas como Hechas:**
    - El agente NUNCA debe marcar checkboxes como completadas (`[x]`) en planes, roadmaps o documentos de tareas. La verificación y marcado de tareas completadas corresponde única y exclusivamente a Daniel.
-9. **Desarrollo Guiado por Pruebas (TDD Obligatorio) y Estándares de Calidad en Features:**
-   - Toda nueva funcionalidad, módulo interactivo o lógica de negocio (incluyendo shells, parsers de comandos, máquinas de estado y motores matemáticos/cinemáticos) debe diseñarse e implementarse obligatoriamente bajo **TDD estricto (Red -> Green -> Refactor)** con pruebas unitarias (`npm test` vía Vitest).
+9. **Desarrollo Guiado por Pruebas (TDD Obligatorio) y Resolución de Fallos:**
+   - Toda nueva funcionalidad, módulo interactivo, refactorización o **resolución de bugs y fallos de desarrollo** debe ejecutarse obligatoriamente bajo **TDD estricto (Red -> Green -> Refactor)** con pruebas unitarias (`npm test` vía Vitest): primero escribir la prueba que reproduce el fallo, luego implementar la corrección mínima limpia y finalmente refactorizar asegurando que toda la suite pase en verde.
    - Se debe aislar la lógica nuclear en módulos TypeScript testeables de forma determinista antes de su acoplamiento visual al DOM, garantizando cobertura $\ge 80\%$, prevención estricta de XSS y cumplimiento de estándares ISO (ISO/IEC 25010, ISO/IEC 27001 e ISO/IEC/IEEE 29119).
 10. **Erradicación del Lima Cinético (#CCF586) y Enfoque en Pasteles:**
     - Queda prohibido el uso de tonos lima estridentes, fosforitos o neón (`#CCF586`). Todos los acentos y superficies deben ceñirse a tonalidades suaves y pasteles derivadas del **Pistacho Corporativo (`#E0F9B5`)**, con máxima sobriedad y armonía visual.
