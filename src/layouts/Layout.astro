@@ -130,7 +130,9 @@ const jsonLd = {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isMobileOrTouch =
         window.matchMedia('(max-width: 768px)').matches ||
-        window.matchMedia('(pointer: coarse)').matches;
+        window.matchMedia('(pointer: coarse)').matches ||
+        window.matchMedia('(hover: none)').matches ||
+        (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
 
       // Lenis Smooth Scroll exclusivo para escritorio con ratón/trackpad (en móvil se usa scroll nativo a 60/120Hz)
       if (!prefersReducedMotion && !isMobileOrTouch) {
