@@ -95,7 +95,7 @@ brand/landing/
 1. **Aislamiento Canónico de Marca (Regla Inmutable):**
    - La web es estrictamente la carta de presentación institucional de **Synthex** como estudio de ingeniería de software.
    - **Queda taxativamente prohibido nombrar a Synthex Gym ERP, gimnasios, tornos o cualquier producto o submarca.**
-   - **Servicios Profesionales Públicos:** Se autoriza y regula la publicación oficial de servicios profesionales de **Auditoría de Ciberseguridad (Web/API/Móvil, NIS2/ENS) e Ingeniería de Software (Bolsas de horas, Retainers DevSecOps)** con precios públicos cerrados según el Vault (`vault/Finanzas/Synthex - Catálogo de Servicios, Tarifas y Cálculo de Rentabilidades.md`). La división de Videojuegos permanece en reserva en el Vault.
+   - **Servicios Profesionales Públicos:** Se autoriza y regula la publicación oficial de servicios profesionales de **Ingeniería de Software (desarrollo y optimización de aplicaciones web y móviles, automatización de procesos de datos e integración, Bolsas de horas prepagadas y Retainers DevSecOps) y Auditorías de Ciberseguridad Ofensiva (Web/API/Móvil, NIS2/ENS)** con precios públicos cerrados según el Vault (`vault/Finanzas/Synthex - Catálogo de Servicios, Tarifas y Cálculo de Rentabilidades.md`). Se establece que la **Modalidad 4 (Soporte Bajo Demanda) queda obligatoriamente sujeta a estudio previo de viabilidad y capacidad técnica**, sin aceptación automática garantizada. La división de Videojuegos permanece en reserva en el Vault.
 2. **Internacionalización y Enrutamiento i18n (Español e Inglés):**
    - **Idiomas Soportados:** Español (`es`) e Inglés (`en`).
    - **Idioma por Defecto:** Detección automática del idioma del navegador del visitante (`navigator.language`).
@@ -178,4 +178,6 @@ brand/landing/
 - **2026-09-22**:
   - Incorporación mandatoria de TDD (Test-Driven Development) con Vitest para el desarrollo de features y lógica frontend interactiva (shells, parsers, VFS, máquinas de estado y física de juegos) en `brand/landing/`.
   - Definición de directivas estéticas puras Synthex: erradicación definitiva del Lima Cinético (`#CCF586`) en favor de tonos pasteles inspirados en el Pistacho (`#E0F9B5`), suelo tipográfico ergonómico de 13-14px para metadatos y 15-16px para cuerpos, reestructuración de la terminal bare-metal a un stream continuo nativo Unix, y oscurecimiento con grano analógico 35mm para el pie de página.
+- **2026-09-26**:
+  - Incorporación de directivas pedagógicas para el portal de servicios públicos (`F-BRD-02`): integración de bocadillos informativos interactivos `(?)` (tooltips/popovers accesibles) para términos técnicos (RoE, Retesting, Rollover, OWASP, SSL Pinning), casos de uso exhaustivos en las 4 modalidades abarcando desarrollo de software, modernización, automatización de procesos y ciberseguridad, y clarificación mandatoria de que la Modalidad 4 (Soporte Bajo Demanda) queda sujeta a estudio previo de viabilidad sin aceptación automática garantizada.
 
