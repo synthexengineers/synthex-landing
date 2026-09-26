@@ -7,10 +7,10 @@
 - **Jerarquía Piramidal:** Subordinado directamente a la memoria de marca [`brand/AGENTS.md`](file:///a:/Daniel/Documents/Proyectos/synthex/brand/AGENTS.md) y a la memoria raíz [`./AGENTS.md`](file:///a:/Daniel/Documents/Proyectos/synthex/AGENTS.md).
 - **Fuente Única de Verdad (SSOT):**
   - La especificación de diseño, narrativa, i18n y suite cinemática reside **EXCLUSIVAMENTE en:**
-    $\rightarrow$ [`vault/Empresas/Web Corporativa y Presencia Digital de Marca.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Empresas/Web%20Corporativa%20y%20Presencia%20Digital%20de%20Marca.md).
+    $\rightarrow$ [`vault/Proyectos/Web de Marca Synthex.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Proyectos/Web%20de%20Marca%20Synthex.md).
   - La planificación de fases, tareas accionables y Definition of Done reside **EXCLUSIVAMENTE en:**
-    $\rightarrow$ [`vault/Requisitos/Plan de Tareas y Roadmap - Web de Marca Synthex.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Requisitos/Plan%20de%20Tareas%20y%20Roadmap%20-%20Web%20de%20Marca%20Synthex.md).
-  - El sistema de diseño y tokens residen en [`vault/Arquitecturas/Sistema de Diseño y Guía de Estilo Visual.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Arquitecturas/Sistema%20de%20Dise%C3%B1o%20y%20Gu%C3%ADa%20de%20Estilo%20Visual.md) y [`brand/02-guidelines/tokens.json`](file:///a:/Daniel/Documents/Proyectos/synthex/brand/02-guidelines/tokens.json).
+    $\rightarrow$ [`vault/Planes/Web de Marca Synthex - Web.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Planes/Web%20de%20Marca%20Synthex%20-%20Web.md).
+  - El sistema de diseño y tokens residen en [`vault/Arquitecturas/Synthex - Sistema de Diseño y Guía de Estilo Visual.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Arquitecturas/Synthex%20-%20Sistema%20de%20Dise%C3%B1o%20y%20Gu%C3%ADa%20de%20Estilo%20Visual.md) y [`brand/02-guidelines/tokens.json`](file:///a:/Daniel/Documents/Proyectos/synthex/brand/02-guidelines/tokens.json).
 
 ---
 
@@ -95,7 +95,7 @@ brand/landing/
 1. **Aislamiento Canónico de Marca (Regla Inmutable):**
    - La web es estrictamente la carta de presentación institucional de **Synthex** como estudio de ingeniería de software.
    - **Queda taxativamente prohibido nombrar a Synthex Gym ERP, gimnasios, tornos o cualquier producto o submarca.**
-   - Los departamentos a futuro (Ciberseguridad y Videojuegos) residen exclusivamente en el Vault y **no deben publicitarse en la web de marca**.
+   - **Servicios Profesionales Públicos:** Se autoriza y regula la publicación oficial de servicios profesionales de **Auditoría de Ciberseguridad (Web/API/Móvil, NIS2/ENS) e Ingeniería de Software (Bolsas de horas, Retainers DevSecOps)** con precios públicos cerrados según el Vault (`vault/Finanzas/Synthex - Catálogo de Servicios, Tarifas y Cálculo de Rentabilidades.md`). La división de Videojuegos permanece en reserva en el Vault.
 2. **Internacionalización y Enrutamiento i18n (Español e Inglés):**
    - **Idiomas Soportados:** Español (`es`) e Inglés (`en`).
    - **Idioma por Defecto:** Detección automática del idioma del navegador del visitante (`navigator.language`).
@@ -161,7 +161,7 @@ brand/landing/
   - Incorporación del sistema de internacionalización i18n (`es`/`en`) con intermediario de redirección por navegador y selector animado *in-place* mediante expansión radial sin recarga.
   - Formalización del principio rector de Synthex: **Limpio, profesional y rápido**.
   - Fijada la directiva innegociable de uso de las últimas versiones estables de todo el software contra CVEs.
-  - Integración de la skill `roadmap` y vinculación del plan formal de tareas en `vault/Requisitos/Plan de Tareas y Roadmap - Web de Marca Synthex.md`.
+  - Integración de la skill `roadmap` y vinculación del plan formal de tareas en `vault/Planes/Web de Marca Synthex - Web.md`.
   - Configuración del despliegue en Netlify bajo el proyecto `synthex-landing` con `netlify.toml`, cabeceras de seguridad HTTP de grado bancario (HSTS, CSP, X-Frame-Options: DENY) y reglas de caché inmutable.
   - Inicialización de repositorio Git local en `brand/landing/` (`main`) con commits atómicos ordenados por fase para posterior push a GitHub por Daniel.
 - **2026-09-21**:
