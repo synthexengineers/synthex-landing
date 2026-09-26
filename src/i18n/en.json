@@ -17,7 +17,9 @@
     "study": "Studio",
     "manifesto": "Manifesto",
     "contact": "Contact",
-    "cmd_k": "Search..."
+    "cmd_k": "Search...",
+    "services": "Services",
+    "services_url": "/en/services/"
   },
   "hero": {
     "headline_prefix": "The standard of excellence in",
@@ -166,5 +168,198 @@
     "footer_nav": "↑↓ navigate",
     "footer_select": "↵ select",
     "footer_calc": "calc active"
+  },
+  "services": {
+    "meta": {
+      "title": "Software Engineering & Cybersecurity Services • Synthex",
+      "description": "Fixed public pricing for security audits, web & mobile application engineering, process automation, and DevSecOps flex packs.",
+      "og_title": "Synthex • Public Services & Pricing Catalog",
+      "og_description": "High-precision software engineering, penetration testing with 30-day retesting included, and flexible engineering hour packs."
+    },
+    "hero": {
+      "kicker": "// PUBLIC AND FIXED PRICING",
+      "title": "Engineering and security services without commercial opacity.",
+      "subtitle": "Transparent pricing and granular technical scope. No blind contact forms, no inflated estimates, and uncompromised forensic rigor."
+    },
+    "nav_tabs": {
+      "fixed": "Audits & Pentesting",
+      "packs": "Flex Packs",
+      "retainers": "DevSecOps Retainers",
+      "on_demand": "On-Demand Support"
+    },
+    "tooltips": {
+      "roe_title": "Rules of Engagement (RoE)",
+      "roe_desc": "Formal contractual document signed before commencement defining target IPs, domains, testing windows, and operational redlines to ensure intrusive tests never disrupt live business operations.",
+      "retesting_title": "30-Day Retesting Included",
+      "retesting_desc": "After initial report delivery, you have 30 calendar days to patch vulnerabilities. Synthex re-executes vectors against reported findings at no extra charge to issue the final verified remediation report.",
+      "box_mode_title": "Grey Box vs. Black Box",
+      "box_mode_desc": "In grey-box testing, we audit with authenticated test credentials to evaluate internal roles and business logic. In black-box testing, we simulate a blind external adversary with zero prior access.",
+      "rollover_title": "Rollover Clause (50%)",
+      "rollover_desc": "Up to 50% of unused hours in a given month roll over automatically into the following month, ensuring you never lose investment if your release cycle temporarily pauses.",
+      "sla_title": "Service Level Agreement (SLA)",
+      "sla_desc": "Guaranteed maximum time window for technical response and triage during business days (Monday through Friday).",
+      "triage_title": "Admission Subject to Prior Triage",
+      "triage_desc": "This mode does not guarantee automatic acceptance. We analyze technical feasibility, criticality, and team bandwidth prior to admitting any engagement to protect our engineering standards.",
+      "enac_title": "Independent Forensic Delimitation",
+      "enac_desc": "Synthex issues independent technical forensic reports and diagnostic gap analyses. Under EU/Spanish regulations, accredited official certifications are legally reserved for accredited Certification Bodies under ISO/IEC 17021."
+    },
+    "fixed": {
+      "section_kicker": "Turnkey Engagements",
+      "section_title": "Forensic Audits & Penetration Testing",
+      "section_desc": "Security evaluations based on rigorous OWASP standards, reproducible deterministic proofs of concept, and 30-day retesting included.",
+      "vat_note": "Fixed pricing (+ VAT where applicable). Reverse-charge VAT exempt for EU business customers with VIES.",
+      "cta": "Request audit",
+      "badge_retest": "30-day retesting included",
+      "use_cases_heading": "When to contract a turnkey project?",
+      "items": {
+        "web_api": {
+          "title": "Web & API Audit",
+          "subtitle": "Standard penetration testing for web apps and mission-critical APIs",
+          "scope": "1 Web Application + associated API (up to 20 endpoints or critical business flows). Grey-box or black-box methodology.",
+          "deliverables": [
+            "Formally defined Rules of Engagement (RoE)",
+            "Technical Forensic Report with reproducible PoCs",
+            "Executive Summary for C-suite without technical jargon",
+            "Remediation verification (30-day retesting included)"
+          ]
+        },
+        "full_stack": {
+          "title": "Full-Stack Audit",
+          "subtitle": "Web + Native/Hybrid Mobile App (iOS and Android)",
+          "scope": "1 Web + Mobile App (iOS & Android). Binary reverse engineering (APK/IPA), SSL pinning verification, and secure storage audit.",
+          "deliverables": [
+            "Everything included in the Web & API Audit",
+            "Mobile-specific forensic report (OWASP Mobile Top 10)",
+            "Keystore / Keychain token leakage analysis",
+            "30-day retesting across Web, API, and Mobile App"
+          ]
+        },
+        "nis2_ens": {
+          "title": "NIS2 / ENS Audit",
+          "subtitle": "Technical gap analysis and hardening for European directives",
+          "scope": "Technical Gap Analysis of cloud/on-premise infrastructure, host hardening, encryption policies, and IAM access controls.",
+          "deliverables": [
+            "NIS2 / ENS compliance gap matrix",
+            "Risk-prioritized Technical Remediation Master Plan",
+            "Server and container hardening implementation guide",
+            "Technical verification of implemented security controls"
+          ]
+        }
+      },
+      "use_cases": {
+        "pre_launch_title": "Imminent Production Launch",
+        "pre_launch_desc": "Certify that your web application or API harbors zero exploitable vulnerabilities before opening it to thousands of real users.",
+        "due_diligence_title": "Funding Rounds & Due Diligence",
+        "due_diligence_desc": "Provide independent security proof demanded by venture capital funds or institutional investors during technical due diligence.",
+        "mobile_banking_title": "Apps with Payments or Health Data",
+        "mobile_banking_desc": "Protect sensitive payment tokens or healthcare information safeguarded by GDPR Art. 9 against local storage leakage.",
+        "store_publishing_title": "Pre-Store Submission Audit",
+        "store_publishing_desc": "Validate SSL pinning configurations and binary obfuscation prior to submitting to Google Play and Apple App Store.",
+        "nis2_compliance_title": "Regulatory Mandate NIS2 / ENS",
+        "nis2_compliance_desc": "Essential and important entities or public administration suppliers requiring demonstrable cybersecurity compliance.",
+        "b2b_procurement_title": "Enterprise B2B Procurement",
+        "b2b_procurement_desc": "Pass stringent security vetting questionnaires and third-party vendor risk assessments imposed by corporate clients."
+      }
+    },
+    "packs": {
+      "section_kicker": "Flexible Engineering",
+      "section_title": "Prepaid Hour Packs (Flex Packs)",
+      "section_desc": "Technical software engineering and security hours without recurring monthly fees. Flexible consumption on-demand for development, automation, or hardening.",
+      "selector_label": "Select hour tier:",
+      "badge_savings": "Save",
+      "hourly_rate": "per hour",
+      "validity": "Validity",
+      "sla": "Response SLA",
+      "cta": "Purchase flex pack",
+      "use_cases_heading": "What can you use a flex pack for?",
+      "items": {
+        "starter": {
+          "title": "Starter Pack",
+          "hours_label": "20 engineering hours",
+          "desc": "Ideal for targeted security code reviews, host hardening, or bespoke automation scripts."
+        },
+        "growth": {
+          "title": "Growth Pack",
+          "hours_label": "40 engineering hours",
+          "desc": "Designed for complex API integrations, data process automation, or quarterly technical support."
+        },
+        "enterprise": {
+          "title": "Enterprise Pack",
+          "hours_label": "60 engineering hours",
+          "desc": "Maximum flexibility for database performance bottlenecks, architectural refactoring, and senior advisory."
+        }
+      },
+      "use_cases": {
+        "code_review_title": "Security Code Review",
+        "code_review_desc": "Manual audit of mission-critical Pull Requests prior to production releases to validate authentication logic and payment flows.",
+        "server_hardening_title": "Host & Infrastructure Hardening",
+        "server_hardening_desc": "Hardening Linux hosts, strict firewalling (iptables/UFW), SSH bastioning, and Docker container isolation.",
+        "automation_title": "Business Process Automation",
+        "automation_desc": "Building high-performance data pipelines, webhook automation, and custom integration scripts to eradicate manual work.",
+        "api_integration_title": "Micro-Features & Connectors",
+        "api_integration_desc": "Integrating payment gateways (Stripe/Redsys), Passkeys authentication, or third-party APIs without hiring full-time staff.",
+        "performance_title": "Performance Tuning & Bottlenecks",
+        "performance_desc": "Refactoring slow SQL queries, remediating legacy code debt, and mitigating high-concurrency race conditions.",
+        "architecture_title": "Architecture & Cryptography Advisory",
+        "architecture_desc": "Designing robust cryptographic schemes, secure database encryption at rest, and deterministic software architectures."
+      }
+    },
+    "retainers": {
+      "section_kicker": "Guaranteed Monthly Capacity",
+      "section_title": "DevSecOps & Continuous Engineering Retainers",
+      "section_desc": "A dedicated senior software and security engineer embedded in your agile sprints. Continuous support with an automatic rollover clause for unused hours.",
+      "monthly": "per month",
+      "rollover_note": "Up to 50% of unused hours roll over automatically to the following month.",
+      "cta": "Subscribe to retainer",
+      "use_cases_heading": "When to contract a monthly retainer?",
+      "items": {
+        "basic": {
+          "title": "Basic Retainer",
+          "subtitle": "10 hours / month guaranteed",
+          "desc": "Continuous technical oversight and security release review for growing tech startups."
+        },
+        "pro": {
+          "title": "Pro Retainer",
+          "subtitle": "20 hours / month guaranteed",
+          "desc": "Advanced senior engineering and security capacity deeply integrated into your agile sprint cadence."
+        }
+      },
+      "use_cases": {
+        "devsecops_title": "DevSecOps Sprint Integration",
+        "devsecops_desc": "Continuous review of incoming releases, software composition analysis (SCA), and secure CI/CD pipeline enforcement.",
+        "dependency_title": "Proactive Vulnerability Management",
+        "dependency_desc": "Early detection and prompt patching against newly disclosed CVEs affecting your production dependencies.",
+        "fractional_cto_title": "Fractional CTO / Lead Engineer",
+        "fractional_cto_desc": "Senior leadership in architectural decisions, database modeling, and software engineering best practices for in-house teams.",
+        "sprint_security_title": "Continuous Quality & Standards",
+        "sprint_security_desc": "Systematic testing and ongoing enforcement of ISO standards (25010 / 27001) throughout each development iteration."
+      }
+    },
+    "on_demand": {
+      "section_kicker": "Time & Materials",
+      "section_title": "On-Demand Support",
+      "section_desc": "Direct hourly rate for unforeseen technical emergencies, mission-critical incidents, or trusted long-term partners.",
+      "standard_title": "Standard Rate",
+      "standard_rate": "€50.00 / hour",
+      "emergency_title": "Emergency Rate (<4h or weekend)",
+      "emergency_rate": "€75.00 / hour",
+      "warning_title": "Mandatory Prior Triage & Admission Condition",
+      "warning_desc": "This mode does not guarantee automatic acceptance. Every request requires prior evaluation of technical feasibility and operational bandwidth. We reserve the right to decline engagements that do not align with our engineering standards or availability.",
+      "cta": "Check feasibility",
+      "use_cases_heading": "When does this support mode apply?",
+      "use_cases": {
+        "emergency_title": "Production Outages & Firefighting",
+        "emergency_desc": "Immediate emergency intervention for unexpected service crashes, database deadlocks, or active security incidents.",
+        "partners_title": "Trusted Long-Term Partners",
+        "partners_desc": "Established commercial relationships requiring sporadic ad-hoc engineering support billed by precise minutes worked.",
+        "diagnosis_title": "Surgical Single-Issue Diagnosis",
+        "diagnosis_desc": "Express forensic breakdown of an elusive bug or critical bottleneck that does not warrant a 20-hour pack."
+      }
+    },
+    "disclaimer": {
+      "badge": "Technical Honesty Notice",
+      "title": "Forensic Delimitation & Legal Framework",
+      "text": "Synthex issues independent technical forensic diagnostic reports, remediation master plans, and adequacy audits. Under applicable EU and national legislation (Regulation EC 765/2008 and Spanish Industry Law 21/1992), official accredited certificates under standards such as ISO 27001 or ENS are legally reserved for accredited Certification Bodies under ISO/IEC 17021. Our deliverables constitute forensic engineering assessments and high-fidelity diagnostic audits, not regulated certifications."
+    }
   }
 }

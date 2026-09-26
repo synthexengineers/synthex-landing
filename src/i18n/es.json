@@ -17,7 +17,9 @@
     "study": "Estudio",
     "manifesto": "Manifiesto",
     "contact": "Contacto",
-    "cmd_k": "Buscar..."
+    "cmd_k": "Buscar...",
+    "services": "Servicios",
+    "services_url": "/es/servicios/"
   },
   "hero": {
     "headline_prefix": "El estándar de excelencia en",
@@ -166,5 +168,198 @@
     "footer_nav": "↑↓ navegar",
     "footer_select": "↵ seleccionar",
     "footer_calc": "calc activa"
+  },
+  "services": {
+    "meta": {
+      "title": "Servicios de Ingeniería de Software y Ciberseguridad • Synthex",
+      "description": "Tarifas públicas y cerradas para auditorías de seguridad, desarrollo de aplicaciones web y móviles, automatización de procesos y bolsas de horas DevSecOps.",
+      "og_title": "Synthex • Catálogo de Servicios y Tarifas Públicas",
+      "og_description": "Ingeniería de software de alta precisión, auditorías de pentesting con retesting a 30 días y bolsas de horas flexibles."
+    },
+    "hero": {
+      "kicker": "// TARIFAS PÚBLICAS Y CERRADAS",
+      "title": "Servicios de ingeniería y seguridad sin opacidad comercial.",
+      "subtitle": "Precios transparentes y alcance técnico definido al detalle. Sin formularios a ciegas, sin estimaciones infladas y con total rigor pericial."
+    },
+    "nav_tabs": {
+      "fixed": "Auditorías y Pentesting",
+      "packs": "Bolsas de Horas",
+      "retainers": "Retainers DevSecOps",
+      "on_demand": "Soporte Bajo Demanda"
+    },
+    "tooltips": {
+      "roe_title": "Reglas de Compromiso (RoE)",
+      "roe_desc": "Documento contractual formal firmado antes de iniciar que delimita IPs, dominios, ventanas horarias y líneas rojas para garantizar que las pruebas intrusivas no interrumpan la operativa de tu negocio.",
+      "retesting_title": "Retesting a 30 Días Incluido",
+      "retesting_desc": "Tras entregar el informe inicial, dispones de 30 días naturales para corregir las vulnerabilidades. Synthex vuelve a ejecutar los vectores sobre esos hallazgos sin coste adicional para emitir la memoria final con los fallos subsanados.",
+      "box_mode_title": "Caja Gris vs. Caja Negra",
+      "box_mode_desc": "En caja gris auditamos con credenciales de usuario para evaluar permisos internos y lógica de negocio. En caja negra simulamos a un atacante externo ciego sin accesos previos.",
+      "rollover_title": "Cláusula de Rollover (50%)",
+      "rollover_desc": "Hasta el 50% de las horas no utilizadas en un mes se acumulan automáticamente para el mes posterior, evitando que pierdas tu inversión si el ritmo de desarrollo se pausa temporalmente.",
+      "sla_title": "Acuerdo de Nivel de Servicio (SLA)",
+      "sla_desc": "Tiempo máximo garantizado para la primera respuesta técnica y triaje de incidencias en días laborables de lunes a viernes.",
+      "triage_title": "Admisión Sujeta a Validación",
+      "triage_desc": "Esta modalidad no garantiza aceptación automática. Analizamos la viabilidad técnica, criticidad y disponibilidad antes de admitir cualquier intervención para proteger nuestros estándares de calidad.",
+      "enac_title": "Delimitación Pericial sin ENAC",
+      "enac_desc": "Synthex emite informes periciales técnicos y memorias de diagnóstico independiente. Conforme a la legislación vigente, la emisión de sellos y certificados oficiales acreditados está reservada legalmente a entidades acreditadas por ENAC bajo ISO/IEC 17021."
+    },
+    "fixed": {
+      "section_kicker": "Proyectos Llave en Mano",
+      "section_title": "Auditorías Periciales y Pruebas de Intrusión",
+      "section_desc": "Evaluaciones de seguridad con metodología rigurosa (OWASP), evidencias reproducibles deterministas y retesting a 30 días incluido.",
+      "vat_note": "PVP cerrado (+ IVA si aplica). Facturación intracomunitaria exenta con VIES.",
+      "cta": "Solicitar auditoría",
+      "badge_retest": "Retesting a 30 días incluido",
+      "use_cases_heading": "¿Cuándo contratar un proyecto cerrado?",
+      "items": {
+        "web_api": {
+          "title": "Auditoría Web & API",
+          "subtitle": "Pentesting estándar para aplicaciones web y APIs críticas",
+          "scope": "1 Aplicación Web + API asociada (hasta 20 endpoints o flujos de negocio críticos). Modalidad caja gris o negra.",
+          "deliverables": [
+            "Reglas de Compromiso (RoE) delimitadas",
+            "Memoria Pericial Técnica con PoCs reproducibles",
+            "Resumen Ejecutivo para dirección sin jerga técnica",
+            "Verificación de remediación (retesting 30 días)"
+          ]
+        },
+        "full_stack": {
+          "title": "Auditoría Full-Stack",
+          "subtitle": "Web + Aplicación Móvil nativa/híbrida (iOS y Android)",
+          "scope": "1 Web + App Móvil (iOS & Android). Ingeniería inversa de binarios APK/IPA, validación de SSL pinning y almacenamiento seguro.",
+          "deliverables": [
+            "Todo lo incluido en la Auditoría Web & API",
+            "Informe pericial específico de vector móvil (OWASP Mobile)",
+            "Análisis de fuga de tokens en Keystore / Keychain",
+            "Retesting a 30 días en Web, API y App Móvil"
+          ]
+        },
+        "nis2_ens": {
+          "title": "Auditoría NIS2 / ENS",
+          "subtitle": "Diagnóstico y adecuación técnica para directivas europeas",
+          "scope": "Gap Analysis técnico de arquitectura cloud/on-premise, bastionado de servidores, políticas de cifrado y controles IAM.",
+          "deliverables": [
+            "Matriz de brechas normativas NIS2 / ENS",
+            "Plan Director de Adecuación Técnica priorizado por riesgo",
+            "Guía de hardening de servidores y contenedores",
+            "Verificación técnica de controles aplicados"
+          ]
+        }
+      },
+      "use_cases": {
+        "pre_launch_title": "Lanzamiento Inminente a Producción",
+        "pre_launch_desc": "Certificar que tu aplicación web o API no presenta vulnerabilidades explotables antes de abrirla a miles de usuarios reales.",
+        "due_diligence_title": "Rondas de Inversión y Due Diligence",
+        "due_diligence_desc": "Aportar una auditoría de seguridad independiente requerida por fondos de capital riesgo o inversores en procesos de auditoría técnica.",
+        "mobile_banking_title": "Apps con Pagos o Datos Médicos",
+        "mobile_banking_desc": "Proteger flujos financieros sensibles o datos de salud protegidos por el Art. 9 del RGPD frente a fugas de almacenamiento local.",
+        "store_publishing_title": "Validación Previa a Stores",
+        "store_publishing_desc": "Verificar configuraciones de SSL pinning y ofuscación de código antes del envío a Google Play y Apple App Store.",
+        "nis2_compliance_title": "Exigencia Normativa NIS2 / ENS",
+        "nis2_compliance_desc": "Empresas de sectores esenciales o proveedores de la administración que necesitan acreditar medidas de ciberseguridad efectivas.",
+        "b2b_procurement_title": "Homologación con Grandes Clientes",
+        "b2b_procurement_desc": "Superar los cuestionarios y requerimientos de seguridad impuestos por clientes corporativos exigentes."
+      }
+    },
+    "packs": {
+      "section_kicker": "Ingeniería Flexible",
+      "section_title": "Bolsas de Horas Prepagadas (Flex Packs)",
+      "section_desc": "Saldo de horas técnicas de software y seguridad sin cuotas fijas mensuales. Consumo flexible a tu ritmo para desarrollo, automatización o bastionado.",
+      "selector_label": "Seleccionar volumen de horas:",
+      "badge_savings": "Ahorro del",
+      "hourly_rate": "la hora",
+      "validity": "Validez",
+      "sla": "SLA de respuesta",
+      "cta": "Adquirir bolsa de horas",
+      "use_cases_heading": "¿Para qué puedes usar una bolsa de horas?",
+      "items": {
+        "starter": {
+          "title": "Pack Starter",
+          "hours_label": "20 horas de ingeniería",
+          "desc": "Ideal para revisiones puntuales de código, hardening de servidores o automatización de scripts específicos."
+        },
+        "growth": {
+          "title": "Pack Growth",
+          "hours_label": "40 horas de ingeniería",
+          "desc": "Pensado para desarrollo de integraciones API, automatización de procesos o acompañamiento técnico trimestral."
+        },
+        "enterprise": {
+          "title": "Pack Enterprise",
+          "hours_label": "60 horas de ingeniería",
+          "desc": "Máxima flexibilidad para optimización de cuellos de botella, refactorización y consultoría avanzada de arquitectura."
+        }
+      },
+      "use_cases": {
+        "code_review_title": "Revisión de Seguridad de Código",
+        "code_review_desc": "Auditoría manual de Pull Requests críticas previas al paso a producción para validar lógica de autenticación o pagos.",
+        "server_hardening_title": "Hardening de Servidores e Infraestructura",
+        "server_hardening_desc": "Bastionado de servidores Linux, cortafuegos (iptables/UFW), reglas estrictas de SSH y aislamiento de contenedores Docker.",
+        "automation_title": "Automatización de Procesos de Negocio",
+        "automation_desc": "Creación de pipelines de datos, automatización de webhooks y desarrollo de scripts para eliminar tareas manuales repetitivas.",
+        "api_integration_title": "Desarrollo de Micro-Features y Conectores",
+        "api_integration_desc": "Integración de pasarelas de pago (Stripe/Redsys), autenticación con Passkeys o conexión con APIs de terceros sin contratar personal fijo.",
+        "performance_title": "Optimización de Rendimiento y Cuellos de Botella",
+        "performance_desc": "Refactorización de consultas SQL lentas, saneamiento de código legacy y mitigación de problemas de concurrencia.",
+        "architecture_title": "Consultoría de Arquitectura y Criptografía",
+        "architecture_desc": "Diseño de esquemas criptográficos robustos, cifrado de bases de datos y modelado de arquitecturas deterministas."
+      }
+    },
+    "retainers": {
+      "section_kicker": "Capacidad Mensual Garantizada",
+      "section_title": "Retainers DevSecOps e Ingeniería Continua",
+      "section_desc": "Un perfil senior de ingeniería y seguridad integrado en tus sprints de desarrollo. Asistencia continua y cláusula de traspaso de horas no consumidas.",
+      "monthly": "al mes",
+      "rollover_note": "Traspaso de hasta el 50% de horas no usadas al mes siguiente.",
+      "cta": "Contratar retainer",
+      "use_cases_heading": "¿Cuándo contratar un retainer mensual?",
+      "items": {
+        "basic": {
+          "title": "Retainer Basic",
+          "subtitle": "10 horas / mes garantizadas",
+          "desc": "Supervisión técnica continua para startups en crecimiento y auditoría de releases."
+        },
+        "pro": {
+          "title": "Retainer Pro",
+          "subtitle": "20 horas / mes garantizadas",
+          "desc": "Capacidad avanzada de ingeniería y seguridad integrada de lleno en el ciclo ágil."
+        }
+      },
+      "use_cases": {
+        "devsecops_title": "Acompañamiento DevSecOps en Sprints",
+        "devsecops_desc": "Revisión continua de nuevas releases, auditoría de dependencias (SCA) y supervisión de pipelines CI/CD seguros.",
+        "dependency_title": "Gestión Proactiva de Vulnerabilidades",
+        "dependency_desc": "Detección temprana y parches de seguridad contra nuevos CVEs que afecten a tus librerías de producción.",
+        "fractional_cto_title": "Lead Engineer / CTO on-Demand",
+        "fractional_cto_desc": "Supervisión senior en decisiones de arquitectura, diseño de bases de datos y buenas prácticas de ingeniería para el equipo interno.",
+        "sprint_security_title": "Control de Calidad Continuo",
+        "sprint_security_desc": "Pruebas de seguridad sistemáticas y validación continua de estándares ISO (25010 / 27001) en cada sprint."
+      }
+    },
+    "on_demand": {
+      "section_kicker": "Time & Materials",
+      "section_title": "Soporte Bajo Demanda",
+      "section_desc": "Tarifa horaria directa para incidencias imprevistas y urgencias críticas, o partners históricos de confianza.",
+      "standard_title": "Tarifa Estándar",
+      "standard_rate": "50,00 € / hora",
+      "emergency_title": "Tarifa de Urgencia (<4h o fin de semana)",
+      "emergency_rate": "75,00 € / hora",
+      "warning_title": "Condición Obligatoria de Admisión y Triaje Previo",
+      "warning_desc": "Esta modalidad no garantiza aceptación automática. Toda solicitud requiere un estudio previo de viabilidad técnica y disponibilidad operativa. Nos reservamos el derecho de rechazar peticiones que no encajen con nuestros estándares de excelencia o capacidad de servicio.",
+      "cta": "Consultar viabilidad",
+      "use_cases_heading": "¿En qué casos aplica este soporte?",
+      "use_cases": {
+        "emergency_title": "Urgencias Críticas de Producción",
+        "emergency_desc": "Intervención inmediata ante caídas imprevistas de servicio, bloqueo de bases de datos o incidentes de seguridad activos.",
+        "partners_title": "Partners de Confianza",
+        "partners_desc": "Relaciones comerciales históricas y continuadas que requieren soporte técnico esporádico facturado por minutos.",
+        "diagnosis_title": "Diagnóstico Quirúrgico Puntual",
+        "diagnosis_desc": "Análisis express de un error complejo o bug esquivo que no justifica adquirir una bolsa de horas completa."
+      }
+    },
+    "disclaimer": {
+      "badge": "Aviso de Honestidad Técnica",
+      "title": "Delimitación Pericial y Marco Legal",
+      "text": "Synthex emite memorias periciales técnicas de diagnóstico, planes directores de remediación y auditorías de adecuación independiente. Conforme a la legislación vigente (Reglamento CE 765/2008 y Ley 21/1992 de Industria), la emisión de sellos y certificados oficiales acreditados en normas como ISO 27001 o ENS corresponde en exclusiva a Entidades de Certificación Acreditadas por ENAC bajo la norma ISO/IEC 17021. Nuestros informes constituyen pruebas periciales de ingeniería y diagnósticos previos de alta fidelidad, no certificaciones regladas."
+    }
   }
 }

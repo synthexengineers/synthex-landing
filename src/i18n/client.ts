@@ -1,6 +1,7 @@
 import es from './es.json';
 import en from './en.json';
 import { type Language } from './ui';
+import { getLocalizedServicesRoute } from '../config/services';
 export type { Language };
 
 export const dictionaries = { es, en } as const;
@@ -68,12 +69,23 @@ export function applyLanguage(targetLang: Language): void {
     metaDesc.content = dict.meta.description;
   }
 
+  // Actualizar atributos href
+  document.querySelectorAll<HTMLAnchorElement>('[data-i18n-href]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-href');
+    if (!key) return;
+    const val = getNestedValue(dict, key);
+    if (val !== undefined) {
+      el.setAttribute('href', val);
+    }
+  });
+
   // Actualizar selector de idioma en Navbar
   const toggleBtn = document.getElementById('lang-toggle-btn');
   if (toggleBtn) {
     const nextLang = targetLang === 'es' ? 'en' : 'es';
+    const nextHref = getLocalizedServicesRoute(window.location.pathname, nextLang);
     toggleBtn.setAttribute('data-target-lang', nextLang);
-    toggleBtn.setAttribute('href', `/${nextLang}/`);
+    toggleBtn.setAttribute('href', nextHref);
     toggleBtn.setAttribute(
       'aria-label',
       `${targetLang.toUpperCase()} / ${nextLang.toUpperCase()} - Cambiar idioma a ${nextLang === 'es' ? 'Español' : 'Inglés'}`
@@ -85,8 +97,8 @@ export function applyLanguage(targetLang: Language): void {
     if (targetSpan) targetSpan.textContent = nextLang.toUpperCase();
   }
 
-  // Sincronizar URL limpia en historial del navegador sin recargar página
-  const newPath = `/${targetLang}/`;
+  // Sincronizar URL limpia en historial del navegador preservando subrutas
+  const newPath = getLocalizedServicesRoute(window.location.pathname, targetLang);
   if (window.location.pathname !== newPath) {
     window.history.pushState({ lang: targetLang }, '', newPath);
   }
