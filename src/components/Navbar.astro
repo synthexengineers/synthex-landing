@@ -17,22 +17,22 @@ const contactUrl = '#contacto';
 ---
 
 <header
-  class="fixed top-0 left-0 right-0 z-50 flex flex-col items-center px-4 pt-4 md:pt-6 pointer-events-none"
+  class="fixed top-0 left-0 right-0 z-50 flex flex-col items-center px-3 sm:px-4 pt-3 sm:pt-4 md:pt-6 pointer-events-none"
 >
   <nav
-    class="pointer-events-auto flex items-center justify-between gap-3 sm:gap-4 md:gap-8 px-4 py-2.5 md:px-6 md:py-3 rounded-full frosted-nav shadow-card-subtle transition-all duration-300 max-w-5xl w-full"
+    class="pointer-events-auto flex items-center justify-between gap-2 sm:gap-4 md:gap-8 px-3 sm:px-4 py-2 sm:py-2.5 md:px-6 md:py-3 rounded-full frosted-nav shadow-card-subtle transition-all duration-300 max-w-5xl w-full"
     aria-label={t.a11y.nav_label}
     data-i18n-aria="a11y.nav_label"
   >
     <!-- Logo Oficial Horizontal Light -->
     <a
       href={`/${lang}/`}
-      class="flex items-center gap-2.5 focus-visible:outline-none group shrink-0"
+      class="flex items-center gap-2 focus-visible:outline-none group shrink-0"
     >
       <img
         src="/brand/synthex-logo-horizontal-light.svg"
         alt="Synthex"
-        class="h-6 md:h-7 w-auto group-hover:opacity-90 transition-opacity"
+        class="h-5 sm:h-6 md:h-7 w-auto group-hover:opacity-90 transition-opacity"
         width="126"
         height="30"
       />
@@ -74,12 +74,12 @@ const contactUrl = '#contacto';
     </div>
 
     <!-- Acciones: Command Palette trigger, Language Selector & Mobile Hamburger -->
-    <div class="flex items-center gap-2 sm:gap-2.5">
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
       <!-- Trigger de Command Palette -->
       <button
         type="button"
         data-open-cmd
-        class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-code text-white/60 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+        class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-code text-white/60 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors shrink-0"
         aria-label={`${t.nav.cmd_k} ⌘K - ${t.a11y.command_palette_label}`}
         data-i18n-aria="a11y.command_palette_label"
       >
@@ -110,7 +110,7 @@ const contactUrl = '#contacto';
       <button
         type="button"
         id="mobile-menu-btn"
-        class="md:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-white transition-colors focus-visible:outline-none"
+        class="md:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-white transition-colors focus-visible:outline-none shrink-0"
         aria-label="Abrir menú de navegación"
         aria-expanded="false"
         aria-controls="mobile-nav-panel"

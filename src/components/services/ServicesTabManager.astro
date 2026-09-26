@@ -154,6 +154,9 @@ const { lang } = Astro.props;
         // Deslizar pastilla indicadora
         updatePillPosition(btn);
 
+        // Auto-centrado suave en móvil si la pestaña desborda el campo visible
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
         // Bloquear altura del contenedor para evitar colapso y saltos de scroll
         const initialHeight = container.offsetHeight;
         container.style.minHeight = `${initialHeight}px`;

@@ -11,13 +11,13 @@ const targetLabel = targetLang.toUpperCase();
 const targetUrl = `/${targetLang}/`;
 ---
 
-<div class="relative inline-flex items-center">
+<div class="relative inline-flex items-center shrink-0">
   <a
     id="lang-toggle-btn"
     href={targetUrl}
     data-target-lang={targetLang}
     aria-label={`${currentLang.toUpperCase()} / ${targetLabel} - Cambiar idioma a ${targetLang === "es" ? "Español" : "Inglés"}`}
-    class="group relative inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-code font-medium text-white/80 hover:text-white rounded-full border border-white/10 hover:border-brand-pistachio transition-all duration-200 bg-white/[0.04] hover:bg-white/[0.08]"
+    class="group relative inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 text-xs font-code font-medium text-white/80 hover:text-white rounded-full border border-white/10 hover:border-brand-pistachio transition-all duration-200 bg-white/[0.04] hover:bg-white/[0.08] select-none shrink-0"
   >
     <span class="lang-current-label tracking-wider uppercase"
       >{currentLang}</span

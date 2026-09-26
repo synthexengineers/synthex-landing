@@ -26,72 +26,77 @@ const t = useTranslations(lang);
     {t.services.hero.subtitle}
   </p>
 
-  <!-- Barra de Pestañas Flotante con Indicador Deslizante GSAP -->
-  <div class="flex justify-center w-full">
-    <nav
-      id="services-tabs-nav"
-      class="relative inline-flex items-center p-1.5 rounded-full bg-white/[0.04] border border-white/10 shadow-card-subtle backdrop-blur-md overflow-x-auto max-w-full no-scrollbar"
-      role="tablist"
-      aria-label="Modalidades de servicio"
+  <!-- Barra de Pestañas Flotante con Scroll Horizontal Suave en Móvil -->
+  <div class="relative w-full max-w-full overflow-hidden">
+    <div
+      id="services-tabs-scroll-container"
+      class="w-full max-w-full overflow-x-auto no-scrollbar touch-pan-x py-2 px-4 text-center tabs-scroll-mask sm:[mask-image:none] sm:[-webkit-mask-image:none]"
     >
-      <!-- Pastilla Indicadora Deslizante GSAP -->
-      <div
-        id="tab-pill-indicator"
-        class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-brand-pistachio shadow-glow-pistachio pointer-events-none transition-none"
-        style="width: 0px; transform: translateX(0px);"
-      ></div>
-
-      <!-- Pestaña 1: Auditorías y Pentesting -->
-      <button
-        type="button"
-        role="tab"
-        id="tab-btn-fixed"
-        aria-controls="panel-fixed"
-        aria-selected="true"
-        data-target-panel="fixed"
-        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-brand-charcoal"
+      <nav
+        id="services-tabs-nav"
+        class="relative inline-flex items-center p-1.5 rounded-full bg-white/[0.04] border border-white/10 shadow-card-subtle backdrop-blur-md shrink-0"
+        role="tablist"
+        aria-label="Modalidades de servicio"
       >
-        <span data-i18n="services.nav_tabs.fixed">{t.services.nav_tabs.fixed}</span>
-      </button>
+        <!-- Pastilla Indicadora Deslizante GSAP (Pistacho mate sin brillo excesivo) -->
+        <div
+          id="tab-pill-indicator"
+          class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-brand-pistachio shadow-sm pointer-events-none transition-none"
+          style="width: 0px; transform: translateX(0px);"
+        ></div>
 
-      <!-- Pestaña 2: Bolsas de Horas -->
-      <button
-        type="button"
-        role="tab"
-        id="tab-btn-packs"
-        aria-controls="panel-packs"
-        aria-selected="false"
-        data-target-panel="packs"
-        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white"
-      >
-        <span data-i18n="services.nav_tabs.packs">{t.services.nav_tabs.packs}</span>
-      </button>
+        <!-- Pestaña 1: Auditorías y Pentesting -->
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-fixed"
+          aria-controls="panel-fixed"
+          aria-selected="true"
+          data-target-panel="fixed"
+          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-brand-charcoal whitespace-nowrap shrink-0"
+        >
+          <span data-i18n="services.nav_tabs.fixed">{t.services.nav_tabs.fixed}</span>
+        </button>
 
-      <!-- Pestaña 3: Retainers DevSecOps -->
-      <button
-        type="button"
-        role="tab"
-        id="tab-btn-retainers"
-        aria-controls="panel-retainers"
-        aria-selected="false"
-        data-target-panel="retainers"
-        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white"
-      >
-        <span data-i18n="services.nav_tabs.retainers">{t.services.nav_tabs.retainers}</span>
-      </button>
+        <!-- Pestaña 2: Bolsas de Horas -->
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-packs"
+          aria-controls="panel-packs"
+          aria-selected="false"
+          data-target-panel="packs"
+          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
+        >
+          <span data-i18n="services.nav_tabs.packs">{t.services.nav_tabs.packs}</span>
+        </button>
 
-      <!-- Pestaña 4: Soporte Bajo Demanda -->
-      <button
-        type="button"
-        role="tab"
-        id="tab-btn-on-demand"
-        aria-controls="panel-on-demand"
-        aria-selected="false"
-        data-target-panel="on_demand"
-        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white"
-      >
-        <span data-i18n="services.nav_tabs.on_demand">{t.services.nav_tabs.on_demand}</span>
-      </button>
-    </nav>
+        <!-- Pestaña 3: Retainers DevSecOps -->
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-retainers"
+          aria-controls="panel-retainers"
+          aria-selected="false"
+          data-target-panel="retainers"
+          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
+        >
+          <span data-i18n="services.nav_tabs.retainers">{t.services.nav_tabs.retainers}</span>
+        </button>
+
+        <!-- Pestaña 4: Soporte Bajo Demanda -->
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-on-demand"
+          aria-controls="panel-on-demand"
+          aria-selected="false"
+          data-target-panel="on_demand"
+          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
+        >
+          <span data-i18n="services.nav_tabs.on_demand">{t.services.nav_tabs.on_demand}</span>
+        </button>
+      </nav>
+    </div>
   </div>
 </section>

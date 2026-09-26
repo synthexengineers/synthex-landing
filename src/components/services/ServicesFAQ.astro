@@ -24,21 +24,21 @@ const { faq } = t.services;
     </p>
   </div>
 
-  <!-- Lista de Preguntas con Acordeón Accesible y Refined Tech -->
+  <!-- Lista de Preguntas con Acordeón Accesible y Refined Tech (Animación Suave sin Saltos) -->
   <div class="space-y-3">
     {faq.items.map((item, idx) => (
-      <details class="group rounded-2xl bg-white/[0.02] border border-white/10 hover:border-brand-pistachio/30 transition-all duration-200 overflow-hidden text-left">
-        <summary class="p-5 flex items-center justify-between gap-4 cursor-pointer select-none list-none">
+      <details class="faq-item group rounded-2xl bg-white/[0.02] border border-white/10 hover:border-brand-pistachio/30 transition-colors duration-200 overflow-hidden text-left">
+        <summary class="p-5 flex items-center justify-between gap-4 cursor-pointer select-none list-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-pistachio/50 rounded-2xl">
           <span class="text-sm sm:text-base font-display font-bold text-white group-open:text-brand-pistachio transition-colors" data-i18n={`services.faq.items.${idx}.question`}>
             {item.question}
           </span>
           <div class="w-7 h-7 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 group-open:bg-brand-pistachio/15 group-open:border-brand-pistachio/30 transition-colors">
-            <svg class="w-4 h-4 text-white/60 group-open:text-brand-pistachio group-open:rotate-180 transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="w-4 h-4 text-white/60 group-open:text-brand-pistachio group-open:rotate-180 transform transition-transform duration-300 ease-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </div>
         </summary>
-        <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-white/70 font-body leading-relaxed border-t border-white/5">
+        <div class="faq-content px-5 pb-5 pt-1 text-xs sm:text-sm text-white/70 font-body leading-relaxed border-t border-white/5">
           <p data-i18n={`services.faq.items.${idx}.answer`}>
             {item.answer}
           </p>
@@ -47,3 +47,96 @@ const { faq } = t.services;
     ))}
   </div>
 </section>
+
+<script>
+  // Animación progresiva suave y desacoplada para elementos <details> (FAQ y Casos de Uso)
+  class SmoothDetails {
+    el: HTMLDetailsElement;
+    summary: HTMLElement;
+    content: HTMLElement;
+    animation: Animation | null = null;
+    isClosing = false;
+    isExpanding = false;
+
+    constructor(el: HTMLDetailsElement) {
+      this.el = el;
+      this.summary = el.querySelector('summary')!;
+      this.content =
+        (el.querySelector('.faq-content') as HTMLElement) ||
+        (Array.from(el.children).find((c) => c.tagName !== 'SUMMARY') as HTMLElement);
+      if (!this.summary || !this.content) return;
+      this.summary.addEventListener('click', (e) => this.onClick(e));
+    }
+
+    onClick(e: MouseEvent) {
+      e.preventDefault();
+      this.el.style.overflow = 'hidden';
+      if (this.isClosing || !this.el.open) {
+        this.open();
+      } else if (this.isExpanding || this.el.open) {
+        this.shrink();
+      }
+    }
+
+    shrink() {
+      this.isClosing = true;
+      const startHeight = `${this.el.offsetHeight}px`;
+      const endHeight = `${this.summary.offsetHeight}px`;
+
+      if (this.animation) this.animation.cancel();
+
+      this.animation = this.el.animate(
+        { height: [startHeight, endHeight] },
+        { duration: 260, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }
+      );
+
+      this.animation.onfinish = () => this.onAnimationFinish(false);
+      this.animation.oncancel = () => (this.isClosing = false);
+    }
+
+    open() {
+      this.el.style.height = `${this.el.offsetHeight}px`;
+      this.el.open = true;
+      window.requestAnimationFrame(() => this.expand());
+    }
+
+    expand() {
+      this.isExpanding = true;
+      const startHeight = `${this.el.offsetHeight}px`;
+      const endHeight = `${this.summary.offsetHeight + this.content.offsetHeight}px`;
+
+      if (this.animation) this.animation.cancel();
+
+      this.animation = this.el.animate(
+        { height: [startHeight, endHeight] },
+        { duration: 320, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }
+      );
+
+      this.animation.onfinish = () => this.onAnimationFinish(true);
+      this.animation.oncancel = () => (this.isExpanding = false);
+    }
+
+    onAnimationFinish(open: boolean) {
+      this.el.open = open;
+      this.animation = null;
+      this.isClosing = false;
+      this.isExpanding = false;
+      this.el.style.height = '';
+      this.el.style.overflow = '';
+    }
+  }
+
+  function setupSmoothAccordions() {
+    document
+      .querySelectorAll<HTMLDetailsElement>('details.smooth-details, details.faq-item')
+      .forEach((el) => {
+        if ((el as any).__smoothBound) return;
+        (el as any).__smoothBound = true;
+        new SmoothDetails(el);
+      });
+  }
+
+  setupSmoothAccordions();
+  document.addEventListener('astro:page-load', setupSmoothAccordions);
+  window.addEventListener('synthex:page-ready', setupSmoothAccordions);
+</script>
