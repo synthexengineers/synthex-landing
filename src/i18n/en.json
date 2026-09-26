@@ -170,6 +170,15 @@
     "footer_calc": "calc active"
   },
   "services": {
+    "common": {
+      "view_details": "View use cases and details",
+      "hide_details": "Hide details",
+      "view_use_cases": "View use cases",
+      "hide_use_cases": "Hide use cases",
+      "best_value": "Best value",
+      "best_hours_value": "Best hour/price ratio",
+      "recommended": "Recommended"
+    },
     "meta": {
       "title": "Software Engineering & Cybersecurity Services • Synthex",
       "description": "Fixed public pricing for security audits, web & mobile application engineering, process automation, and DevSecOps flex packs.",
@@ -177,7 +186,7 @@
       "og_description": "High-precision software engineering, penetration testing with 30-day retesting included, and flexible engineering hour packs."
     },
     "hero": {
-      "kicker": "// PUBLIC AND FIXED PRICING",
+      "kicker": "Technical transparency • Public pricing and defined scope",
       "title": "Engineering and security services without commercial opacity.",
       "subtitle": "Transparent pricing and granular technical scope. No blind contact forms, no inflated estimates, and uncompromised forensic rigor."
     },
@@ -204,9 +213,11 @@
       "enac_desc": "Synthex issues independent technical forensic reports and diagnostic gap analyses. Under EU/Spanish regulations, accredited official certifications are legally reserved for accredited Certification Bodies under ISO/IEC 17021."
     },
     "fixed": {
-      "section_kicker": "Turnkey Engagements",
-      "section_title": "Forensic Audits & Penetration Testing",
+      "section_kicker": "Fixed-price projects",
+      "section_title": "Forensic audits & penetration testing",
       "section_desc": "Security evaluations based on rigorous OWASP standards, reproducible deterministic proofs of concept, and 30-day retesting included.",
+      "section_desc_prefix": "Security evaluations based on rigorous OWASP standards, reproducible deterministic proofs of concept, and",
+      "section_desc_retest": "30-day retesting included.",
       "vat_note": "Fixed pricing (+ VAT where applicable). Reverse-charge VAT exempt for EU business customers with VIES.",
       "cta": "Request audit",
       "badge_retest": "30-day retesting included",
@@ -225,10 +236,10 @@
         },
         "full_stack": {
           "title": "Full-Stack Audit",
-          "subtitle": "Web + Native/Hybrid Mobile App (iOS and Android)",
-          "scope": "1 Web + Mobile App (iOS & Android). Binary reverse engineering (APK/IPA), SSL pinning verification, and secure storage audit.",
+          "subtitle": "Web, full API, and native/hybrid mobile app (iOS and Android)",
+          "scope": "1 Web Application + associated API (up to 20 endpoints or critical flows) + Mobile App (iOS & Android with binary reverse engineering of APK/IPA, SSL pinning, and secure storage).",
           "deliverables": [
-            "Everything included in the Web & API Audit",
+            "Everything included in Web & API Audit (Web + 20 endpoints)",
             "Mobile-specific forensic report (OWASP Mobile Top 10)",
             "Keystore / Keychain token leakage analysis",
             "30-day retesting across Web, API, and Mobile App"
@@ -262,11 +273,12 @@
       }
     },
     "packs": {
-      "section_kicker": "Flexible Engineering",
-      "section_title": "Prepaid Hour Packs (Flex Packs)",
+      "section_kicker": "Technical flex packs",
+      "section_title": "Prepaid hour packs (Flex Packs)",
       "section_desc": "Technical software engineering and security hours without recurring monthly fees. Flexible consumption on-demand for development, automation, or hardening.",
       "selector_label": "Select hour tier:",
       "badge_savings": "Save",
+      "savings_vs_base": "vs. standard rate (€50/h)",
       "hourly_rate": "per hour",
       "validity": "Validity",
       "sla": "Response SLA",
@@ -336,7 +348,7 @@
       }
     },
     "on_demand": {
-      "section_kicker": "Time & Materials",
+      "section_kicker": "On-Demand Interventions & Emergencies",
       "section_title": "On-Demand Support",
       "section_desc": "Direct hourly rate for unforeseen technical emergencies, mission-critical incidents, or trusted long-term partners.",
       "standard_title": "Standard Rate",
@@ -355,6 +367,37 @@
         "diagnosis_title": "Surgical Single-Issue Diagnosis",
         "diagnosis_desc": "Express forensic breakdown of an elusive bug or critical bottleneck that does not warrant a 20-hour pack."
       }
+    },
+    "faq": {
+      "section_kicker": "Frequently asked questions",
+      "section_title": "Direct answers to technical questions",
+      "section_desc": "Transparent answers to operational, contractual, and legal questions regarding our engineering services.",
+      "items": [
+        {
+          "question": "Are all 20 API endpoints included in the Full-Stack audit?",
+          "answer": "Yes, completely and without fine print. The Full-Stack Audit encompasses the entire scope of the Web & API Audit (up to 20 endpoints or critical business flows in grey or black-box mode) combined with full static and dynamic testing of the mobile app (iOS and Android), binary reverse engineering, SSL pinning validation, and local storage leakage analysis."
+        },
+        {
+          "question": "How are contracts and confidentiality formalized?",
+          "answer": "Every engagement begins with the execution of a strict non-disclosure agreement (NDA) and formal Rules of Engagement (RoE). This document legally and technically defines authorized target IPs, domains, testing windows, and operational redlines to ensure intrusive testing never disrupts production business operations."
+        },
+        {
+          "question": "How does the included 30-day retesting work?",
+          "answer": "Upon delivery of the initial forensic report with reproducible Proofs of Concept (PoCs), your development team has a 30-calendar-day window to apply remediations. Once notified, Synthex re-executes attack vectors against those specific vulnerabilities at no extra charge, issuing a final verified remediation report."
+        },
+        {
+          "question": "What happens if I don't use all hours from a flex pack or monthly retainer?",
+          "answer": "In Flex Packs, hours remain valid for 3 to 6 months with zero recurring monthly fees, consumed flexibly at your own pace. In monthly retainers, a rollover clause automatically transfers up to 50% of unused hours into the following month, ensuring your investment is never wasted during development slowdowns."
+        },
+        {
+          "question": "Why does on-demand support require mandatory prior triage?",
+          "answer": "Synthex prioritizes uncompromised engineering quality and commitments to existing retainers. On-Demand mode is not automatically accepted: we evaluate technical feasibility, problem scope, and team bandwidth before accepting any ad-hoc intervention to guarantee exceptional execution."
+        },
+        {
+          "question": "How are invoicing and taxes handled (VAT / VIES)?",
+          "answer": "All stated rates are net (+ applicable statutory VAT). For EU businesses registered under the VIES VAT validation system outside Spain, invoices are issued zero-rated for VAT under the cross-border reverse charge mechanism."
+        }
+      ]
     },
     "disclaimer": {
       "badge": "Technical Honesty Notice",

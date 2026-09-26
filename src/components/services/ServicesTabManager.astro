@@ -4,6 +4,7 @@ import FixedProjectsGrid from './FixedProjectsGrid.astro';
 import FlexPacksSelector from './FlexPacksSelector.astro';
 import RetainersCard from './RetainersCard.astro';
 import OnDemandCard from './OnDemandCard.astro';
+import ServicesFAQ from './ServicesFAQ.astro';
 import LegalDisclaimer from './LegalDisclaimer.astro';
 
 interface Props {
@@ -13,15 +14,15 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-20">
-  <!-- Contenedor de Paneles de Servicios con Transición GSAP -->
-  <div id="services-panels-container" class="relative min-h-[600px]">
+<div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-36 sm:pb-44 md:pb-52">
+  <!-- Contenedor de Paneles de Servicios con Transición GSAP Fluida y Altura Estable (Cero Saltos) -->
+  <div id="services-panels-container" class="relative">
     <!-- Panel 1: Auditorías y Pentesting (Activo por defecto) -->
     <div
       id="panel-fixed"
       role="tabpanel"
       aria-labelledby="tab-btn-fixed"
-      class="service-tab-panel transition-opacity duration-200"
+      class="service-tab-panel"
     >
       <FixedProjectsGrid lang={lang} />
     </div>
@@ -31,7 +32,7 @@ const { lang } = Astro.props;
       id="panel-packs"
       role="tabpanel"
       aria-labelledby="tab-btn-packs"
-      class="service-tab-panel hidden opacity-0 transition-opacity duration-200"
+      class="service-tab-panel hidden opacity-0"
     >
       <FlexPacksSelector lang={lang} />
     </div>
@@ -41,7 +42,7 @@ const { lang } = Astro.props;
       id="panel-retainers"
       role="tabpanel"
       aria-labelledby="tab-btn-retainers"
-      class="service-tab-panel hidden opacity-0 transition-opacity duration-200"
+      class="service-tab-panel hidden opacity-0"
     >
       <RetainersCard lang={lang} />
     </div>
@@ -51,11 +52,14 @@ const { lang } = Astro.props;
       id="panel-on-demand"
       role="tabpanel"
       aria-labelledby="tab-btn-on-demand"
-      class="service-tab-panel hidden opacity-0 transition-opacity duration-200"
+      class="service-tab-panel hidden opacity-0"
     >
       <OnDemandCard lang={lang} />
     </div>
   </div>
+
+  <!-- Sección Formal de Preguntas Frecuentes (FAQ) -->
+  <ServicesFAQ lang={lang} />
 
   <!-- Aviso Formal de Honestidad Técnica (Legal) -->
   <LegalDisclaimer lang={lang} />
@@ -63,20 +67,19 @@ const { lang } = Astro.props;
 
 <script>
   import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
 
   function setupServicesTabs() {
     const nav = document.getElementById('services-tabs-nav');
     const pill = document.getElementById('tab-pill-indicator');
     const tabButtons = document.querySelectorAll<HTMLButtonElement>('.service-tab-btn');
+    const container = document.getElementById('services-panels-container');
 
-    if (!nav || !pill || !tabButtons.length) return;
+    if (!nav || !pill || !tabButtons.length || !container) return;
 
     let activeTab = document.querySelector<HTMLButtonElement>('.service-tab-btn[aria-selected="true"]') || tabButtons[0];
+    let isTransitioning = false;
 
-    // Posicionamiento de la pastilla indicadora
+    // Posicionamiento exacto de la pastilla indicadora
     function updatePillPosition(target: HTMLButtonElement, immediate = false) {
       if (!pill || !nav) return;
       const left = target.offsetLeft;
@@ -88,21 +91,44 @@ const { lang } = Astro.props;
         gsap.to(pill, {
           x: left,
           width: width,
-          duration: 0.45,
+          duration: 0.35,
           ease: 'power2.out',
         });
       }
     }
 
-    // Inicialización de la pastilla
+    // Inicialización y reactividad ante carga de fuentes web
+    if (document.fonts) {
+      document.fonts.ready.then(() => {
+        if (activeTab) updatePillPosition(activeTab, true);
+      });
+    }
+
     requestAnimationFrame(() => {
       updatePillPosition(activeTab, true);
     });
 
-    // Cambio interactivo de pestaña con transición de paneles
+    // ResizeObserver para redimensionado dinámico (incluyendo conmutación de idioma en caliente)
+    const resizeObserver = new ResizeObserver(() => {
+      if (activeTab) updatePillPosition(activeTab, true);
+    });
+    resizeObserver.observe(nav);
+    tabButtons.forEach((btn) => resizeObserver.observe(btn));
+
+    // Escuchar evento personalizado de cambio de idioma en caliente
+    window.addEventListener('synthex:lang-changed', () => {
+      requestAnimationFrame(() => {
+        if (activeTab) updatePillPosition(activeTab, true);
+      });
+      setTimeout(() => {
+        if (activeTab) updatePillPosition(activeTab, true);
+      }, 60);
+    });
+
+    // Cambio interactivo de pestaña con transición suave de altura (CERO SALTOS DE SCROLL)
     tabButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (btn === activeTab) return;
+        if (btn === activeTab || isTransitioning) return;
 
         const targetPanelId = `panel-${btn.dataset.targetPanel?.replace('_', '-')}`;
         const targetPanel = document.getElementById(targetPanelId);
@@ -111,7 +137,9 @@ const { lang } = Astro.props;
 
         if (!targetPanel || !currentPanel) return;
 
-        // Actualizar estados visuales de los botones
+        isTransitioning = true;
+
+        // Actualizar estados visuales de los botones de pestaña
         tabButtons.forEach((b) => {
           b.setAttribute('aria-selected', 'false');
           b.classList.remove('text-brand-charcoal');
@@ -123,34 +151,48 @@ const { lang } = Astro.props;
         btn.classList.add('text-brand-charcoal');
         activeTab = btn;
 
-        // Deslizar la pastilla indicadora
+        // Deslizar pastilla indicadora
         updatePillPosition(btn);
 
-        // Coreografía de transición entre paneles
-        gsap.killTweensOf([currentPanel, targetPanel]);
+        // Bloquear altura del contenedor para evitar colapso y saltos de scroll
+        const initialHeight = container.offsetHeight;
+        container.style.minHeight = `${initialHeight}px`;
 
+        gsap.killTweensOf([currentPanel, targetPanel, container]);
+
+        // Desvanecer panel saliente
         gsap.to(currentPanel, {
           opacity: 0,
-          y: -8,
-          duration: 0.2,
+          y: -6,
+          duration: 0.15,
           ease: 'power1.in',
           onComplete: () => {
             currentPanel.classList.add('hidden');
             targetPanel.classList.remove('hidden');
 
-            gsap.fromTo(
-              targetPanel,
-              { opacity: 0, y: 12 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.45,
-                ease: 'power2.out',
-                onComplete: () => {
-                  ScrollTrigger.refresh();
-                },
-              }
-            );
+            // Posicionar panel entrante antes de visibilizar
+            gsap.set(targetPanel, { opacity: 0, y: 8 });
+
+            // Medir la altura real del panel entrante
+            const targetHeight = targetPanel.offsetHeight;
+
+            // Transición simultánea de altura suave del contenedor y fade-in
+            gsap.to(container, {
+              minHeight: targetHeight,
+              duration: 0.3,
+              ease: 'power2.out',
+              onComplete: () => {
+                container.style.minHeight = '';
+                isTransitioning = false;
+              },
+            });
+
+            gsap.to(targetPanel, {
+              opacity: 1,
+              y: 0,
+              duration: 0.3,
+              ease: 'power2.out',
+            });
           },
         });
       });

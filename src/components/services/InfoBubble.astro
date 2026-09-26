@@ -28,10 +28,10 @@ const arrowAlignClasses = {
 }[align];
 ---
 
-<span class="relative inline-flex items-center group/bubble ml-1.5 align-middle">
+<span class="relative inline-flex items-center group/bubble ml-1.5 align-middle group-hover/bubble:z-50 group-focus-within/bubble:z-50">
   <button
     type="button"
-    class="w-4 h-4 rounded-full bg-white/10 hover:bg-brand-pistachio/20 text-white/70 hover:text-brand-pistachio border border-white/20 hover:border-brand-pistachio/40 text-[11px] font-code font-bold inline-flex items-center justify-center cursor-help transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-pistachio"
+    class="w-4 h-4 rounded-full bg-white/10 hover:bg-brand-pistachio/20 text-white/70 hover:text-brand-pistachio border border-white/20 hover:border-brand-pistachio/40 text-[11px] font-mono font-bold inline-flex items-center justify-center cursor-help transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-pistachio"
     aria-label={`${title}: ${description}`}
   >
     ?
@@ -40,7 +40,7 @@ const arrowAlignClasses = {
   <!-- Popover Flotante Accesible (Hover & Focus) -->
   <span
     role="tooltip"
-    class={`absolute bottom-full ${alignClasses} mb-2.5 w-64 sm:w-72 p-3.5 rounded-xl bg-[#181818] border border-white/15 text-left shadow-2xl z-50 pointer-events-none opacity-0 translate-y-1 group-hover/bubble:opacity-100 group-hover/bubble:pointer-events-auto group-hover/bubble:translate-y-0 group-focus-within/bubble:opacity-100 group-focus-within/bubble:pointer-events-auto group-focus-within/bubble:translate-y-0 transition-all duration-200`}
+    class={`absolute bottom-full ${alignClasses} mb-2.5 w-64 sm:w-72 p-3.5 rounded-xl bg-[#181818] border border-white/15 text-left shadow-2xl z-[100] pointer-events-none opacity-0 translate-y-1 group-hover/bubble:opacity-100 group-hover/bubble:pointer-events-auto group-hover/bubble:translate-y-0 group-focus-within/bubble:opacity-100 group-focus-within/bubble:pointer-events-auto group-focus-within/bubble:translate-y-0 transition-all duration-200`}
   >
     <span class="block text-xs font-display font-bold text-brand-pistachio mb-1" data-i18n={titleKey}>
       {title}
