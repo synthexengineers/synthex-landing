@@ -1,0 +1,164 @@
+---
+import { useTranslations, type Language } from '../../i18n/ui';
+import { SERVICES_CATALOG } from '../../config/services';
+import InfoBubble from './InfoBubble.astro';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { fixedProjects } = SERVICES_CATALOG;
+---
+
+<div class="space-y-12">
+  <!-- Cabecera de la Modalidad -->
+  <div class="text-center max-w-3xl mx-auto space-y-3">
+    <span class="text-xs font-code font-semibold tracking-wider text-brand-pistachio uppercase" data-i18n="services.fixed.section_kicker">
+      {t.services.fixed.section_kicker}
+    </span>
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight" data-i18n="services.fixed.section_title">
+      {t.services.fixed.section_title}
+    </h2>
+    <p class="text-sm sm:text-base text-white/70 font-body leading-relaxed" data-i18n="services.fixed.section_desc">
+      {t.services.fixed.section_desc}
+    </p>
+  </div>
+
+  <!-- Cuadrícula de 3 Tarjetas de Auditoría -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+    {fixedProjects.map((project) => {
+      const itemKey = project.id as 'web_api' | 'full_stack' | 'nis2_ens';
+      const itemData = t.services.fixed.items[itemKey];
+
+      return (
+        <article class="p-6 sm:p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/10 hover:border-brand-pistachio/30 transition-all duration-300 flex flex-col justify-between frosted-card group relative">
+          <!-- Zona Superior: Título, Badge de Retesting y Precio -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-pistachio/10 text-brand-pistachio text-xs font-code font-semibold border border-brand-pistachio/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio animate-pulse"></span>
+                <span data-i18n="services.fixed.badge_retest">{t.services.fixed.badge_retest}</span>
+              </span>
+              <InfoBubble
+                title={t.services.tooltips.retesting_title}
+                description={t.services.tooltips.retesting_desc}
+                titleKey="services.tooltips.retesting_title"
+                descKey="services.tooltips.retesting_desc"
+                align="right"
+              />
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-2" data-i18n={`services.fixed.items.${itemKey}.title`}>
+              {itemData.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-white/60 font-body mb-6 leading-relaxed" data-i18n={`services.fixed.items.${itemKey}.subtitle`}>
+              {itemData.subtitle}
+            </p>
+
+            <!-- Bloque de Precio Oficial -->
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5 mb-6">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl sm:text-4xl font-code font-bold text-white tracking-tight">
+                  {project.priceEur.toLocaleString('es-ES')} €
+                </span>
+                <span class="text-xs font-code text-white/50">+ IVA</span>
+              </div>
+              <span class="block text-[11px] font-body text-white/40 mt-1">Tarifa pública única y cerrada</span>
+            </div>
+
+            <!-- Alcance Técnico con InfoBubble de Modo de Caja -->
+            <div class="mb-6 space-y-2">
+              <div class="flex items-center gap-1 text-xs font-code font-semibold text-white/70">
+                <span>Alcance Técnico Incluido:</span>
+                <InfoBubble
+                  title={t.services.tooltips.box_mode_title}
+                  description={t.services.tooltips.box_mode_desc}
+                  titleKey="services.tooltips.box_mode_title"
+                  descKey="services.tooltips.box_mode_desc"
+                  align="left"
+                />
+              </div>
+              <p class="text-xs sm:text-sm text-white/80 font-body leading-relaxed" data-i18n={`services.fixed.items.${itemKey}.scope`}>
+                {itemData.scope}
+              </p>
+            </div>
+
+            <!-- Lista de Entregables Formales -->
+            <div class="mb-8 space-y-2.5">
+              <span class="block text-xs font-code font-semibold text-white/70">Entregables Formales:</span>
+              <ul class="space-y-2 text-xs sm:text-sm text-white/80 font-body">
+                {itemData.deliverables.map((deliv, idx) => (
+                  <li class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-brand-pistachio shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="flex-1" data-i18n={`services.fixed.items.${itemKey}.deliverables.${idx}`}>{deliv}</span>
+                    {idx === 0 && (
+                      <InfoBubble
+                        title={t.services.tooltips.roe_title}
+                        description={t.services.tooltips.roe_desc}
+                        titleKey="services.tooltips.roe_title"
+                        descKey="services.tooltips.roe_desc"
+                        align="right"
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Casos de Uso Específicos -->
+            <div class="pt-4 border-t border-white/5 mb-8">
+              <span class="block text-[11px] font-code font-semibold text-brand-pistachio mb-3 uppercase tracking-wider">
+                {t.services.fixed.use_cases_heading}
+              </span>
+              <div class="space-y-3">
+                {project.useCases.map((uc) => {
+                  const useCasesDict = t.services.fixed.use_cases as Record<string, string>;
+                  const titleKeyShort = uc.titleKey.replace('services.fixed.use_cases.', '');
+                  const descKeyShort = uc.descKey.replace('services.fixed.use_cases.', '');
+                  const title = useCasesDict[titleKeyShort] || '';
+                  const desc = useCasesDict[descKeyShort] || '';
+
+                  return (
+                    <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
+                      <span class="block text-xs font-display font-bold text-white/90" data-i18n={uc.titleKey}>
+                        {title}
+                      </span>
+                      <span class="block text-[11px] font-body text-white/60 leading-relaxed" data-i18n={uc.descKey}>
+                        {desc}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Solicitud (Dispara scroll y prellenado de contacto) -->
+          <div>
+            <button
+              type="button"
+              data-service-cta={itemData.title}
+              class="w-full py-3 sm:py-3.5 px-6 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-sm transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span data-i18n="services.fixed.cta">{t.services.fixed.cta}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Nota Fiscal Legal al Pie -->
+  <div class="text-center pt-4">
+    <p class="text-xs font-code text-white/40" data-i18n="services.fixed.vat_note">
+      {t.services.fixed.vat_note}
+    </p>
+  </div>
+</div>

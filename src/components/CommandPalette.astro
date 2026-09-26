@@ -77,9 +77,13 @@ function resolveText(key: string, fallback: string): string {
             const itemLabel = resolveText(item.titleKey, item.defaultTitle);
 
             if (item.type === 'link') {
+              const linkHref = item.id === 'nav-services'
+                ? (lang === 'es' ? '/es/servicios/' : '/en/services/')
+                : item.href;
+
               return (
                 <a
-                  href={item.href}
+                  href={linkHref}
                   class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group cursor-pointer"
                 >
                   <span data-i18n={item.titleKey}>{itemLabel}</span>

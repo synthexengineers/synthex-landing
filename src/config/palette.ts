@@ -60,6 +60,14 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
         defaultTitle: 'Manifiesto',
       },
       {
+        id: 'nav-services',
+        type: 'link',
+        href: '/es/servicios/',
+        badge: '/servicios',
+        titleKey: 'nav.services',
+        defaultTitle: 'Servicios y Tarifas Públicas',
+      },
+      {
         id: 'nav-contact',
         type: 'link',
         href: '#contacto',

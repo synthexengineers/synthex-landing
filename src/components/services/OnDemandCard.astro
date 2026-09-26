@@ -1,0 +1,132 @@
+---
+import { useTranslations, type Language } from '../../i18n/ui';
+import InfoBubble from './InfoBubble.astro';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="space-y-12">
+  <!-- Cabecera de la Modalidad -->
+  <div class="text-center max-w-3xl mx-auto space-y-3">
+    <span class="text-xs font-code font-semibold tracking-wider text-brand-pistachio uppercase" data-i18n="services.on_demand.section_kicker">
+      {t.services.on_demand.section_kicker}
+    </span>
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight" data-i18n="services.on_demand.section_title">
+      {t.services.on_demand.section_title}
+    </h2>
+    <p class="text-sm sm:text-base text-white/70 font-body leading-relaxed" data-i18n="services.on_demand.section_desc">
+      {t.services.on_demand.section_desc}
+    </p>
+  </div>
+
+  <div class="max-w-4xl mx-auto space-y-8">
+    <!-- Cuadro Destacado Obligatorio de Admisión y Triaje Técnico -->
+    <div class="p-6 rounded-3xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-4">
+      <div class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="space-y-2 flex-1">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm sm:text-base font-display font-bold text-amber-200" data-i18n="services.on_demand.warning_title">
+            {t.services.on_demand.warning_title}
+          </h3>
+          <InfoBubble
+            title={t.services.tooltips.triage_title}
+            description={t.services.tooltips.triage_desc}
+            titleKey="services.tooltips.triage_title"
+            descKey="services.tooltips.triage_desc"
+            align="right"
+          />
+        </div>
+        <p class="text-xs sm:text-sm text-amber-100/80 font-body leading-relaxed" data-i18n="services.on_demand.warning_desc">
+          {t.services.on_demand.warning_desc}
+        </p>
+      </div>
+    </div>
+
+    <!-- Comparativa de Tarifas: Estándar vs Urgencia -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <!-- Tarifa Estándar -->
+      <div class="p-6 rounded-3xl bg-brand-slate-dark/70 border border-white/10 frosted-card space-y-4">
+        <span class="text-xs font-code font-bold text-white/60 uppercase tracking-wider" data-i18n="services.on_demand.standard_title">
+          {t.services.on_demand.standard_title}
+        </span>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl sm:text-4xl font-code font-bold text-white tracking-tight" data-i18n="services.on_demand.standard_rate">
+            {t.services.on_demand.standard_rate}
+          </span>
+          <span class="text-xs font-code text-white/50">+ IVA</span>
+        </div>
+        <p class="text-xs text-white/60 font-body leading-relaxed">
+          Facturación a mes vencido por minutos exactos trabajados. Requiere validación previa del alcance.
+        </p>
+      </div>
+
+      <!-- Tarifa de Urgencia -->
+      <div class="p-6 rounded-3xl bg-brand-slate-dark/70 border border-white/10 frosted-card space-y-4">
+        <span class="text-xs font-code font-bold text-amber-400 uppercase tracking-wider" data-i18n="services.on_demand.emergency_title">
+          {t.services.on_demand.emergency_title}
+        </span>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl sm:text-4xl font-code font-bold text-white tracking-tight" data-i18n="services.on_demand.emergency_rate">
+            {t.services.on_demand.emergency_rate}
+          </span>
+          <span class="text-xs font-code text-white/50">+ IVA</span>
+        </div>
+        <p class="text-xs text-white/60 font-body leading-relaxed">
+          Para caídas críticas o contención de brechas de seguridad que exijan respuesta inmediata en &lt;4h o fin de semana.
+        </p>
+      </div>
+    </div>
+
+    <!-- Casos de Uso Reales para Soporte Bajo Demanda -->
+    <div class="pt-4">
+      <div class="text-center mb-6">
+        <span class="text-xs font-code font-semibold tracking-wider text-brand-pistachio uppercase" data-i18n="services.on_demand.use_cases_heading">
+          {t.services.on_demand.use_cases_heading}
+        </span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {Object.entries(t.services.on_demand.use_cases).map(([key, val]) => {
+          if (key.endsWith('_title')) {
+            const descKey = key.replace('_title', '_desc');
+            const descVal = t.services.on_demand.use_cases[descKey as keyof typeof t.services.on_demand.use_cases];
+
+            return (
+              <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5">
+                <span class="block text-sm font-display font-bold text-white" data-i18n={`services.on_demand.use_cases.${key}`}>
+                  {val}
+                </span>
+                <p class="text-xs text-white/70 font-body leading-relaxed" data-i18n={`services.on_demand.use_cases.${descKey}`}>
+                  {descVal}
+                </p>
+              </div>
+            );
+          }
+          return null;
+        })}
+      </div>
+    </div>
+
+    <!-- Botón CTA de Consulta de Viabilidad -->
+    <div class="text-center pt-2">
+      <button
+        type="button"
+        data-service-cta="Soporte Bajo Demanda (Estudio de Viabilidad)"
+        class="inline-flex py-3.5 px-8 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-sm transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] items-center gap-2 cursor-pointer"
+      >
+        <span data-i18n="services.on_demand.cta">{t.services.on_demand.cta}</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

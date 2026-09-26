@@ -4,10 +4,16 @@ import LanguageSelector from "./LanguageSelector.astro";
 
 interface Props {
   lang: Language;
+  currentPath?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, currentPath = `/${lang}/` } = Astro.props;
 const t = useTranslations(lang);
+const isServicesPage = currentPath.includes('/servicios') || currentPath.includes('/services');
+const servicesUrl = lang === 'es' ? '/es/servicios/' : '/en/services/';
+const studyUrl = isServicesPage ? `/${lang}/#estudio` : '#estudio';
+const manifestoUrl = isServicesPage ? `/${lang}/#manifiesto` : '#manifiesto';
+const contactUrl = '#contacto';
 ---
 
 <header
@@ -37,21 +43,29 @@ const t = useTranslations(lang);
       class="hidden md:flex items-center gap-7 text-sm font-medium text-white/70"
     >
       <a
-        href="#estudio"
+        href={studyUrl}
         class="hover:text-brand-pistachio transition-colors"
         data-i18n="nav.study"
       >
         {t.nav.study}
       </a>
       <a
-        href="#manifiesto"
+        href={manifestoUrl}
         class="hover:text-brand-pistachio transition-colors"
         data-i18n="nav.manifesto"
       >
         {t.nav.manifesto}
       </a>
       <a
-        href="#contacto"
+        href={servicesUrl}
+        class={`transition-colors ${isServicesPage ? 'text-brand-pistachio font-bold' : 'hover:text-brand-pistachio'}`}
+        data-i18n="nav.services"
+        data-i18n-href="nav.services_url"
+      >
+        {t.nav.services}
+      </a>
+      <a
+        href={contactUrl}
         class="hover:text-brand-pistachio transition-colors"
         data-i18n="nav.contact"
       >
@@ -134,21 +148,36 @@ const t = useTranslations(lang);
   >
     <div class="flex flex-col gap-1 text-sm font-medium">
       <a
-        href="#estudio"
+        href={studyUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
         data-i18n="nav.study"
       >
         <span>{t.nav.study}</span>
       </a>
       <a
-        href="#manifiesto"
+        href={manifestoUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
         data-i18n="nav.manifesto"
       >
         <span>{t.nav.manifesto}</span>
       </a>
       <a
-        href="#contacto"
+        href={servicesUrl}
+        class={`mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors ${
+          isServicesPage
+            ? 'text-brand-pistachio font-bold bg-white/[0.06]'
+            : 'text-white/80 hover:text-white hover:bg-white/[0.06]'
+        }`}
+        data-i18n="nav.services"
+        data-i18n-href="nav.services_url"
+      >
+        <span>{t.nav.services}</span>
+        <span class="text-[10px] font-code px-2 py-0.5 rounded bg-brand-pistachio/15 text-brand-pistachio border border-brand-pistachio/30">
+          Tarifas
+        </span>
+      </a>
+      <a
+        href={contactUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
         data-i18n="nav.contact"
       >

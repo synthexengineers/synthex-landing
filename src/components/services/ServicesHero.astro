@@ -1,0 +1,103 @@
+---
+import { useTranslations, type Language } from '../../i18n/ui';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="relative pt-32 pb-12 sm:pt-40 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+  <!-- Kicker de Ingeniería -->
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-code text-brand-pistachio mb-6">
+    <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio animate-pulse"></span>
+    <span data-i18n="services.hero.kicker">{t.services.hero.kicker}</span>
+  </div>
+
+  <!-- Titular Monumental con Outfit -->
+  <h1
+    class="text-3xl sm:text-5xl md:text-6xl font-display font-black text-white tracking-tight leading-[1.1] mb-6 max-w-4xl mx-auto"
+    data-i18n="services.hero.title"
+  >
+    {t.services.hero.title}
+  </h1>
+
+  <!-- Subtítulo Ergonómico -->
+  <p
+    class="text-base sm:text-lg md:text-xl text-white/70 font-body leading-relaxed max-w-2xl mx-auto mb-10 sm:mb-12"
+    data-i18n="services.hero.subtitle"
+  >
+    {t.services.hero.subtitle}
+  </p>
+
+  <!-- Barra de Pestañas Flotante con Indicador Deslizante GSAP -->
+  <div class="flex justify-center w-full">
+    <nav
+      id="services-tabs-nav"
+      class="relative inline-flex items-center p-1.5 rounded-full bg-white/[0.04] border border-white/10 shadow-card-subtle backdrop-blur-md overflow-x-auto max-w-full no-scrollbar"
+      role="tablist"
+      aria-label="Modalidades de servicio"
+    >
+      <!-- Pastilla Indicadora Deslizante GSAP -->
+      <div
+        id="tab-pill-indicator"
+        class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-brand-pistachio shadow-glow-pistachio pointer-events-none transition-none"
+        style="width: 0px; transform: translateX(0px);"
+      ></div>
+
+      <!-- Pestaña 1: Auditorías y Pentesting -->
+      <button
+        type="button"
+        role="tab"
+        id="tab-btn-fixed"
+        aria-controls="panel-fixed"
+        aria-selected="true"
+        data-target-panel="fixed"
+        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-brand-charcoal"
+      >
+        <span data-i18n="services.nav_tabs.fixed">{t.services.nav_tabs.fixed}</span>
+      </button>
+
+      <!-- Pestaña 2: Bolsas de Horas -->
+      <button
+        type="button"
+        role="tab"
+        id="tab-btn-packs"
+        aria-controls="panel-packs"
+        aria-selected="false"
+        data-target-panel="packs"
+        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white"
+      >
+        <span data-i18n="services.nav_tabs.packs">{t.services.nav_tabs.packs}</span>
+      </button>
+
+      <!-- Pestaña 3: Retainers DevSecOps -->
+      <button
+        type="button"
+        role="tab"
+        id="tab-btn-retainers"
+        aria-controls="panel-retainers"
+        aria-selected="false"
+        data-target-panel="retainers"
+        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white"
+      >
+        <span data-i18n="services.nav_tabs.retainers">{t.services.nav_tabs.retainers}</span>
+      </button>
+
+      <!-- Pestaña 4: Soporte Bajo Demanda -->
+      <button
+        type="button"
+        role="tab"
+        id="tab-btn-on-demand"
+        aria-controls="panel-on-demand"
+        aria-selected="false"
+        data-target-panel="on_demand"
+        class="service-tab-btn relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white"
+      >
+        <span data-i18n="services.nav_tabs.on_demand">{t.services.nav_tabs.on_demand}</span>
+      </button>
+    </nav>
+  </div>
+</section>

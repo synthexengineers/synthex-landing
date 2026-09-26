@@ -1,0 +1,285 @@
+---
+import { useTranslations, type Language } from '../../i18n/ui';
+import { SERVICES_CATALOG } from '../../config/services';
+import InfoBubble from './InfoBubble.astro';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { flexPacks } = SERVICES_CATALOG;
+---
+
+<div class="space-y-12">
+  <!-- Cabecera de la Modalidad -->
+  <div class="text-center max-w-3xl mx-auto space-y-3">
+    <span class="text-xs font-code font-semibold tracking-wider text-brand-pistachio uppercase" data-i18n="services.packs.section_kicker">
+      {t.services.packs.section_kicker}
+    </span>
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight" data-i18n="services.packs.section_title">
+      {t.services.packs.section_title}
+    </h2>
+    <p class="text-sm sm:text-base text-white/70 font-body leading-relaxed" data-i18n="services.packs.section_desc">
+      {t.services.packs.section_desc}
+    </p>
+  </div>
+
+  <!-- Selector Interactivo de Horas y Tarjeta Dinámica Reactiva -->
+  <div class="max-w-4xl mx-auto">
+    <!-- Selector Segmentado de Volumen -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
+      <span class="text-xs font-code text-white/60" data-i18n="services.packs.selector_label">
+        {t.services.packs.selector_label}
+      </span>
+      <div class="inline-flex p-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md">
+        {flexPacks.map((pack, idx) => (
+          <button
+            type="button"
+            data-pack-tier={pack.id}
+            data-pack-hours={pack.hours}
+            data-pack-price={pack.priceEur}
+            data-pack-rate={pack.hourlyRateEur}
+            data-pack-validity={pack.validityMonths}
+            data-pack-sla={pack.slaHours}
+            data-pack-name={t.services.packs.items[pack.id as 'starter' | 'growth' | 'enterprise'].title}
+            data-pack-desc={t.services.packs.items[pack.id as 'starter' | 'growth' | 'enterprise'].desc}
+            class={`pack-tier-btn px-5 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition-all duration-200 cursor-pointer ${
+              idx === 0
+                ? 'bg-brand-pistachio text-brand-charcoal shadow-glow-pistachio'
+                : 'text-white/70 hover:text-white hover:bg-white/[0.04]'
+            }`}
+          >
+            {pack.hours} horas
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Gran Tarjeta Interactiva con Animación GSAP -->
+    <div class="p-6 sm:p-10 rounded-3xl bg-brand-slate-dark/70 border border-white/10 frosted-card shadow-2xl relative overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Columna Izquierda: Información de Precios y SLA (7 columnas) -->
+        <div class="md:col-span-7 space-y-6">
+          <div class="flex items-center gap-3">
+            <h3 id="pack-display-title" class="text-2xl sm:text-3xl font-display font-bold text-white">
+              {t.services.packs.items.starter.title}
+            </h3>
+            <span
+              id="pack-display-savings"
+              class="px-2.5 py-1 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-xs font-code font-bold border border-brand-pistachio/30"
+            >
+              Ahorro del 10%
+            </span>
+          </div>
+
+          <p id="pack-display-desc" class="text-sm text-white/70 font-body leading-relaxed">
+            {t.services.packs.items.starter.desc}
+          </p>
+
+          <!-- Barra de Ahorro Porcentual Animada -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-code text-white/50">
+              <span>Descuento aplicado frente a tarifa base</span>
+              <span id="pack-savings-percent">10%</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
+              <div
+                id="pack-savings-bar"
+                class="h-full rounded-full bg-brand-pistachio transition-all duration-500"
+                style="width: 10%;"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Cuadrícula de Métricas Clave -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
+              <span class="block text-[11px] font-code text-white/50 mb-1" data-i18n="services.packs.hourly_rate">
+                {t.services.packs.hourly_rate}
+              </span>
+              <span id="pack-display-rate" class="text-lg sm:text-xl font-code font-bold text-white">
+                45,00 €
+              </span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
+              <span class="block text-[11px] font-code text-white/50 mb-1" data-i18n="services.packs.validity">
+                {t.services.packs.validity}
+              </span>
+              <span id="pack-display-validity" class="text-lg sm:text-xl font-code font-bold text-white">
+                3 meses
+              </span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 col-span-2 sm:col-span-1">
+              <div class="flex items-center gap-1 text-[11px] font-code text-white/50 mb-1">
+                <span data-i18n="services.packs.sla">{t.services.packs.sla}</span>
+                <InfoBubble
+                  title={t.services.tooltips.sla_title}
+                  description={t.services.tooltips.sla_desc}
+                  titleKey="services.tooltips.sla_title"
+                  descKey="services.tooltips.sla_desc"
+                  align="right"
+                />
+              </div>
+              <span id="pack-display-sla" class="text-lg sm:text-xl font-code font-bold text-brand-pistachio">
+                &lt; 48h
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta de Precio Total y Botón de Contratación (5 columnas) -->
+        <div class="md:col-span-5 p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between space-y-6 text-center md:text-left">
+          <div>
+            <span class="block text-xs font-code text-white/50 uppercase tracking-wider mb-2">
+              Importe Total de la Bolsa
+            </span>
+            <div class="flex items-baseline justify-center md:justify-start gap-2">
+              <span id="pack-display-price" class="text-4xl sm:text-5xl font-code font-black text-white tracking-tight">
+                900 €
+              </span>
+              <span class="text-xs font-code text-white/50">+ IVA</span>
+            </div>
+            <span class="block text-xs font-body text-white/40 mt-1">Sin cuotas mensuales obligatorias</span>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              id="pack-cta-btn"
+              data-service-cta="Bolsa de Horas (Pack Starter 20h)"
+              class="w-full py-3.5 px-6 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-sm transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span data-i18n="services.packs.cta">{t.services.packs.cta}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección de Casos de Uso Reales para Bolsas de Horas -->
+  <div class="max-w-4xl mx-auto pt-6">
+    <div class="text-center mb-6">
+      <span class="text-xs font-code font-semibold tracking-wider text-brand-pistachio uppercase" data-i18n="services.packs.use_cases_heading">
+        {t.services.packs.use_cases_heading}
+      </span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      {Object.entries(t.services.packs.use_cases).map(([key, val], idx) => {
+        if (key.endsWith('_title')) {
+          const descKey = key.replace('_title', '_desc');
+          const descVal = t.services.packs.use_cases[descKey as keyof typeof t.services.packs.use_cases];
+
+          return (
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-pistachio/20 transition-all duration-200 space-y-1.5">
+              <div class="w-7 h-7 rounded-lg bg-brand-pistachio/10 flex items-center justify-center text-brand-pistachio text-xs font-code font-bold mb-2">
+                {String(Math.floor(idx / 2) + 1).padStart(2, '0')}
+              </div>
+              <h4 class="text-sm font-display font-bold text-white" data-i18n={`services.packs.use_cases.${key}`}>
+                {val}
+              </h4>
+              <p class="text-xs text-white/70 font-body leading-relaxed" data-i18n={`services.packs.use_cases.${descKey}`}>
+                {descVal}
+              </p>
+            </div>
+          );
+        }
+        return null;
+      })}
+    </div>
+  </div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+
+  function initPacksCalculator() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.pack-tier-btn');
+    const titleEl = document.getElementById('pack-display-title');
+    const descEl = document.getElementById('pack-display-desc');
+    const priceEl = document.getElementById('pack-display-price');
+    const rateEl = document.getElementById('pack-display-rate');
+    const validityEl = document.getElementById('pack-display-validity');
+    const slaEl = document.getElementById('pack-display-sla');
+    const savingsEl = document.getElementById('pack-display-savings');
+    const savingsPercentEl = document.getElementById('pack-savings-percent');
+    const savingsBarEl = document.getElementById('pack-savings-bar');
+    const ctaBtn = document.getElementById('pack-cta-btn');
+
+    if (!buttons.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.classList.remove('bg-brand-pistachio', 'text-brand-charcoal', 'shadow-glow-pistachio');
+          b.classList.add('text-white/70', 'hover:text-white', 'hover:bg-white/[0.04]');
+        });
+        btn.classList.add('bg-brand-pistachio', 'text-brand-charcoal', 'shadow-glow-pistachio');
+        btn.classList.remove('text-white/70', 'hover:text-white', 'hover:bg-white/[0.04]');
+
+        const hours = parseInt(btn.dataset.packHours || '20', 10);
+        const price = parseInt(btn.dataset.packPrice || '900', 10);
+        const rate = parseFloat(btn.dataset.packRate || '45');
+        const validity = btn.dataset.packValidity || '3';
+        const sla = btn.dataset.packSla || '48';
+        const name = btn.dataset.packName || `Pack ${hours}h`;
+        const desc = btn.dataset.packDesc || '';
+
+        // Calcular ahorro porcentual
+        const normalPrice = hours * 50;
+        const savingsPercent = Math.round(((normalPrice - price) / normalPrice) * 100);
+
+        // Actualizar textos
+        if (titleEl) titleEl.textContent = name;
+        if (descEl) descEl.textContent = desc;
+        if (validityEl) validityEl.textContent = `${validity} meses`;
+        if (slaEl) slaEl.textContent = `< ${sla}h`;
+        if (savingsEl) savingsEl.textContent = `Ahorro del ${savingsPercent}%`;
+        if (savingsPercentEl) savingsPercentEl.textContent = `${savingsPercent}%`;
+        if (ctaBtn) {
+          ctaBtn.setAttribute('data-service-cta', `Bolsa de Horas (${name})`);
+        }
+
+        // Animación suave de barra de ahorro
+        if (savingsBarEl) {
+          gsap.to(savingsBarEl, {
+            width: `${savingsPercent}%`,
+            duration: 0.5,
+            ease: 'power2.out',
+          });
+        }
+
+        // Interpolación numérica animada del precio total
+        if (priceEl) {
+          const currentPrice = parseInt(priceEl.textContent?.replace(/[^\d]/g, '') || '0', 10);
+          gsap.to(
+            { val: currentPrice },
+            {
+              val: price,
+              duration: 0.45,
+              ease: 'power1.out',
+              onUpdate: function () {
+                if (priceEl) priceEl.textContent = `${Math.round(this.targets()[0].val).toLocaleString('es-ES')} €`;
+              },
+            }
+          );
+        }
+
+        // Interpolación de tarifa por hora
+        if (rateEl) {
+          rateEl.textContent = `${rate.toFixed(2).replace('.', ',')} €`;
+        }
+      });
+    });
+  }
+
+  initPacksCalculator();
+  document.addEventListener('astro:page-load', initPacksCalculator);
+</script>

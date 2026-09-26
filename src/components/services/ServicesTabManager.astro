@@ -1,0 +1,216 @@
+---
+import { type Language } from '../../i18n/ui';
+import FixedProjectsGrid from './FixedProjectsGrid.astro';
+import FlexPacksSelector from './FlexPacksSelector.astro';
+import RetainersCard from './RetainersCard.astro';
+import OnDemandCard from './OnDemandCard.astro';
+import LegalDisclaimer from './LegalDisclaimer.astro';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-20">
+  <!-- Contenedor de Paneles de Servicios con Transición GSAP -->
+  <div id="services-panels-container" class="relative min-h-[600px]">
+    <!-- Panel 1: Auditorías y Pentesting (Activo por defecto) -->
+    <div
+      id="panel-fixed"
+      role="tabpanel"
+      aria-labelledby="tab-btn-fixed"
+      class="service-tab-panel transition-opacity duration-200"
+    >
+      <FixedProjectsGrid lang={lang} />
+    </div>
+
+    <!-- Panel 2: Bolsas de Horas (Flex Packs) -->
+    <div
+      id="panel-packs"
+      role="tabpanel"
+      aria-labelledby="tab-btn-packs"
+      class="service-tab-panel hidden opacity-0 transition-opacity duration-200"
+    >
+      <FlexPacksSelector lang={lang} />
+    </div>
+
+    <!-- Panel 3: Retainers DevSecOps -->
+    <div
+      id="panel-retainers"
+      role="tabpanel"
+      aria-labelledby="tab-btn-retainers"
+      class="service-tab-panel hidden opacity-0 transition-opacity duration-200"
+    >
+      <RetainersCard lang={lang} />
+    </div>
+
+    <!-- Panel 4: Soporte Bajo Demanda -->
+    <div
+      id="panel-on-demand"
+      role="tabpanel"
+      aria-labelledby="tab-btn-on-demand"
+      class="service-tab-panel hidden opacity-0 transition-opacity duration-200"
+    >
+      <OnDemandCard lang={lang} />
+    </div>
+  </div>
+
+  <!-- Aviso Formal de Honestidad Técnica (Legal) -->
+  <LegalDisclaimer lang={lang} />
+</div>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function setupServicesTabs() {
+    const nav = document.getElementById('services-tabs-nav');
+    const pill = document.getElementById('tab-pill-indicator');
+    const tabButtons = document.querySelectorAll<HTMLButtonElement>('.service-tab-btn');
+
+    if (!nav || !pill || !tabButtons.length) return;
+
+    let activeTab = document.querySelector<HTMLButtonElement>('.service-tab-btn[aria-selected="true"]') || tabButtons[0];
+
+    // Posicionamiento de la pastilla indicadora
+    function updatePillPosition(target: HTMLButtonElement, immediate = false) {
+      if (!pill || !nav) return;
+      const left = target.offsetLeft;
+      const width = target.offsetWidth;
+
+      if (immediate) {
+        gsap.set(pill, { x: left, width: width });
+      } else {
+        gsap.to(pill, {
+          x: left,
+          width: width,
+          duration: 0.45,
+          ease: 'power2.out',
+        });
+      }
+    }
+
+    // Inicialización de la pastilla
+    requestAnimationFrame(() => {
+      updatePillPosition(activeTab, true);
+    });
+
+    // Cambio interactivo de pestaña con transición de paneles
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn === activeTab) return;
+
+        const targetPanelId = `panel-${btn.dataset.targetPanel?.replace('_', '-')}`;
+        const targetPanel = document.getElementById(targetPanelId);
+        const currentPanelId = `panel-${activeTab.dataset.targetPanel?.replace('_', '-')}`;
+        const currentPanel = document.getElementById(currentPanelId);
+
+        if (!targetPanel || !currentPanel) return;
+
+        // Actualizar estados visuales de los botones
+        tabButtons.forEach((b) => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('text-brand-charcoal');
+          b.classList.add('text-white/70');
+        });
+
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.remove('text-white/70');
+        btn.classList.add('text-brand-charcoal');
+        activeTab = btn;
+
+        // Deslizar la pastilla indicadora
+        updatePillPosition(btn);
+
+        // Coreografía de transición entre paneles
+        gsap.killTweensOf([currentPanel, targetPanel]);
+
+        gsap.to(currentPanel, {
+          opacity: 0,
+          y: -8,
+          duration: 0.2,
+          ease: 'power1.in',
+          onComplete: () => {
+            currentPanel.classList.add('hidden');
+            targetPanel.classList.remove('hidden');
+
+            gsap.fromTo(
+              targetPanel,
+              { opacity: 0, y: 12 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.45,
+                ease: 'power2.out',
+                onComplete: () => {
+                  ScrollTrigger.refresh();
+                },
+              }
+            );
+          },
+        });
+      });
+    });
+
+    // Reajustar la pastilla si cambia el tamaño de ventana
+    window.addEventListener('resize', () => {
+      if (activeTab) updatePillPosition(activeTab, true);
+    });
+  }
+
+  // Manejo de botones CTA de servicios hacia el formulario de contacto
+  function setupServiceCTAs() {
+    document.querySelectorAll<HTMLElement>('[data-service-cta]').forEach((btn) => {
+      if ((btn as any).__synthexCTABound) return;
+      (btn as any).__synthexCTABound = true;
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const serviceName = btn.getAttribute('data-service-cta') || '';
+        const subjectInput = document.getElementById('footer-contact-subject') as HTMLInputElement | null;
+        const targetSection = document.getElementById('contacto');
+
+        if (!targetSection) return;
+
+        // Prellenar asunto en el formulario
+        if (subjectInput && serviceName) {
+          subjectInput.value = `[Synthex] Solicitud: ${serviceName}`;
+
+          // Micro-animación de destello temporal en el input
+          subjectInput.classList.add('ring-2', 'ring-brand-pistachio', 'bg-brand-pistachio/10');
+          setTimeout(() => {
+            subjectInput.classList.remove('ring-2', 'ring-brand-pistachio', 'bg-brand-pistachio/10');
+          }, 2000);
+        }
+
+        // Scroll asistido suave
+        const lenis = (window as any).__lenis;
+        if (lenis) {
+          lenis.scrollTo(targetSection, { offset: -80 });
+        } else {
+          const targetY = targetSection.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+
+        if (subjectInput) {
+          setTimeout(() => {
+            subjectInput.focus();
+          }, 600);
+        }
+      });
+    });
+  }
+
+  function initServices() {
+    setupServicesTabs();
+    setupServiceCTAs();
+  }
+
+  initServices();
+  document.addEventListener('astro:page-load', initServices);
+  window.addEventListener('synthex:page-ready', initServices);
+</script>

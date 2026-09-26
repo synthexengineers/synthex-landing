@@ -1,0 +1,123 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Preloader from '../Preloader.astro';
+import Navbar from '../Navbar.astro';
+import CommandPalette from '../CommandPalette.astro';
+import Footer from '../Footer.astro';
+import ServicesHero from './ServicesHero.astro';
+import ServicesTabManager from './ServicesTabManager.astro';
+import { useTranslations, type Language } from '../../i18n/ui';
+import { SITE_CONFIG } from '../../config/site';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
+const isEs = lang === 'es';
+const currentPath = isEs ? '/es/servicios/' : '/en/services/';
+const canonicalUrl = new URL(currentPath, baseUrl).toString();
+
+// Schema.org JSON-LD para servicios profesionales y ofertas B2B
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#security-audits`,
+      name: isEs ? 'Auditorías de Ciberseguridad y Pentesting' : 'Cybersecurity Audits & Penetration Testing',
+      provider: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.corporateName,
+        url: baseUrl,
+      },
+      offers: [
+        {
+          '@type': 'Offer',
+          name: isEs ? 'Auditoría Web & API' : 'Web & API Security Audit',
+          price: '2400.00',
+          priceCurrency: 'EUR',
+          description: isEs ? 'Pentesting estándar con RoE y retesting a 30 días incluido' : 'Standard penetration testing with RoE and 30-day retesting included',
+        },
+        {
+          '@type': 'Offer',
+          name: isEs ? 'Auditoría Full-Stack (Web + Móvil)' : 'Full-Stack Security Audit (Web + Mobile)',
+          price: '3900.00',
+          priceCurrency: 'EUR',
+        },
+        {
+          '@type': 'Offer',
+          name: isEs ? 'Auditoría de Adecuación NIS2 / ENS' : 'NIS2 / ENS Compliance Audit',
+          price: '2800.00',
+          priceCurrency: 'EUR',
+        },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#software-engineering-packs`,
+      name: isEs ? 'Bolsas de Horas de Ingeniería de Software' : 'Software Engineering Flex Packs',
+      provider: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.corporateName,
+        url: baseUrl,
+      },
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Pack Starter (20h)',
+          price: '900.00',
+          priceCurrency: 'EUR',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Pack Growth (40h)',
+          price: '1700.00',
+          priceCurrency: 'EUR',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Pack Enterprise (60h)',
+          price: '2400.00',
+          priceCurrency: 'EUR',
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  lang={lang}
+  title={t.services.meta.title}
+  description={t.services.meta.description}
+>
+  <!-- Inyección de Schema.org específico para servicios -->
+  <script type="application/ld+json" set:html={JSON.stringify(servicesJsonLd)} slot="head" />
+
+  <!-- Metadatos de Enrutamiento Hreflang Cruzado -->
+  <link rel="alternate" hreflang="es" href={`${baseUrl}/es/servicios/`} slot="head" />
+  <link rel="alternate" hreflang="en" href={`${baseUrl}/en/services/`} slot="head" />
+  <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/servicios/`} slot="head" />
+
+  <!-- Preloader Vectorial Oficial (reproducido si no existe sesión) -->
+  <Preloader />
+
+  <!-- Barra de Navegación Frosted con enlace a Servicios activo -->
+  <Navbar lang={lang} currentPath={currentPath} />
+
+  <!-- Modal Interactivo Command Palette con comandos de servicios -->
+  <CommandPalette lang={lang} />
+
+  <!-- Contenedor Principal de la Página de Servicios -->
+  <main id="main-content" class="relative z-10">
+    <ServicesHero lang={lang} />
+    <ServicesTabManager lang={lang} />
+  </main>
+
+  <!-- Pie de Página Institucional y Terminal de Contacto con Prellenado -->
+  <Footer lang={lang} />
+</Layout>
