@@ -23,7 +23,7 @@ const t = useTranslations(lang);
     <!-- CARA FRONTAL: Paradigma Synthex (Propuesta de Valor Real) -->
     <div
       id="paradigma-front-face"
-      class="w-full h-full p-8 md:p-10 rounded-3xl bg-brand-pistachio text-brand-charcoal flex flex-col justify-between relative overflow-hidden [backface-visibility:hidden] shadow-lg group"
+      class="w-full h-full p-8 md:p-10 rounded-3xl bg-brand-pistachio text-brand-charcoal flex flex-col justify-between relative [backface-visibility:hidden] [-webkit-backface-visibility:hidden] shadow-lg group [transform:translateZ(1px)]"
     >
       <!-- Squircle Dark Brand Icon en Marca de Agua -->
       <img
@@ -35,7 +35,7 @@ const t = useTranslations(lang);
       />
 
       <!-- Fondo Interactivo Reactivo al Cursor: Haz de calibración y retícula milimétrica -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl" aria-hidden="true">
         <div class="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
         <div
           id="paradigma-cursor-glow"
@@ -115,7 +115,7 @@ const t = useTranslations(lang);
     <!-- CARA TRASERA: Entorno Bare-Metal (Terminal Shell / Nano / Lock-in Breaker) -->
     <div
       id="paradigma-back-face"
-      class="absolute inset-0 w-full h-full rounded-3xl bg-[#111311] border border-brand-pistachio/30 text-white overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] shadow-2xl flex flex-col pointer-events-none"
+      class="absolute inset-0 w-full h-full rounded-3xl bg-[#111311] border border-brand-pistachio/30 text-white [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(1px)] shadow-2xl flex flex-col pointer-events-none"
     >
       <BareMetalTerminal />
     </div>
@@ -147,7 +147,19 @@ const t = useTranslations(lang);
         onStart: () => {
           frontFace.style.pointerEvents = 'none';
         },
+        onUpdate: function () {
+          const rot = Number(gsap.getProperty(flipper, 'rotateY'));
+          if (rot > 90) {
+            frontFace.style.visibility = 'hidden';
+            backFace.style.visibility = 'visible';
+          } else {
+            frontFace.style.visibility = 'visible';
+            backFace.style.visibility = 'hidden';
+          }
+        },
         onComplete: () => {
+          frontFace.style.visibility = 'hidden';
+          backFace.style.visibility = 'visible';
           backFace.style.pointerEvents = 'auto';
           window.dispatchEvent(new CustomEvent('synthex:open-bare-metal'));
         },
@@ -165,7 +177,19 @@ const t = useTranslations(lang);
         onStart: () => {
           backFace.style.pointerEvents = 'none';
         },
+        onUpdate: function () {
+          const rot = Number(gsap.getProperty(flipper, 'rotateY'));
+          if (rot < 90) {
+            frontFace.style.visibility = 'visible';
+            backFace.style.visibility = 'hidden';
+          } else {
+            frontFace.style.visibility = 'hidden';
+            backFace.style.visibility = 'visible';
+          }
+        },
         onComplete: () => {
+          frontFace.style.visibility = 'visible';
+          backFace.style.visibility = 'hidden';
           frontFace.style.pointerEvents = 'auto';
         },
       });
@@ -177,6 +201,12 @@ const t = useTranslations(lang);
 
   // Haz de luz y retículo reactivo al ratón en la cara frontal del Paradigma Synthex
   function initParadigmaFollower() {
+    // Si es pantalla táctil (móvil/tablet), abortar para no saturar la GPU ni drenar FPS en iOS
+    const isTouchOrCoarse =
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches;
+    if (isTouchOrCoarse) return;
+
     const card = document.getElementById('paradigma-front-face');
     const glow = document.getElementById('paradigma-cursor-glow');
     const reticle = document.getElementById('paradigma-cursor-reticle');
