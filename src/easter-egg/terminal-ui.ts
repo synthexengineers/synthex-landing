@@ -3,10 +3,10 @@ import { parseInitialBalls } from './vfs';
 import { GameController } from './game-controller';
 
 /**
- * Controlador de interfaz y orquestador para la terminal bare-metal y editor Nano.
+ * Controlador de interfaz y orquestador para la terminal interactiva y editor Nano.
  * Cumple con SRP al desacoplar los eventos del DOM de la terminal del markup Astro.
  */
-export function initBareMetalTerminal(): void {
+export function initInteractiveTerminal(): void {
   const shell = new SynthexShell();
   const vfs = shell.getVfs();
 
@@ -50,7 +50,7 @@ export function initBareMetalTerminal(): void {
 
   function emitCloseEvent() {
     gameController?.exitPointerLock();
-    window.dispatchEvent(new CustomEvent('synthex:close-bare-metal'));
+    window.dispatchEvent(new CustomEvent('synthex:close-terminal'));
   }
 
   if (btnClose) btnClose.addEventListener('click', emitCloseEvent);
@@ -92,7 +92,10 @@ export function initBareMetalTerminal(): void {
     shellHistory.innerHTML = lines
       .map((line) => {
         const escaped = escapeHtml(line);
-        if (escaped.startsWith('synthex@bare-metal:~$') || escaped.startsWith('root@bare-metal:~#')) {
+        if (
+          escaped.startsWith('synthex@terminal:~$') ||
+          escaped.startsWith('root@terminal:~#')
+        ) {
           return `<div class="text-brand-pistachio font-bold">${escaped}</div>`;
         }
         if (escaped.includes('[SIGKILL]') || escaped.includes('0.0%')) {
@@ -116,7 +119,7 @@ export function initBareMetalTerminal(): void {
     }
   });
 
-  const workspace = document.getElementById('bare-metal-workspace');
+  const workspace = document.getElementById('interactive-terminal-workspace');
   workspace?.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') {
       e.preventDefault();
@@ -335,7 +338,7 @@ export function initBareMetalTerminal(): void {
 
   btnPanicTerminal?.addEventListener('click', () => switchView('SHELL'));
 
-  window.addEventListener('synthex:open-bare-metal', () => {
+  window.addEventListener('synthex:open-terminal', () => {
     switchView('SHELL');
     setTimeout(() => shellInput?.focus(), 300);
   });

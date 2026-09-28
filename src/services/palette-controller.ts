@@ -184,7 +184,7 @@ export function initPaletteController(): void {
       if (action === 'open-terminal') {
         navigateToSection('#estudio');
         setTimeout(() => {
-          window.dispatchEvent(new CustomEvent('synthex:open-bare-metal'));
+          window.dispatchEvent(new CustomEvent('synthex:open-terminal'));
         }, 400);
       }
     });
@@ -353,7 +353,7 @@ export function initPaletteController(): void {
         } else if (customAction === 'open-terminal') {
           navigateToSection('#estudio');
           setTimeout(() => {
-            window.dispatchEvent(new CustomEvent('synthex:open-bare-metal'));
+            window.dispatchEvent(new CustomEvent('synthex:open-terminal'));
           }, 400);
         } else {
           selected.click();

@@ -1,5 +1,5 @@
 /**
- * Synthex Bare-Metal Shell Engine
+ * Synthex Interactive Terminal Engine
  * Autómata determinista y analizador léxico seguro sin eval() ni Function()
  * Cumple con ISO/IEC 27001 / 27002 (Cero inyección de código, sanitización XSS sistemática)
  */
@@ -116,7 +116,7 @@ export class SynthexShell {
   }
 
   public getPrompt(): string {
-    return this.user === 'root' ? 'root@bare-metal:~# ' : 'synthex@bare-metal:~$ ';
+    return this.user === 'root' ? 'root@terminal:~# ' : 'synthex@terminal:~$ ';
   }
 
   public getHistoryLines(): string[] {
@@ -190,7 +190,7 @@ export class SynthexShell {
 
     switch (command) {
       case 'help': {
-        const out = `Synthex Bare-Metal Shell v1.0.4-release (x86_64-baremetal)
+        const out = `Synthex Interactive Shell v1.0.4-release (x86_64-linux)
 Comandos disponibles:
   help            - Muestra este catálogo de comandos del sistema
   clear           - Limpia el buffer visual de la terminal
@@ -216,7 +216,7 @@ Comandos disponibles:
       case 'status': {
         if (this.processes.length === 0) {
           const cleanOut = `[TELEMETRÍA ÓPTIMA] 0 procesos parásitos detectados.
-Memoria residual en 0.0%. Núcleo bare-metal en ejecución de alta precisión.`;
+Memoria residual en 0.0%. Entorno en ejecución determinista de alta precisión.`;
           this.addOutput(cleanOut);
           return { output: cleanOut };
         }
@@ -248,7 +248,7 @@ Memoria residual en 0.0%. Núcleo bare-metal en ejecución de alta precisión.`;
         const target = args[0].toLowerCase();
         if (target === 'all' || target === 'bloatware' || target === 'vendor_lockin.daemon' || target === '101' || target === '102' || target === '103') {
           this.processes = [];
-          const out = `[SIGKILL] Proceso(s) purgado(s) con éxito. Memoria residual: 0.0% (Bare-metal liberado).`;
+          const out = `[SIGKILL] Proceso(s) purgado(s) con éxito. Memoria residual: 0.0% (Recursos liberados).`;
           this.addOutput(out);
           return { output: out };
         }
@@ -318,7 +318,7 @@ DESCRIPCIÓN
 VÉASE TAMBIÉN
        status(1), kill(1), nano(1), sudo(8)
 
-Synthex Bare-Metal OS           Septiembre 2026                 LOCKIN-BREAKER(1)`.trim();
+Synthex Interactive OS          Septiembre 2026                 LOCKIN-BREAKER(1)`.trim();
         this.addOutput(manPage);
         return { output: manPage };
       }
@@ -400,7 +400,7 @@ Synthex Bare-Metal OS           Septiembre 2026                 LOCKIN-BREAKER(1
       }
 
       case 'exit': {
-        const out = `Cerrando entorno bare-metal y regresando al bento...`;
+        const out = `Cerrando terminal interactiva y regresando al bento...`;
         this.addOutput(out);
         return {
           output: out,

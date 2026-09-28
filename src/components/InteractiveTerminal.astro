@@ -1,12 +1,12 @@
 ---
-// BareMetalTerminal.astro - Orquestador modular del Shell Virtual, GNU Nano y Minijuego Arcade
+// InteractiveTerminal.astro - Orquestador modular del Shell Virtual, GNU Nano y Minijuego Arcade
 import TerminalWindowBar from './terminal/TerminalWindowBar.astro';
 import TerminalShellView from './terminal/TerminalShellView.astro';
 import TerminalNanoView from './terminal/TerminalNanoView.astro';
 import TerminalGameView from './terminal/TerminalGameView.astro';
 ---
 
-<div id="bare-metal-workspace" class="relative w-full h-full flex flex-col bg-[#111311] text-white font-code select-none overflow-hidden rounded-3xl" tabindex="0">
+<div id="interactive-terminal-workspace" class="relative w-full h-full flex flex-col bg-[#111311] text-white font-code select-none overflow-hidden rounded-3xl" tabindex="0">
   <!-- Barra Superior de Ventana Unix -->
   <TerminalWindowBar />
 
@@ -21,8 +21,8 @@ import TerminalGameView from './terminal/TerminalGameView.astro';
 </div>
 
 <script>
-  import { initBareMetalTerminal } from '../easter-egg/terminal-ui';
+  import { initInteractiveTerminal } from '../easter-egg/terminal-ui';
 
-  initBareMetalTerminal();
-  document.addEventListener('astro:page-load', initBareMetalTerminal);
+  initInteractiveTerminal();
+  document.addEventListener('astro:page-load', initInteractiveTerminal);
 </script>

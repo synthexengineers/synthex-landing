@@ -17,7 +17,7 @@ describe('VirtualFilesystem (VFS) & Security Sandboxing', () => {
   it('debe permitir lectura de /README.md y /.env para el usuario estándar', () => {
     const readme = vfs.readFile('/README.md', 'synthex');
     expect(readme.success).toBe(true);
-    expect(readme.content).toContain('SYNTHEX BARE-METAL');
+    expect(readme.content).toContain('SYNTHEX INTERACTIVE TERMINAL');
 
     const env = vfs.readFile('/.env', 'synthex');
     expect(env.success).toBe(true);

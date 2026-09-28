@@ -28,7 +28,7 @@ describe('SynthexShell State Machine & Commands', () => {
 
   it('debe iniciar con el usuario synthex y prompt estándar', () => {
     expect(shell.getUser()).toBe('synthex');
-    expect(shell.getPrompt()).toBe('synthex@bare-metal:~$ ');
+    expect(shell.getPrompt()).toBe('synthex@terminal:~$ ');
   });
 
   it('debe responder al comando help con catálogo de comandos sin revelar claves secretas', () => {
@@ -86,7 +86,7 @@ describe('SynthexShell State Machine & Commands', () => {
     const authRes = shell.providePassword('synthex2026');
     expect(authRes.success).toBe(true);
     expect(shell.getUser()).toBe('root');
-    expect(shell.getPrompt()).toBe('root@bare-metal:~# ');
+    expect(shell.getPrompt()).toBe('root@terminal:~# ');
     // Tras autenticarse, si el comando era nano, debe abrir el editor
     expect(authRes.action).toBe('OPEN_NANO');
   });

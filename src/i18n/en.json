@@ -45,7 +45,7 @@
     "section_desc": "Every decision stems from clear technical criteria. We do not aggregate unnecessary complexity.",
     "card_focal": {
       "badge": "The Synthex Paradigm",
-      "title": "Precision software built directly on bare hardware.",
+      "title": "Precision software built with deterministic engineering.",
       "desc": "At Synthex, we avoid intermediaries and superfluous libraries. We build direct, fast, and auditable architectures designed for instantaneous response.",
       "feature_1_title": "Direct engineering",
       "feature_1_desc": "Clean and optimized code without intermediate tools that slow down systems.",
@@ -53,6 +53,7 @@
       "feature_2_desc": "Smooth response and near-zero latency from the very first millisecond of runtime.",
       "feature_3_title": "Total sovereignty",
       "feature_3_desc": "Your applications and data run under your exclusive control, free from vendor lock-in.",
+      "terminal_btn": "Interactive terminal",
       "bare_metal_btn": "Interactive terminal"
     },
     "card_palette": {

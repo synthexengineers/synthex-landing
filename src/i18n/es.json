@@ -53,6 +53,7 @@
       "feature_2_desc": "Respuesta fluida y latencia mínima desde el primer milisegundo de ejecución.",
       "feature_3_title": "Soberanía total",
       "feature_3_desc": "Tus aplicaciones y tus datos se ejecutan bajo tu control, sin ataduras a plataformas externas.",
+      "terminal_btn": "Terminal interactiva",
       "bare_metal_btn": "Terminal interactiva"
     },
     "card_palette": {

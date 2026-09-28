@@ -1,5 +1,5 @@
 /**
- * Virtual Filesystem (VFS) hiperaislado en memoria para Synthex Bare-Metal Shell
+ * Virtual Filesystem (VFS) hiperaislado en memoria para Synthex Interactive Terminal
  * Cumple con ISO/IEC 27001 (Sandboxing seguro, sin acceso a APIs de host ni eval)
  */
 
@@ -36,7 +36,7 @@ export class VirtualFilesystem {
 
     // Fichero de configuración del juego (/bin/break)
     const breakConfig = `#!/bin/sh
-# Synthex Bare-Metal Lock-in Breaker Configuration
+# Synthex Interactive Terminal - Lock-in Breaker Configuration
 # Parameter tuning requires root privileges.
 INITIAL_BALLS=1
 PADDLE_SPEED=8
@@ -74,10 +74,10 @@ SUDO_TOKEN_B64=c3ludGhleDIwMjY=`;
 
     // Fichero README (/README.md)
     const readmeContent = `================================================================
-SYNTHEX BARE-METAL PLATFORM
+SYNTHEX INTERACTIVE TERMINAL
 Arquitectura de ingeniería determinista y latencia cero.
 El software crítico no debe estar supeditado a capas parasitarias.
-Elimina el vendor lock-in. Ejecuta en bare-metal.
+Elimina el vendor lock-in. Soberanía técnica total.
 ================================================================`;
 
     this.files.set('/README.md', {
