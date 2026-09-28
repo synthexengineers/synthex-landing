@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   description: 'Estudio de software y tecnología de alta precisión, sistemas deterministas y soberanía técnica.',
   url: 'https://synthex-engineers.netlify.app',
   domain: 'synthex-engineers.netlify.app',
-  contactEmail: 'contacto@synthex.es',
+  contactEmail: 'danielmarchenajimenez2002@gmail.com',
   location: 'Huelva, España',
   foundedYear: 2026,
   links: {

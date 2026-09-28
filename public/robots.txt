@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://synthex.es/sitemap-index.xml
+Sitemap: https://synthex-engineers.netlify.app/sitemap-index.xml
