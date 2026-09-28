@@ -50,24 +50,19 @@ const { retainers } = SERVICES_CATALOG;
           )}
 
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-mono font-medium text-brand-pistachio tracking-wide">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-xs font-mono font-medium text-brand-pistachio tracking-wide whitespace-nowrap" data-i18n={`services.retainers.items.${planKey}.subtitle`}>
                 {planData.subtitle}
               </span>
-              <div class="flex items-center gap-2">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-[11px] font-mono font-medium border border-brand-pistachio/30">
-                  -{savingsPercent}% {lang === 'es' ? 'vs. tarifa base' : 'vs. base rate'}
-                </span>
-                <div class="flex items-center gap-1.5 text-xs font-mono text-white/50">
-                  <span>SLA &lt; {plan.slaHours}h</span>
-                  <InfoBubble
-                    title={t.services.tooltips.sla_title}
-                    description={t.services.tooltips.sla_desc}
-                    titleKey="services.tooltips.sla_title"
-                    descKey="services.tooltips.sla_desc"
-                    align="right"
-                  />
-                </div>
+              <div class="flex items-center gap-1.5 text-xs font-mono text-white/60 bg-white/[0.04] px-2.5 py-1 rounded-full border border-white/10 shrink-0 whitespace-nowrap">
+                <span>SLA &lt; {plan.slaHours}h</span>
+                <InfoBubble
+                  title={t.services.tooltips.sla_title}
+                  description={t.services.tooltips.sla_desc}
+                  titleKey="services.tooltips.sla_title"
+                  descKey="services.tooltips.sla_desc"
+                  align="right"
+                />
               </div>
             </div>
 
@@ -80,12 +75,17 @@ const { retainers } = SERVICES_CATALOG;
 
             <!-- Bloque de Precio Mensual y Ahorro Explícito frente a Tarifa Base -->
             <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5 mb-6">
-              <div class="flex items-baseline gap-2">
-                <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight">
-                  {plan.monthlyPriceEur.toLocaleString('es-ES')} €
-                </span>
-                <span class="text-xs font-mono text-white/50" data-i18n="services.retainers.monthly">
-                  {lang === 'es' ? '/ mes (+ IVA)' : '/ mo (+ VAT)'}
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight">
+                    {plan.monthlyPriceEur.toLocaleString('es-ES')} €
+                  </span>
+                  <span class="text-xs font-mono text-white/50" data-i18n="services.retainers.monthly">
+                    {lang === 'es' ? '/ mes (+ IVA)' : '/ mo (+ VAT)'}
+                  </span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-xs font-mono font-semibold border border-brand-pistachio/30 whitespace-nowrap shrink-0">
+                  -{savingsPercent}% {lang === 'es' ? 'dto.' : 'off'}
                 </span>
               </div>
               <div class="flex flex-col gap-1 text-xs font-mono mt-2 pt-2 border-t border-white/5">
