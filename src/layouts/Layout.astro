@@ -1,7 +1,7 @@
 ---
-import '../styles/global.css';
-import { useTranslations, type Language } from '../i18n/ui';
-import { SITE_CONFIG } from '../config/site';
+import "../styles/global.css";
+import { useTranslations, type Language } from "../i18n/ui";
+import { SITE_CONFIG } from "../config/site";
 
 interface Props {
   lang?: Language;
@@ -9,44 +9,42 @@ interface Props {
   description?: string;
 }
 
-const { lang = 'es', title, description } = Astro.props;
+const { lang = "es", title, description } = Astro.props;
 const t = useTranslations(lang);
 
 const pageTitle = title || t.meta.title;
 const pageDescription = description || t.meta.description;
-const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
+const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
 const canonicalUrl = new URL(`/${lang}/`, baseUrl);
 
 // JSON-LD Structured Data
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      '@type': 'Organization',
-      '@id': `${baseUrl}/#organization`,
-      name: 'Synthex',
+      "@type": "Organization",
+      "@id": `${baseUrl}/#organization`,
+      name: "Synthex",
       url: baseUrl,
       logo: `${baseUrl}/brand/synthex-icon-squircle-pistachio.svg`,
-      description: 'Estudio de software y tecnología de alta precisión, sistemas deterministas y soberanía técnica.',
+      description:
+        "Estudio de software y tecnología de alta precisión, sistemas deterministas y soberanía técnica.",
       address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Huelva',
-        addressCountry: 'ES',
+        "@type": "PostalAddress",
+        addressLocality: "Huelva",
+        addressCountry: "ES",
       },
-      sameAs: [
-        'https://github.com/mininh1206',
-        'https://mininh.es/',
-      ],
+      sameAs: ["https://github.com/mininh1206", "https://mininh.es/"],
     },
     {
-      '@type': 'WebSite',
-      '@id': `${baseUrl}/#website`,
+      "@type": "WebSite",
+      "@id": `${baseUrl}/#website`,
       url: baseUrl,
-      name: 'Synthex',
-      publisher: { '@id': `${baseUrl}/#organization` },
+      name: "Synthex",
+      publisher: { "@id": `${baseUrl}/#organization` },
       inLanguage: [
-        { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
-        { '@type': 'Language', name: 'English', alternateName: 'en' },
+        { "@type": "Language", name: "Spanish", alternateName: "es" },
+        { "@type": "Language", name: "English", alternateName: "en" },
       ],
     },
   ],
@@ -54,7 +52,10 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang} class="dark bg-brand-charcoal text-white selection:bg-brand-pistachio selection:text-brand-charcoal">
+<html
+  lang={lang}
+  class="dark bg-brand-charcoal text-white selection:bg-brand-pistachio selection:text-brand-charcoal"
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -70,7 +71,10 @@ const jsonLd = {
 
     <!-- Official Brand Favicons & Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/brand/synthex-icon-squircle-pistachio.svg" />
+    <link
+      rel="apple-touch-icon"
+      href="/brand/synthex-icon-squircle-pistachio.svg"
+    />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph / Social SEO -->
@@ -79,14 +83,20 @@ const jsonLd = {
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${baseUrl}/brand/synthex-logo-horizontal-dark.svg`} />
-    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta
+      property="og:image"
+      content={`${baseUrl}/brand/synthex-logo-horizontal-dark.svg`}
+    />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
-    <meta name="twitter:image" content={`${baseUrl}/brand/synthex-logo-horizontal-dark.svg`} />
+    <meta
+      name="twitter:image"
+      content={`${baseUrl}/brand/synthex-logo-horizontal-dark.svg`}
+    />
 
     <!-- Typography: Outfit (Display), Inter (Body), JetBrains Mono (Code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -101,12 +111,20 @@ const jsonLd = {
 
     <!-- Control Síncrono de Precarga para Erradicar FOUC -->
     <script is:inline>
-      if (sessionStorage.getItem('synthex_preloaded_session')) {
-        document.documentElement.classList.add('synthex-preloaded');
+      if (sessionStorage.getItem("synthex_preloaded_session")) {
+        document.documentElement.classList.add("synthex-preloaded");
       }
     </script>
+
+    <!-- Google Site Verification (Google Search Console) -->
+    <meta
+      name="google-site-verification"
+      content="6ZiPdpPCr_xd8QSH6Z5yn8NuLwBAw9yFZ5qC17zCRjs"
+    />
   </head>
-  <body class="bg-brand-charcoal text-white antialiased min-h-screen relative overflow-x-hidden analog-noise">
+  <body
+    class="bg-brand-charcoal text-white antialiased min-h-screen relative overflow-x-hidden analog-noise"
+  >
     <!-- Accessible Skip to Content Link -->
     <a
       href="#main-content"
@@ -120,32 +138,34 @@ const jsonLd = {
 
     <!-- Lenis Smooth Scroll Engine (Solo Desktop) & Sincronización de Anclas -->
     <script>
-      import Lenis from 'lenis';
-      import gsap from 'gsap';
-      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import Lenis from "lenis";
+      import gsap from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
 
       gsap.registerPlugin(ScrollTrigger);
 
       // Desactivar en modo accesibilidad de reducción de movimiento y en dispositivos móviles/táctiles
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       const isMobileOrTouch =
-        window.matchMedia('(max-width: 768px)').matches ||
-        window.matchMedia('(pointer: coarse)').matches ||
-        window.matchMedia('(hover: none)').matches ||
-        (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+        window.matchMedia("(max-width: 768px)").matches ||
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.matchMedia("(hover: none)").matches ||
+        (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0);
 
       // Lenis Smooth Scroll exclusivo para escritorio con ratón/trackpad (en móvil se usa scroll nativo a 60/120Hz)
       if (!prefersReducedMotion && !isMobileOrTouch) {
         const lenis = new Lenis({
           duration: 1.2,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          orientation: 'vertical',
-          gestureOrientation: 'vertical',
+          orientation: "vertical",
+          gestureOrientation: "vertical",
           smoothWheel: true,
           wheelMultiplier: 1,
         });
 
-        lenis.on('scroll', ScrollTrigger.update);
+        lenis.on("scroll", ScrollTrigger.update);
 
         gsap.ticker.add((time) => {
           lenis.raf(time * 1000);
@@ -156,15 +176,18 @@ const jsonLd = {
         // Hacer lenis accesible globalmente para anclas en escritorio
         (window as any).__lenis = lenis;
 
-        if (!sessionStorage.getItem('synthex_preloaded_session') && !(window as any).__synthexPageReady) {
+        if (
+          !sessionStorage.getItem("synthex_preloaded_session") &&
+          !(window as any).__synthexPageReady
+        ) {
           lenis.stop();
           window.addEventListener(
-            'synthex:page-ready',
+            "synthex:page-ready",
             () => {
               lenis.start();
               ScrollTrigger.refresh();
             },
-            { once: true }
+            { once: true },
           );
         }
       }
@@ -175,9 +198,9 @@ const jsonLd = {
           if ((anchor as any).__synthexAnchorBound) return;
           (anchor as any).__synthexAnchorBound = true;
 
-          anchor.addEventListener('click', (e) => {
-            const href = anchor.getAttribute('href');
-            if (href && href !== '#' && document.querySelector(href)) {
+          anchor.addEventListener("click", (e) => {
+            const href = anchor.getAttribute("href");
+            if (href && href !== "#" && document.querySelector(href)) {
               e.preventDefault();
               const lenis = (window as any).__lenis;
               if (lenis) {
@@ -185,8 +208,11 @@ const jsonLd = {
               } else {
                 const target = document.querySelector(href);
                 if (target) {
-                  const targetY = target.getBoundingClientRect().top + window.pageYOffset - 80;
-                  window.scrollTo({ top: targetY, behavior: 'smooth' });
+                  const targetY =
+                    target.getBoundingClientRect().top +
+                    window.pageYOffset -
+                    80;
+                  window.scrollTo({ top: targetY, behavior: "smooth" });
                 }
               }
             }
@@ -195,7 +221,7 @@ const jsonLd = {
       }
 
       setupAnchors();
-      document.addEventListener('astro:page-load', setupAnchors);
+      document.addEventListener("astro:page-load", setupAnchors);
     </script>
   </body>
 </html>
