@@ -93,8 +93,19 @@ export function applyLanguage(targetLang: Language): void {
 
     const currentSpan = toggleBtn.querySelector('.lang-current-label');
     const targetSpan = toggleBtn.querySelector('.lang-target-label');
-    if (currentSpan) currentSpan.textContent = targetLang.toUpperCase();
-    if (targetSpan) targetSpan.textContent = nextLang.toUpperCase();
+    if (currentSpan) {
+      currentSpan.textContent = targetLang.toUpperCase();
+      // Mantener el idioma activo resaltado en pistacho
+      currentSpan.classList.remove('text-white/40');
+      currentSpan.classList.add('text-brand-pistachio', 'font-bold');
+    }
+    if (targetSpan) {
+      targetSpan.textContent = nextLang.toUpperCase();
+      // El destino permanece apagado en blanco translúcido
+      targetSpan.classList.remove('text-brand-pistachio', 'font-bold', 'text-white');
+      targetSpan.classList.add('text-white/40');
+    }
+    toggleBtn.blur();
   }
 
   // Sincronizar URL limpia en historial del navegador preservando subrutas

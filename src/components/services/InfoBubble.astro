@@ -15,6 +15,8 @@ const {
   align = 'center',
 } = Astro.props;
 
+/* En desktop, mantener la alineación original;
+   en móvil, forzar alineación a la izquierda con contención dentro del viewport */
 const alignClasses = {
   left: 'left-0 translate-x-0',
   center: 'left-1/2 -translate-x-1/2',
@@ -31,16 +33,16 @@ const arrowAlignClasses = {
 <span class="relative inline-flex items-center group/bubble ml-1.5 align-middle group-hover/bubble:z-50 group-focus-within/bubble:z-50">
   <button
     type="button"
-    class="w-4 h-4 rounded-full bg-white/10 hover:bg-brand-pistachio/20 text-white/70 hover:text-brand-pistachio border border-white/20 hover:border-brand-pistachio/40 text-[11px] font-mono font-bold inline-flex items-center justify-center cursor-help transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-pistachio"
+    class="info-bubble-trigger w-4 h-4 rounded-full bg-white/10 hover:bg-brand-pistachio/20 text-white/70 hover:text-brand-pistachio border border-white/20 hover:border-brand-pistachio/40 text-[11px] font-mono font-bold inline-flex items-center justify-center cursor-help transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-pistachio"
     aria-label={`${title}: ${description}`}
   >
     ?
   </button>
 
-  <!-- Popover Flotante Accesible (Hover & Focus) -->
+  <!-- Popover Flotante Accesible (Hover & Focus) con contención en viewport móvil -->
   <span
     role="tooltip"
-    class={`absolute bottom-full ${alignClasses} mb-2.5 w-64 sm:w-72 p-3.5 rounded-xl bg-[#181818] border border-white/15 text-left shadow-2xl z-[100] pointer-events-none opacity-0 translate-y-1 group-hover/bubble:opacity-100 group-hover/bubble:pointer-events-auto group-hover/bubble:translate-y-0 group-focus-within/bubble:opacity-100 group-focus-within/bubble:pointer-events-auto group-focus-within/bubble:translate-y-0 transition-all duration-200`}
+    class={`info-bubble-tooltip absolute bottom-full ${alignClasses} mb-2.5 w-64 sm:w-72 p-3.5 rounded-xl bg-[#181818] border border-white/15 text-left shadow-2xl z-[100] pointer-events-none opacity-0 translate-y-1 group-hover/bubble:opacity-100 group-hover/bubble:pointer-events-auto group-hover/bubble:translate-y-0 group-focus-within/bubble:opacity-100 group-focus-within/bubble:pointer-events-auto group-focus-within/bubble:translate-y-0 transition-all duration-200`}
   >
     <span class="block text-xs font-display font-bold text-brand-pistachio mb-1" data-i18n={titleKey}>
       {title}
@@ -55,3 +57,50 @@ const arrowAlignClasses = {
     ></span>
   </span>
 </span>
+
+<script>
+  function initInfoBubbles() {
+    const triggers = document.querySelectorAll<HTMLElement>('.info-bubble-trigger');
+
+    triggers.forEach((trigger) => {
+      if ((trigger as any).__infoBubbleBound) return;
+      (trigger as any).__infoBubbleBound = true;
+
+      const tooltip = trigger.parentElement?.querySelector<HTMLElement>('.info-bubble-tooltip');
+      if (!tooltip) return;
+
+      function repositionTooltip() {
+        if (!tooltip) return;
+        // Reset previo para medir correctamente
+        tooltip.style.removeProperty('left');
+        tooltip.style.removeProperty('right');
+        tooltip.style.removeProperty('transform');
+
+        requestAnimationFrame(() => {
+          const rect = tooltip.getBoundingClientRect();
+          const viewportWidth = window.innerWidth;
+          const margin = 12; // Margen mínimo respecto al borde
+
+          // Corregir si se sale por la derecha
+          if (rect.right > viewportWidth - margin) {
+            const overflow = rect.right - viewportWidth + margin;
+            tooltip.style.transform = `translateX(calc(-50% - ${overflow}px))`;
+          }
+
+          // Corregir si se sale por la izquierda
+          if (rect.left < margin) {
+            const overflow = margin - rect.left;
+            tooltip.style.transform = `translateX(calc(-50% + ${overflow}px))`;
+          }
+        });
+      }
+
+      // Reposicionar al mostrar (hover/focus)
+      trigger.addEventListener('mouseenter', repositionTooltip);
+      trigger.addEventListener('focus', repositionTooltip);
+    });
+  }
+
+  initInfoBubbles();
+  document.addEventListener('astro:page-load', initInfoBubbles);
+</script>

@@ -33,6 +33,14 @@
     min-height: 100vh;
   }
 
+  /* Contención horizontal estricta para prevenir scroll lateral en móvil */
+  #main-content,
+  footer,
+  section {
+    overflow-x: clip;
+    max-width: 100vw;
+  }
+
   /* Universal Accessibility Focus Visible */
   :focus-visible {
     outline: 2px solid #CCF586;

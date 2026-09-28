@@ -44,21 +44,24 @@ const contactUrl = '#contacto';
     >
       <a
         href={studyUrl}
-        class="hover:text-brand-pistachio transition-colors"
+        class="nav-link-desktop hover:text-brand-pistachio transition-colors"
+        data-nav-section="estudio"
         data-i18n="nav.study"
       >
         {t.nav.study}
       </a>
       <a
         href={manifestoUrl}
-        class="hover:text-brand-pistachio transition-colors"
+        class="nav-link-desktop hover:text-brand-pistachio transition-colors"
+        data-nav-section="manifiesto"
         data-i18n="nav.manifesto"
       >
         {t.nav.manifesto}
       </a>
       <a
         href={servicesUrl}
-        class={`transition-colors ${isServicesPage ? 'text-brand-pistachio font-bold' : 'hover:text-brand-pistachio'}`}
+        class={`nav-link-desktop transition-colors ${isServicesPage ? 'text-brand-pistachio font-bold' : 'hover:text-brand-pistachio'}`}
+        data-nav-section="servicios"
         data-i18n="nav.services"
         data-i18n-href="nav.services_url"
       >
@@ -66,7 +69,8 @@ const contactUrl = '#contacto';
       </a>
       <a
         href={contactUrl}
-        class="hover:text-brand-pistachio transition-colors"
+        class="nav-link-desktop hover:text-brand-pistachio transition-colors"
+        data-nav-section="contacto"
         data-i18n="nav.contact"
       >
         {t.nav.contact}
@@ -150,6 +154,7 @@ const contactUrl = '#contacto';
       <a
         href={studyUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
+        data-nav-section="estudio"
         data-i18n="nav.study"
       >
         <span>{t.nav.study}</span>
@@ -157,6 +162,7 @@ const contactUrl = '#contacto';
       <a
         href={manifestoUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
+        data-nav-section="manifiesto"
         data-i18n="nav.manifesto"
       >
         <span>{t.nav.manifesto}</span>
@@ -168,6 +174,7 @@ const contactUrl = '#contacto';
             ? 'text-brand-pistachio font-bold bg-white/[0.06]'
             : 'text-white/80 hover:text-white hover:bg-white/[0.06]'
         }`}
+        data-nav-section="servicios"
         data-i18n="nav.services"
         data-i18n-href="nav.services_url"
       >
@@ -179,6 +186,7 @@ const contactUrl = '#contacto';
       <a
         href={contactUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
+        data-nav-section="contacto"
         data-i18n="nav.contact"
       >
         <span>{t.nav.contact}</span>
@@ -277,6 +285,124 @@ const contactUrl = '#contacto';
     });
   }
 
+  function setupScrollSpy() {
+    const isServicesPage =
+      window.location.pathname.includes("/servicios") ||
+      window.location.pathname.includes("/services");
+
+    function setActiveSection(activeId: string | null) {
+      // Desktop
+      document
+        .querySelectorAll<HTMLElement>(".nav-link-desktop[data-nav-section]")
+        .forEach((link) => {
+          const sec = link.getAttribute("data-nav-section");
+          if (sec === activeId) {
+            link.classList.add("text-brand-pistachio", "font-bold");
+            link.classList.remove("text-white/70");
+          } else {
+            link.classList.remove("text-brand-pistachio", "font-bold");
+            link.classList.add("text-white/70");
+          }
+        });
+
+      // Mobile
+      document
+        .querySelectorAll<HTMLElement>(".mobile-nav-link[data-nav-section]")
+        .forEach((link) => {
+          const sec = link.getAttribute("data-nav-section");
+          if (sec === activeId) {
+            link.classList.add(
+              "text-brand-pistachio",
+              "font-bold",
+              "bg-white/[0.06]",
+            );
+            link.classList.remove("text-white/80");
+          } else {
+            link.classList.remove(
+              "text-brand-pistachio",
+              "font-bold",
+              "bg-white/[0.06]",
+            );
+            link.classList.add("text-white/80");
+          }
+        });
+    }
+
+    if (isServicesPage) {
+      const onServicesScroll = () => {
+        const scrollY = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const docHeight = document.documentElement.scrollHeight;
+        if (scrollY + windowHeight >= docHeight - 80) {
+          setActiveSection("contacto");
+        } else {
+          setActiveSection("servicios");
+        }
+      };
+      window.addEventListener("scroll", onServicesScroll, { passive: true });
+      onServicesScroll();
+      return;
+    }
+
+    const sectionIds = ["contacto", "manifiesto", "estudio"];
+    let ticking = false;
+
+    function evaluateScroll() {
+      ticking = false;
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      // Si está en el final de página (footer)
+      if (scrollY + windowHeight >= docHeight - 80) {
+        setActiveSection("contacto");
+        return;
+      }
+
+      // Evaluar secciones de abajo a arriba
+      let found: string | null = null;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (
+          rect.top <= windowHeight * 0.45 &&
+          rect.bottom >= windowHeight * 0.15
+        ) {
+          found = id;
+          break;
+        }
+      }
+
+      setActiveSection(found);
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(evaluateScroll);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    evaluateScroll();
+
+    if ((window as any).__lenis) {
+      (window as any).__lenis.on("scroll", onScroll);
+    }
+    window.addEventListener("synthex:page-ready", () => {
+      evaluateScroll();
+      if ((window as any).__lenis) {
+        (window as any).__lenis.on("scroll", onScroll);
+      }
+    });
+  }
+
   setupMobileMenu();
-  document.addEventListener("astro:page-load", setupMobileMenu);
+  setupScrollSpy();
+  document.addEventListener("astro:page-load", () => {
+    setupMobileMenu();
+    setupScrollSpy();
+  });
 </script>
