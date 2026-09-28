@@ -1,6 +1,6 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
-import BareMetalTerminal from '../BareMetalTerminal.astro';
+import InteractiveTerminal from '../InteractiveTerminal.astro';
 
 interface Props {
   lang: Language;
@@ -13,17 +13,17 @@ const t = useTranslations(lang);
 <!-- 1. Tarjeta Focal Radiante en Verde Pistacho (8 Columnas) con Flip Cinemático 3D -->
 <div
   id="paradigma-synthex-card"
-  class="lg:col-span-8 rounded-3xl relative shadow-2xl transition-all duration-300 [perspective:1400px]"
+  class="lg:col-span-8 rounded-3xl relative border border-white/10 [perspective:1200px]"
 >
   <!-- Contenedor Flipper 3D -->
   <div
     id="paradigma-flipper"
-    class="relative w-full h-full min-h-[520px] transition-transform duration-700 [transform-style:preserve-3d]"
+    class="relative w-full h-full min-h-[520px] [transform-style:preserve-3d]"
   >
     <!-- CARA FRONTAL: Paradigma Synthex (Propuesta de Valor Real) -->
     <div
       id="paradigma-front-face"
-      class="w-full h-full p-8 md:p-10 rounded-3xl bg-brand-pistachio text-brand-charcoal flex flex-col justify-between relative [backface-visibility:hidden] [-webkit-backface-visibility:hidden] shadow-lg group [transform:translateZ(1px)]"
+      class="w-full h-full p-8 md:p-10 rounded-3xl bg-brand-pistachio text-brand-charcoal flex flex-col justify-between relative [backface-visibility:hidden] [-webkit-backface-visibility:hidden] group"
     >
       <!-- Squircle Dark Brand Icon en Marca de Agua -->
       <img
@@ -68,13 +68,13 @@ const t = useTranslations(lang);
             Desarrollo artesanal de precisión
           </span>
           <button
-            id="trigger-bare-metal"
+            id="trigger-terminal"
             type="button"
             class="text-white/50 hover:text-brand-pistachio transition-colors cursor-pointer font-code text-xs md:text-sm group/bm hover:underline underline-offset-4"
             title="Abrir terminal interactiva de pruebas"
             aria-label="Abrir terminal interactiva"
           >
-            <span data-i18n="bento.card_focal.bare_metal_btn">{t.bento.card_focal.bare_metal_btn}</span>
+            <span data-i18n="bento.card_focal.terminal_btn">{t.bento.card_focal.terminal_btn}</span>
           </button>
         </div>
 
@@ -112,12 +112,12 @@ const t = useTranslations(lang);
       </div>
     </div>
 
-    <!-- CARA TRASERA: Entorno Bare-Metal (Terminal Shell / Nano / Lock-in Breaker) -->
+    <!-- CARA TRASERA: Terminal Interactiva (Terminal Shell / Nano / Lock-in Breaker) -->
     <div
       id="paradigma-back-face"
-      class="absolute inset-0 w-full h-full rounded-3xl bg-[#111311] border border-brand-pistachio/30 text-white [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(1px)] shadow-2xl flex flex-col pointer-events-none"
+      class="absolute inset-0 w-full h-full rounded-3xl bg-[#111311] border border-white/10 text-white [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col pointer-events-none"
     >
-      <BareMetalTerminal />
+      <InteractiveTerminal />
     </div>
   </div>
 </div>
@@ -125,10 +125,10 @@ const t = useTranslations(lang);
 <script>
   import gsap from 'gsap';
 
-  // Flip Cinemático 3D entre Paradigma y Entorno Bare-Metal
-  function initBareMetalFlip() {
+  // Flip Cinemático 3D entre Paradigma y Terminal Interactiva
+  function initTerminalFlip() {
     const flipper = document.getElementById('paradigma-flipper');
-    const trigger = document.getElementById('trigger-bare-metal');
+    const trigger = document.getElementById('trigger-terminal');
     const frontFace = document.getElementById('paradigma-front-face');
     const backFace = document.getElementById('paradigma-back-face');
 
@@ -136,32 +136,26 @@ const t = useTranslations(lang);
 
     let isFlipped = false;
 
+    // Inicializar estado GSAP 3D limpio y determinista
+    gsap.set(flipper, { transformStyle: 'preserve-3d', rotateY: 0 });
+    gsap.set(frontFace, { backfaceVisibility: 'hidden', webkitBackfaceVisibility: 'hidden', pointerEvents: 'auto' });
+    gsap.set(backFace, { backfaceVisibility: 'hidden', webkitBackfaceVisibility: 'hidden', pointerEvents: 'none' });
+
     const flipToTerminal = () => {
       if (isFlipped) return;
       isFlipped = true;
+
+      // Desactivar interacción durante el giro para evitar clics fantasma
+      frontFace.style.pointerEvents = 'none';
+      backFace.style.pointerEvents = 'none';
 
       gsap.to(flipper, {
         rotateY: 180,
         duration: 0.7,
         ease: 'power3.inOut',
-        onStart: () => {
-          frontFace.style.pointerEvents = 'none';
-        },
-        onUpdate: function () {
-          const rot = Number(gsap.getProperty(flipper, 'rotateY'));
-          if (rot > 90) {
-            frontFace.style.visibility = 'hidden';
-            backFace.style.visibility = 'visible';
-          } else {
-            frontFace.style.visibility = 'visible';
-            backFace.style.visibility = 'hidden';
-          }
-        },
         onComplete: () => {
-          frontFace.style.visibility = 'hidden';
-          backFace.style.visibility = 'visible';
           backFace.style.pointerEvents = 'auto';
-          window.dispatchEvent(new CustomEvent('synthex:open-bare-metal'));
+          window.dispatchEvent(new CustomEvent('synthex:open-terminal'));
         },
       });
     };
@@ -170,33 +164,21 @@ const t = useTranslations(lang);
       if (!isFlipped) return;
       isFlipped = false;
 
+      frontFace.style.pointerEvents = 'none';
+      backFace.style.pointerEvents = 'none';
+
       gsap.to(flipper, {
         rotateY: 0,
         duration: 0.7,
         ease: 'power3.inOut',
-        onStart: () => {
-          backFace.style.pointerEvents = 'none';
-        },
-        onUpdate: function () {
-          const rot = Number(gsap.getProperty(flipper, 'rotateY'));
-          if (rot < 90) {
-            frontFace.style.visibility = 'visible';
-            backFace.style.visibility = 'hidden';
-          } else {
-            frontFace.style.visibility = 'hidden';
-            backFace.style.visibility = 'visible';
-          }
-        },
         onComplete: () => {
-          frontFace.style.visibility = 'visible';
-          backFace.style.visibility = 'hidden';
           frontFace.style.pointerEvents = 'auto';
         },
       });
     };
 
     trigger.addEventListener('click', flipToTerminal);
-    window.addEventListener('synthex:close-bare-metal', flipToBento);
+    window.addEventListener('synthex:close-terminal', flipToBento);
   }
 
   // Haz de luz y retículo reactivo al ratón en la cara frontal del Paradigma Synthex
@@ -242,7 +224,7 @@ const t = useTranslations(lang);
 
   function startFocalCard() {
     initParadigmaFollower();
-    initBareMetalFlip();
+    initTerminalFlip();
   }
 
   if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {

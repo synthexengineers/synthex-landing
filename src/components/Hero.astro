@@ -38,7 +38,7 @@ const highlightWords = highlightText.split(" ");
     aria-label={`${prefixText} ${highlightText}`}
   >
     <!-- Prefijo de la Frase -->
-    <span id="hero-headline-prefix" class="inline">
+    <span id="hero-headline-prefix" class="inline relative z-10">
       {
         prefixWords.map((word) => (
           <span class="hero-word inline-block whitespace-nowrap mr-[0.22em]">
@@ -54,7 +54,7 @@ const highlightWords = highlightText.split(" ");
     {" "}
     <!-- Parte Destacada con Subrayado Ondulado -->
     <span class="hero-highlight-container inline-block relative text-[#E0F9B5]">
-      <span id="hero-headline-highlight" class="inline">
+      <span id="hero-headline-highlight" class="inline relative z-10">
         {
           highlightWords.map((word) => (
             <span class="hero-word inline-block whitespace-nowrap mr-[0.22em] last:mr-0">
@@ -68,10 +68,11 @@ const highlightWords = highlightText.split(" ");
         }
       </span>
 
-      <!-- Trazado Vectorial Ondulado Decorativo (Animado tras completar las letras) -->
+      <!-- Trazado Vectorial Ondulado Decorativo (Animado tras completar las letras, blindado contra FOUC) -->
       <svg
         id="hero-wavy-underline"
-        class="absolute left-0 -bottom-2 sm:-bottom-3 w-full h-3 sm:h-4 overflow-visible pointer-events-none opacity-0"
+        class="absolute left-0 -bottom-2 sm:-bottom-3 w-full h-3 sm:h-4 overflow-visible pointer-events-none z-10"
+        style="opacity: 0; visibility: hidden;"
         viewBox="0 0 300 16"
         preserveAspectRatio="none"
         fill="none"
@@ -82,8 +83,21 @@ const highlightWords = highlightText.split(" ");
           d="M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9"
           stroke="#CCF586"
           stroke-width="3"
-          stroke-linecap="round"></path>
+          stroke-linecap="round"
+          style="stroke-dasharray: 450; stroke-dashoffset: 450; opacity: 0;"></path>
       </svg>
+
+      <!-- Marca de Agua Oficial Synthex (Grande, detrás con z-[1], más abajo a la derecha, sin brillo) -->
+      <img
+        id="hero-brand-watermark"
+        src="/brand/synthex-icon-squircle-pistachio.svg"
+        alt="Synthex"
+        class="absolute -right-12 -bottom-16 sm:-right-20 sm:-bottom-24 md:-right-32 md:-bottom-32 lg:-right-40 lg:-bottom-36 w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 pointer-events-none transform rotate-12 select-none z-[1]"
+        style="opacity: 0;"
+        width="384"
+        height="384"
+        aria-hidden="true"
+      />
     </span>
   </h1>
 
@@ -193,12 +207,15 @@ const highlightWords = highlightText.split(" ");
     const underlinePath = document.getElementById(
       "hero-wavy-path",
     ) as SVGPathElement | null;
+    const watermark = document.getElementById("hero-brand-watermark");
     const restElements = document.querySelectorAll(".hero-rest");
     const commitmentCards = document.querySelectorAll(".hero-commitment-card");
 
     if (prefersReducedMotion) {
       chars.forEach((c) => gsap.set(c, { opacity: 1, y: 0 }));
-      if (underlineSvg) gsap.set(underlineSvg, { opacity: 1 });
+      if (underlineSvg) gsap.set(underlineSvg, { opacity: 1, visibility: "visible" });
+      if (underlinePath) gsap.set(underlinePath, { strokeDashoffset: 0, opacity: 1 });
+      if (watermark) gsap.set(watermark, { opacity: 0.09 });
       restElements.forEach((el) => gsap.set(el, { opacity: 1, y: 0 }));
       commitmentCards.forEach((el) =>
         gsap.set(el, { autoAlpha: 1, y: 0, clearProps: "transform" }),
@@ -206,12 +223,13 @@ const highlightWords = highlightText.split(" ");
       return;
     }
 
-    // Configurar trazado del subrayado para stroke drawing
+    // Configurar trazado del subrayado para stroke drawing blindado contra parpadeo
     if (underlinePath) {
-      const pathLength = underlinePath.getTotalLength();
+      const pathLength = Math.ceil(underlinePath.getTotalLength()) + 20;
       gsap.set(underlinePath, {
         strokeDasharray: pathLength,
         strokeDashoffset: pathLength,
+        opacity: 1,
       });
     }
 
@@ -231,9 +249,10 @@ const highlightWords = highlightText.split(" ");
 
     // 2. SOLO cuando todas las letras terminan de mostrarse: dibujar el subrayado ondulado
     masterHeroTl
+      .set(underlineSvg, { visibility: "visible" })
       .to(underlineSvg, {
         opacity: 1,
-        duration: 0.08,
+        duration: 0.05,
       })
       .to(underlinePath, {
         strokeDashoffset: 0,
@@ -241,7 +260,20 @@ const highlightWords = highlightText.split(" ");
         ease: "power2.inOut",
       });
 
-    // 3. Tras completarse el subrayado: revelar el resto de la página centrado
+    // 2b. Revelar marca de agua cuando termina de dibujarse el subrayado
+    if (watermark) {
+      masterHeroTl.to(
+        watermark,
+        {
+          opacity: 0.09,
+          duration: 0.7,
+          ease: "power2.out",
+        },
+        "-=0.05",
+      );
+    }
+
+    // 3. Tras completarse el subrayado y la marca de agua: revelar el resto de la página
     masterHeroTl
       .to(
         restElements,
@@ -252,7 +284,7 @@ const highlightWords = highlightText.split(" ");
           stagger: 0.12,
           ease: "power3.out",
         },
-        "+=0.05",
+        "-=0.4",
       )
       .to(
         commitmentCards,
