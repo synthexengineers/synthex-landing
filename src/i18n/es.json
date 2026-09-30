@@ -98,23 +98,33 @@
   "manifesto": {
     "section_kicker": "Declaración de principios",
     "section_title": "Manifiesto",
+    "nav_aria_label": "Actos del manifiesto",
     "act_1": {
       "num": "01",
-      "name": "Complejidad",
-      "title": "La trampa de la complejidad",
-      "text": "La industria acostumbra a apilar miles de librerías innecesarias que nadie revisa, creando sistemas frágiles y lentos. En Synthex programamos desde los cimientos, con código limpio y sin herramientas superfluas."
+      "name": "Ingeniería",
+      "title": "Software de precisión frente a la fragilidad inflada",
+      "problem_label": "El problema de la industria",
+      "problem_text": "La industria contemporánea normalizó entregar aplicaciones lentas, infladas de librerías de terceros que nadie audita y con arquitecturas frágiles que colapsan ante picos de carga, multiplicando la deuda técnica y los costes de infraestructura de las empresas.",
+      "stance_label": "El principio Synthex",
+      "stance_text": "Construimos y optimizamos software desde primeros principios. Desarrollamos aplicaciones web, móviles y automatizaciones con tipado estricto, algoritmos limpios y tiempos de respuesta inmediatos. Cada línea de código está justificada, probada y diseñada para escalar sin costes ocultos."
     },
     "act_2": {
       "num": "02",
-      "name": "Determinismo",
-      "title": "Fiabilidad que no falla",
-      "text": "El software debe funcionar siempre con la misma certeza. Sin reinicios forzados, sin pantallas en blanco y con un consumo de recursos estable para que tu trabajo nunca se interrumpa."
+      "name": "Ciberseguridad",
+      "title": "Rigor pericial frente a la seguridad cosmética",
+      "problem_label": "El problema de la industria",
+      "problem_text": "El mercado de la seguridad corporativa se ha reducido a pasar escáneres automáticos genéricos que generan cientos de páginas de falsos positivos para cubrir un trámite formal, dejando las brechas lógicas críticas abiertas hasta que se produce el incidente.",
+      "stance_label": "El principio Synthex",
+      "stance_text": "Evaluamos como atacantes reales. Ejecutamos auditorías ofensivas y pruebas de penetración manuales sobre aplicaciones web, interfaces de programación y entornos móviles. Entregamos pruebas de concepto reproducibles, soporte directo a tus desarrolladores y verificación posterior a treinta días para certificar la erradicación total de cada vulnerabilidad."
     },
     "act_3": {
       "num": "03",
       "name": "Soberanía",
-      "title": "Tus datos y tu código son tuyos",
-      "text": "Rechazamos los sistemas cerrados que te atan a suscripciones perpetuas. Diseñamos con estándares universales abiertos para que tengas control absoluto de tu información."
+      "title": "Seguridad integrada y soberanía tecnológica",
+      "problem_label": "El problema de la industria",
+      "problem_text": "Delegar la seguridad al final del ciclo de desarrollo genera fricciones constantes en producción, mientras que los modelos de soporte opacos y las plataformas cerradas secuestran el código y los datos de las empresas bajo cuotas mensuales impredecibles.",
+      "stance_label": "El principio Synthex",
+      "stance_text": "Integramos la protección en cada fase del desarrollo técnico mediante acompañamiento continuo, bolsas de horas sin caducidades abusivas y estándares abiertos. Garantizamos que el cliente sea el dueño absoluto de su infraestructura, su código fuente y sus datos."
     }
   },
   "contact": {

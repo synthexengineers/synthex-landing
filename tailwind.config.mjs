@@ -1,5 +1,8 @@
+import refinedTechPreset from '@synthex/refined-tech/tailwind-preset';
+
 /** @type {import('tailwindcss').Config} */
 export default {
+  presets: [refinedTechPreset],
   future: {
     hoverOnlyWhenSupported: true,
   },

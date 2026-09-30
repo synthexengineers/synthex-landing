@@ -1,0 +1,71 @@
+---
+import ManifestoIconBox, { type ManifestoIconType } from './ManifestoIconBox.astro';
+
+export interface ManifestoActData {
+  num: string;
+  name: string;
+  title: string;
+  problem_label: string;
+  problem_text: string;
+  stance_label: string;
+  stance_text: string;
+}
+
+interface Props {
+  act: ManifestoActData;
+  index: number;
+  id?: string;
+  icon: ManifestoIconType;
+  showIconInHeader?: boolean;
+  class?: string;
+}
+
+const {
+  act,
+  index,
+  id,
+  icon,
+  showIconInHeader = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<article
+  id={id}
+  class={`manifesto-card w-full rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-9 bg-[#121411] border border-brand-snow/15 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] flex flex-col justify-between transition-all duration-300 ${className}`}
+  data-index={index}
+>
+  <div class="space-y-6">
+    <!-- Icono en cabecera para vista móvil o modo estático cuando no hay carril lateral -->
+    {showIconInHeader && (
+      <div class="flex items-center">
+        <ManifestoIconBox icon={icon} size="sm" />
+      </div>
+    )}
+
+    <!-- Título del Acto en Sentence Case -->
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white tracking-tight leading-snug">
+      {act.title}
+    </h3>
+
+    <!-- Bloque Binario 1: El problema de la industria -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1.5">
+      <span class="text-xs font-mono font-semibold text-white/50 block tracking-wide">
+        {act.problem_label}
+      </span>
+      <p class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed">
+        {act.problem_text}
+      </p>
+    </div>
+
+    <!-- Bloque Binario 2: El principio Synthex -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-brand-pistachio/[0.04] border border-brand-pistachio/25 space-y-1.5 shadow-[inset_0_1px_0_rgba(224,249,181,0.1)]">
+      <span class="text-xs font-mono font-bold text-brand-pistachio block tracking-wide">
+        {act.stance_label}
+      </span>
+      <p class="font-sans text-sm sm:text-base text-brand-snow/90 leading-relaxed">
+        {act.stance_text}
+      </p>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,77 @@
+---
+export type ManifestoIconType = 'synthex' | 'shield' | 'padlock';
+
+interface Props {
+  icon: ManifestoIconType;
+  class?: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { icon, class: className = '', size = 'md' } = Astro.props;
+
+const sizeClasses = {
+  sm: 'w-10 h-10 p-2 rounded-xl',
+  md: 'w-14 h-14 sm:w-16 sm:h-16 p-3 sm:p-3.5 rounded-2xl',
+  lg: 'w-20 h-20 p-4 rounded-3xl',
+};
+
+const iconSizes = {
+  sm: 'w-5 h-5',
+  md: 'w-8 h-8 sm:w-9 sm:h-9',
+  lg: 'w-11 h-11',
+};
+---
+
+<div
+  class={`manifesto-icon-box shrink-0 flex items-center justify-center bg-[#121411] border border-brand-pistachio/30 shadow-[0_0_25px_rgba(224,249,181,0.08)] text-brand-pistachio ${sizeClasses[size]} ${className}`}
+  aria-hidden="true"
+>
+  {icon === 'synthex' && (
+    <svg
+      viewBox="0 0 120 100"
+      class={`${iconSizes[size]} text-brand-pistachio`}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <g transform="translate(1, 4)">
+        <polyline points="38,26 12,50 38,74" />
+        <line x1="52" y1="76" x2="68" y2="24" />
+        <polyline points="82,26 108,50 82,74" />
+      </g>
+    </svg>
+  )}
+
+  {icon === 'shield' && (
+    <svg
+      viewBox="0 0 24 24"
+      class={`${iconSizes[size]} text-brand-pistachio`}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="M12 2v20" stroke-dasharray="3 3" opacity="0.4" />
+    </svg>
+  )}
+
+  {icon === 'padlock' && (
+    <svg
+      viewBox="0 0 24 24"
+      class={`${iconSizes[size]} text-brand-pistachio`}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+      <circle cx="12" cy="16" r="1.5" />
+    </svg>
+  )}
+</div>

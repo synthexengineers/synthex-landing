@@ -1,0 +1,61 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  id="manifesto-track-container"
+  class={`absolute inset-0 w-full h-full pointer-events-none select-none overflow-visible z-0 ${className}`}
+  aria-hidden="true"
+>
+  <svg
+    id="manifesto-track-svg"
+    viewBox="0 0 1200 600"
+    preserveAspectRatio="xMidYMid meet"
+    class="w-full h-full overflow-visible"
+    fill="none"
+  >
+    <defs>
+      <filter id="orb-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E0F9B5" flood-opacity="0.8" />
+        <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#E0F9B5" flood-opacity="0.4" />
+      </filter>
+    </defs>
+
+    <!-- Trazado base discontinuo inactivo -->
+    <path
+      id="track-bg"
+      d="M 540 250 C 740 120, 980 140, 1040 240 C 1080 300, 920 300, 660 300 C 440 300, 260 360, 200 420 C 150 480, 340 500, 540 350"
+      stroke="rgba(255,255,255,0.12)"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-dasharray="6 6"
+    />
+
+    <!-- Trazado reactivo iluminado en pistacho -->
+    <path
+      id="track-progress"
+      d="M 540 250 C 740 120, 980 140, 1040 240 C 1080 300, 920 300, 660 300 C 440 300, 260 360, 200 420 C 150 480, 340 500, 540 350"
+      stroke="#E0F9B5"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-dasharray="1600"
+      stroke-dashoffset="1600"
+    />
+
+    <!-- Hitos físicos sobre la curva -->
+    <circle id="wp-node-1" cx="540" cy="250" r="5" fill="#E0F9B5" class="transition-all duration-300" />
+    <circle id="wp-node-2" cx="660" cy="300" r="4" fill="rgba(255,255,255,0.2)" class="transition-all duration-300" />
+    <circle id="wp-node-3" cx="540" cy="350" r="4" fill="rgba(255,255,255,0.2)" class="transition-all duration-300" />
+
+    <!-- Orbe cinemático dinámico guiado por MotionPath -->
+    <g id="manifesto-orb" transform="translate(540, 250)">
+      <circle r="14" fill="#E0F9B5" fill-opacity="0.25" filter="url(#orb-glow)" />
+      <circle r="7" fill="#E0F9B5" />
+      <circle r="3" fill="#121411" />
+    </g>
+  </svg>
+</div>

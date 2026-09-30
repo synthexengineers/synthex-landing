@@ -143,7 +143,6 @@ brand/landing/
 15. **Erradicación de Términos Crípticos y Jerga Superflua (Prohibición de 'Bare Metal'):**
     - Queda taxativamente prohibido utilizar jerga críptica, artificial o pseudo-técnica como 'bare metal' en copys, botones, prompts, comentarios de cara al usuario, identificadores o nombres de componentes. La funcionalidad se denomina y programa unívocamente como **`InteractiveTerminal`** ("Terminal interactiva"), empleando un lenguaje transparente, riguroso y natural sin pretensiones rebuscadas.
 
-
 ---
 
 ## 6. Skills Disponibles y Especializadas

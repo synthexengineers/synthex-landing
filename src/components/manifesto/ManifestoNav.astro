@@ -1,0 +1,64 @@
+---
+export interface NavActItem {
+  id: string;
+  num: string;
+  name: string;
+  index: number;
+}
+
+interface Props {
+  kicker: string;
+  title: string;
+  navAriaLabel: string;
+  acts: NavActItem[];
+  class?: string;
+}
+
+const { kicker, title, navAriaLabel, acts, class: className = '' } = Astro.props;
+---
+
+<div
+  id="manifesto-nav-col"
+  class={`w-full lg:sticky lg:top-32 self-start space-y-6 z-20 ${className}`}
+>
+  <div class="space-y-2">
+    <span
+      class="text-xs md:text-sm font-code font-semibold tracking-wider text-brand-pistachio block"
+    >
+      {kicker}
+    </span>
+    <h2
+      class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white tracking-tight leading-none"
+    >
+      {title}
+    </h2>
+  </div>
+
+  <!-- Navegación de Actos para Modo Accesible / Estático -->
+  <nav class="space-y-2.5 font-mono text-sm pt-2" aria-label={navAriaLabel}>
+    {acts.map((act) => (
+      <a
+        href={`#static-card-act-${act.index + 1}`}
+        id={act.id}
+        data-act-idx={act.index}
+        class="manifesto-nav-item w-full flex items-center justify-between p-3 rounded-2xl border border-transparent bg-transparent hover:bg-white/[0.03] text-left transition-all duration-300 group cursor-pointer"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="nav-act-badge inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-code font-medium bg-white/10 text-white/50 group-hover:text-white/90 transition-all"
+          >
+            {act.num}
+          </span>
+          <span
+            class="nav-act-name font-sans text-sm sm:text-base tracking-wide text-white/60 group-hover:text-white transition-colors"
+          >
+            {act.name}
+          </span>
+        </div>
+        <span
+          class="nav-act-dot w-2 h-2 rounded-full bg-brand-pistachio/30 group-hover:bg-brand-pistachio transition-all"
+        ></span>
+      </a>
+    ))}
+  </nav>
+</div>

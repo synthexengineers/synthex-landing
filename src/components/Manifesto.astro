@@ -1,5 +1,9 @@
 ---
 import { useTranslations, type Language } from "../i18n/ui";
+import ManifestoNav, { type NavActItem } from "./manifesto/ManifestoNav.astro";
+import ManifestoTrack from "./manifesto/ManifestoTrack.astro";
+import ManifestoCard from "./manifesto/ManifestoCard.astro";
+import ManifestoIconBox from "./manifesto/ManifestoIconBox.astro";
 
 interface Props {
   lang: Language;
@@ -7,323 +11,365 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const navActs: NavActItem[] = [
+  { id: "nav-act-1", num: t.manifesto.act_1.num, name: t.manifesto.act_1.name, index: 0 },
+  { id: "nav-act-2", num: t.manifesto.act_2.num, name: t.manifesto.act_2.name, index: 1 },
+  { id: "nav-act-3", num: t.manifesto.act_3.num, name: t.manifesto.act_3.name, index: 2 },
+];
 ---
 
 <section
   id="manifiesto"
-  class="relative py-24 md:py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-visible"
+  class="relative py-20 md:py-28 px-4 md:px-8 max-w-7xl mx-auto overflow-visible"
 >
-  <div
-    id="manifesto-stage"
-    class="flex flex-col lg:flex-row gap-8 lg:gap-14 items-start relative"
-  >
-    <!-- COLUMNA IZQUIERDA (26%): Encabezado Manifiesto y navegación interactiva de Actos -->
-    <div
-      id="manifesto-nav-col"
-      class="w-full lg:w-[26%] lg:sticky lg:top-32 self-start space-y-6"
-    >
-      <div class="space-y-2">
-        <span
-          class="text-xs font-code font-semibold tracking-wider text-brand-pistachio block"
-          data-i18n="manifesto.section_kicker"
-        >
-          {t.manifesto.section_kicker}
-        </span>
-        <h2
-          class="text-4xl sm:text-5xl font-display font-black text-white tracking-tight leading-none"
-          data-i18n="manifesto.section_title"
-        >
-          {t.manifesto.section_title}
-        </h2>
-      </div>
-
-      <!-- Navegación Interactiva de Actos con Indicador Activo Dinámico -->
-      <nav
-        class="space-y-2 font-mono text-sm pt-2"
-        aria-label="Actos del manifiesto"
+  <!-- MODO 1: PC Normal con MotionPath y Zonas Zigzag Pinned -->
+  <div id="manifesto-pc-normal-mode">
+    <!-- Encabezado de la Sección -->
+    <div class="text-center mb-12 lg:mb-16">
+      <span
+        class="text-xs md:text-sm font-code font-semibold tracking-wider text-brand-pistachio block mb-3 uppercase"
       >
-        <button
-          type="button"
-          id="nav-act-1"
-          data-act-idx="0"
-          class="manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-brand-pistachio bg-white/[0.06] text-left transition-all duration-300 group cursor-pointer"
-        >
-          <span
-            class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-bold bg-brand-pistachio text-brand-charcoal transition-all"
-          >
-            1
-          </span>
-          <span
-            class="nav-act-name font-sans font-semibold text-sm sm:text-base text-white tracking-wide transition-colors"
-            data-i18n="manifesto.act_1.name"
-          >
-            {t.manifesto.act_1.name}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          id="nav-act-2"
-          data-act-idx="1"
-          class="manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-transparent bg-transparent text-left transition-all duration-300 group cursor-pointer"
-        >
-          <span
-            class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80"
-          >
-            2
-          </span>
-          <span
-            class="nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80"
-            data-i18n="manifesto.act_2.name"
-          >
-            {t.manifesto.act_2.name}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          id="nav-act-3"
-          data-act-idx="2"
-          class="manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-transparent bg-transparent text-left transition-all duration-300 group cursor-pointer"
-        >
-          <span
-            class="nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80"
-          >
-            3
-          </span>
-          <span
-            class="nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80"
-            data-i18n="manifesto.act_3.name"
-          >
-            {t.manifesto.act_3.name}
-          </span>
-        </button>
-      </nav>
+        {t.manifesto.section_kicker}
+      </span>
+      <h2
+        class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white tracking-tight leading-none"
+      >
+        {t.manifesto.section_title}
+      </h2>
     </div>
 
-    <!-- COLUMNA DERECHA (74%): Tarjetas Proporcionadas con Apilado Elegante Stacking Deck -->
+    <!-- Escenario Anclado Cinemático (Pinned Stage) -->
     <div
-      id="manifesto-panels-container"
-      class="w-full lg:w-[74%] space-y-8 lg:space-y-10 pb-16"
+      id="manifesto-stage"
+      class="relative w-full h-[580px] lg:h-[620px] flex items-center justify-center overflow-visible"
     >
-      <!-- ACTO 01 -->
-      <article
-        class="manifesto-panel w-full rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 bg-[#121411] border border-brand-snow/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative transition-all duration-300"
-        data-index="0"
+      <!-- Carril Vectorial y Orbe Cinemático -->
+      <ManifestoTrack />
+
+      <!-- Zona 1: Alineada a la Izquierda (Acto 1: Ingeniería y Arquitectura) -->
+      <div
+        id="manifesto-zone-1"
+        class="manifesto-zone absolute left-0 lg:left-4 top-1/2 -translate-y-1/2 w-full max-w-[620px] flex items-center gap-3 sm:gap-4 z-10"
       >
-        <div class="space-y-4">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs font-mono font-bold border border-brand-pistachio"
-          >
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio"></span>
-            <span data-i18n="manifesto.act_1.name"
-              >{t.manifesto.act_1.name}</span
-            >
-          </div>
-
-          <h3
-            class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug"
-            data-i18n="manifesto.act_1.title"
-          >
-            {t.manifesto.act_1.title}
-          </h3>
-
-          <p
-            class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl"
-            data-i18n="manifesto.act_1.text"
-          >
-            {t.manifesto.act_1.text}
-          </p>
+        <ManifestoIconBox icon="synthex" size="md" />
+        <div class="w-8 sm:w-12 h-[2px] bg-gradient-to-r from-brand-pistachio/60 to-brand-pistachio/20 shrink-0" aria-hidden="true"></div>
+        <ManifestoCard act={t.manifesto.act_1} index={0} id="card-act-1" icon="synthex" class="flex-1" />
+        <div class="flex items-center shrink-0" aria-hidden="true">
+          <div class="w-6 sm:w-8 h-[2px] bg-brand-pistachio/40"></div>
+          <div class="w-3.5 h-3.5 rounded-full border-2 border-brand-pistachio bg-[#121411] shadow-[0_0_8px_#E0F9B5]"></div>
         </div>
-      </article>
+      </div>
 
-      <!-- ACTO 02 -->
-      <article
-        class="manifesto-panel w-full rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 bg-[#121411] border border-brand-snow/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative transition-all duration-300"
-        data-index="1"
+      <!-- Zona 2: Alineada a la Derecha e Invertida (Acto 2: Ciberseguridad Ofensiva) -->
+      <div
+        id="manifesto-zone-2"
+        class="manifesto-zone absolute right-0 lg:right-4 top-1/2 -translate-y-1/2 w-full max-w-[620px] flex items-center justify-end gap-3 sm:gap-4 z-10 ml-auto opacity-0 pointer-events-none"
       >
-        <div class="space-y-4">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs font-mono font-bold border border-brand-pistachio"
-          >
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio"></span>
-            <span data-i18n="manifesto.act_2.name"
-              >{t.manifesto.act_2.name}</span
-            >
-          </div>
-
-          <h3
-            class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug"
-            data-i18n="manifesto.act_2.title"
-          >
-            {t.manifesto.act_2.title}
-          </h3>
-
-          <p
-            class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl"
-            data-i18n="manifesto.act_2.text"
-          >
-            {t.manifesto.act_2.text}
-          </p>
+        <div class="flex items-center shrink-0" aria-hidden="true">
+          <div class="w-3.5 h-3.5 rounded-full border-2 border-brand-pistachio bg-[#121411] shadow-[0_0_8px_#E0F9B5]"></div>
+          <div class="w-6 sm:w-8 h-[2px] bg-brand-pistachio/40"></div>
         </div>
-      </article>
+        <ManifestoCard act={t.manifesto.act_2} index={1} id="card-act-2" icon="shield" class="flex-1" />
+        <div class="w-8 sm:w-12 h-[2px] bg-gradient-to-l from-brand-pistachio/60 to-brand-pistachio/20 shrink-0" aria-hidden="true"></div>
+        <ManifestoIconBox icon="shield" size="md" />
+      </div>
 
-      <!-- ACTO 03 -->
-      <article
-        class="manifesto-panel w-full rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 bg-[#121411] border border-brand-snow/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative transition-all duration-300"
-        data-index="2"
+      <!-- Zona 3: Alineada a la Izquierda (Acto 3: Soberanía Tecnológica) -->
+      <div
+        id="manifesto-zone-3"
+        class="manifesto-zone absolute left-0 lg:left-4 top-1/2 -translate-y-1/2 w-full max-w-[620px] flex items-center gap-3 sm:gap-4 z-10 opacity-0 pointer-events-none"
       >
-        <div class="space-y-4">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs font-mono font-bold border border-brand-pistachio"
-          >
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio"></span>
-            <span data-i18n="manifesto.act_3.name"
-              >{t.manifesto.act_3.name}</span
-            >
-          </div>
-
-          <h3
-            class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug"
-            data-i18n="manifesto.act_3.title"
-          >
-            {t.manifesto.act_3.title}
-          </h3>
-
-          <p
-            class="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl"
-            data-i18n="manifesto.act_3.text"
-          >
-            {t.manifesto.act_3.text}
-          </p>
+        <ManifestoIconBox icon="padlock" size="md" />
+        <div class="w-8 sm:w-12 h-[2px] bg-gradient-to-r from-brand-pistachio/60 to-brand-pistachio/20 shrink-0" aria-hidden="true"></div>
+        <ManifestoCard act={t.manifesto.act_3} index={2} id="card-act-3" icon="padlock" class="flex-1" />
+        <div class="flex items-center shrink-0" aria-hidden="true">
+          <div class="w-6 sm:w-8 h-[2px] bg-brand-pistachio/40"></div>
+          <div class="w-3.5 h-3.5 rounded-full border-2 border-brand-pistachio bg-[#121411] shadow-[0_0_8px_#E0F9B5]"></div>
         </div>
-      </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODO 2: PC con Movimiento Reducido (2 Columnas: Índice Estático a la Izquierda, Cards a la Derecha) -->
+  <div
+    id="manifesto-reduced-motion-mode"
+    class="flex-col lg:flex-row gap-8 lg:gap-12 items-start"
+  >
+    <ManifestoNav
+      kicker={t.manifesto.section_kicker}
+      title={t.manifesto.section_title}
+      navAriaLabel={t.manifesto.nav_aria_label}
+      acts={navActs}
+      class="w-full lg:w-[32%]"
+    />
+    <div class="w-full lg:w-[68%] space-y-8">
+      <ManifestoCard
+        act={t.manifesto.act_1}
+        index={0}
+        id="static-card-act-1"
+        icon="synthex"
+        showIconInHeader={true}
+      />
+      <ManifestoCard
+        act={t.manifesto.act_2}
+        index={1}
+        id="static-card-act-2"
+        icon="shield"
+        showIconInHeader={true}
+      />
+      <ManifestoCard
+        act={t.manifesto.act_3}
+        index={2}
+        id="static-card-act-3"
+        icon="padlock"
+        showIconInHeader={true}
+      />
+    </div>
+  </div>
+
+  <!-- MODO 3: Móvil (< 1024px, Tarjetas Apiladas sin Animaciones ni Índice) -->
+  <div id="manifesto-mobile-mode" class="space-y-8">
+    <div class="space-y-2 mb-8">
+      <span
+        class="text-xs font-code font-semibold tracking-wider text-brand-pistachio block uppercase"
+      >
+        {t.manifesto.section_kicker}
+      </span>
+      <h2
+        class="text-3xl sm:text-4xl font-display font-black text-white tracking-tight leading-tight"
+      >
+        {t.manifesto.section_title}
+      </h2>
+    </div>
+
+    <div class="space-y-6">
+      <ManifestoCard
+        act={t.manifesto.act_1}
+        index={0}
+        id="mobile-card-act-1"
+        icon="synthex"
+        showIconInHeader={true}
+      />
+      <ManifestoCard
+        act={t.manifesto.act_2}
+        index={1}
+        id="mobile-card-act-2"
+        icon="shield"
+        showIconInHeader={true}
+      />
+      <ManifestoCard
+        act={t.manifesto.act_3}
+        index={2}
+        id="mobile-card-act-3"
+        icon="padlock"
+        showIconInHeader={true}
+      />
     </div>
   </div>
 </section>
 
+<style>
+  /* Por defecto: móvil (< 1024px) */
+  #manifesto-mobile-mode {
+    display: block;
+  }
+  #manifesto-pc-normal-mode,
+  #manifesto-reduced-motion-mode {
+    display: none;
+  }
+
+  /* Escritorio (>= 1024px) */
+  @media (min-width: 1024px) {
+    #manifesto-mobile-mode {
+      display: none;
+    }
+
+    /* Reducción de movimiento solicitada por el usuario */
+    @media (prefers-reduced-motion: reduce) {
+      #manifesto-pc-normal-mode {
+        display: none !important;
+      }
+      #manifesto-reduced-motion-mode {
+        display: flex !important;
+      }
+    }
+
+    /* Experiencia estándar con MotionPath */
+    @media (prefers-reduced-motion: no-preference) {
+      #manifesto-pc-normal-mode {
+        display: block !important;
+      }
+      #manifesto-reduced-motion-mode {
+        display: none !important;
+      }
+    }
+  }
+</style>
+
 <script>
   import gsap from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+  let manifestoCtx: gsap.Context | null = null;
 
   function initManifesto() {
-    const panels = gsap.utils.toArray(".manifesto-panel") as HTMLElement[];
-    const navItems = [
-      document.getElementById("nav-act-1"),
-      document.getElementById("nav-act-2"),
-      document.getElementById("nav-act-3"),
-    ];
-
-    if (panels.length === 0) return;
-
-    // Función unívoca para actualizar el indicador visual de la izquierda
-    function setActiveAct(idx: number) {
-      navItems.forEach((btn, i) => {
-        if (!btn) return;
-        const badge = btn.querySelector(".nav-act-badge");
-        const name = btn.querySelector(".nav-act-name");
-
-        if (i === idx) {
-          btn.className =
-            "manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-brand-pistachio bg-white/[0.08] text-left transition-all duration-300 shadow-sm";
-          if (badge) {
-            badge.className =
-              "nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-bold bg-brand-pistachio text-brand-charcoal transition-all shadow-glow-lime";
-          }
-          if (name) {
-            name.className =
-              "nav-act-name font-sans font-semibold text-sm sm:text-base text-white tracking-wide transition-colors";
-          }
-        } else {
-          btn.className =
-            "manifesto-nav-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-transparent bg-transparent text-left transition-all duration-300 group cursor-pointer hover:bg-white/[0.03]";
-          if (badge) {
-            badge.className =
-              "nav-act-badge inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-code font-medium bg-white/10 text-white/40 transition-all group-hover:text-white/80";
-          }
-          if (name) {
-            name.className =
-              "nav-act-name font-sans font-normal text-sm sm:text-base text-white/40 tracking-wide transition-colors group-hover:text-white/80";
-          }
-        }
-      });
+    if (manifestoCtx) {
+      manifestoCtx.revert();
     }
 
-    // Permitir clic en los botones de navegación para desplazarse suavemente
-    navItems.forEach((btn, i) => {
-      if (!btn) return;
-      btn.addEventListener("click", () => {
-        const targetPanel = panels[i];
-        if (targetPanel) {
-          const lenis = (window as any).__lenis;
-          if (lenis) {
-            lenis.scrollTo(targetPanel, { offset: -120 });
+    manifestoCtx = gsap.context(() => {
+      const stage = document.getElementById("manifesto-stage");
+      if (!stage) return;
+
+      const zone1 = document.getElementById("manifesto-zone-1");
+      const zone2 = document.getElementById("manifesto-zone-2");
+      const zone3 = document.getElementById("manifesto-zone-3");
+
+      const nodes = [
+        document.getElementById("wp-node-1"),
+        document.getElementById("wp-node-2"),
+        document.getElementById("wp-node-3"),
+      ];
+
+      function setActiveWaypoint(idx: number) {
+        nodes.forEach((node, i) => {
+          if (!node) return;
+          if (i === idx) {
+            node.setAttribute("fill", "#E0F9B5");
+            node.setAttribute("r", "6");
           } else {
-            targetPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+            node.setAttribute("fill", "rgba(255,255,255,0.2)");
+            node.setAttribute("r", "4");
           }
-          setActiveAct(i);
+        });
+      }
+
+      const mm = gsap.matchMedia();
+
+      // MODO 1: PC Normal (>= 1024px y prefers-reduced-motion: no-preference)
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        if (!zone1 || !zone2 || !zone3) return;
+
+        // Estado inicial de zonas en zigzag
+        gsap.set(zone1, { autoAlpha: 1, x: 0, pointerEvents: "auto" });
+        gsap.set(zone2, { autoAlpha: 0, x: 30, pointerEvents: "none" });
+        gsap.set(zone3, { autoAlpha: 0, x: -30, pointerEvents: "none" });
+
+        const trackProgress = document.getElementById("track-progress") as SVGPathElement | null;
+        const totalLength = trackProgress ? trackProgress.getTotalLength() : 1600;
+
+        if (trackProgress) {
+          trackProgress.style.strokeDasharray = `${totalLength}`;
+          trackProgress.style.strokeDashoffset = `${totalLength}`;
         }
-      });
-    });
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    // En pantallas grandes (>= 1024px) aplicamos el Stacking Deck suave con sticky y GSAP
-    if (window.innerWidth >= 1024 && !prefersReducedMotion) {
-      // Posicionamiento sticky escalonado
-      panels.forEach((panel, i) => {
-        panel.style.position = "sticky";
-        panel.style.top = `${7 + i * 1.5}rem`;
-        panel.style.zIndex = `${i + 1}`;
-      });
-
-      // Animación de escala sutil en las tarjetas previas al ser cubiertas por la siguiente (SIN alterar opacidad)
-      panels.forEach((panel, i) => {
-        if (i < panels.length - 1) {
-          const nextPanel = panels[i + 1];
-          gsap.to(panel, {
-            scale: 0.98,
-            ease: "power1.out",
-            scrollTrigger: {
-              trigger: nextPanel,
-              start: "top 50%",
-              end: "top 15%",
-              scrub: true,
+        // Timeline con anclaje (pin) y 3 zonas con exactamente la misma duración (1/3 cada una)
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            id: "manifesto-desktop-trigger",
+            trigger: stage,
+            start: "top 16%",
+            end: "+=240%",
+            pin: true,
+            scrub: 1,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              const p = self.progress;
+              if (p < 0.33) {
+                setActiveWaypoint(0);
+              } else if (p < 0.66) {
+                setActiveWaypoint(1);
+              } else {
+                setActiveWaypoint(2);
+              }
             },
-          });
+          },
+        });
+
+        // 1. Orbe cinemático recorre el trazado SVG con MotionPathPlugin
+        tl.to(
+          "#manifesto-orb",
+          {
+            motionPath: {
+              path: "#track-bg",
+              align: "#track-bg",
+              alignOrigin: [0.5, 0.5],
+              autoRotate: false,
+            },
+            ease: "none",
+            duration: 1,
+          },
+          0
+        );
+
+        // 2. Trazo reactivo de avance iluminado
+        if (trackProgress) {
+          tl.to(
+            trackProgress,
+            {
+              strokeDashoffset: 0,
+              ease: "none",
+              duration: 1,
+            },
+            0
+          );
         }
+
+        // 3. Transición de Zona 1 (izquierda) a Zona 2 (derecha) en torno al 33%
+        tl.to(
+          zone1,
+          {
+            autoAlpha: 0,
+            x: -30,
+            pointerEvents: "none",
+            duration: 0.05,
+            ease: "power2.inOut",
+          },
+          0.30
+        );
+        tl.to(
+          zone2,
+          {
+            autoAlpha: 1,
+            x: 0,
+            pointerEvents: "auto",
+            duration: 0.05,
+            ease: "power2.inOut",
+          },
+          0.33
+        );
+
+        // 4. Transición de Zona 2 (derecha) a Zona 3 (izquierda) en torno al 66%
+        tl.to(
+          zone2,
+          {
+            autoAlpha: 0,
+            x: 30,
+            pointerEvents: "none",
+            duration: 0.05,
+            ease: "power2.inOut",
+          },
+          0.63
+        );
+        tl.to(
+          zone3,
+          {
+            autoAlpha: 1,
+            x: 0,
+            pointerEvents: "auto",
+            duration: 0.05,
+            ease: "power2.inOut",
+          },
+          0.66
+        );
       });
-    }
 
-    // Detección continua y precisa del acto activo según el solapamiento físico real de las tarjetas
-    ScrollTrigger.create({
-      trigger: "#manifesto-stage",
-      start: "top 80%",
-      end: "bottom 20%",
-      onUpdate: () => {
-        const isDesktop = window.innerWidth >= 1024;
-        // En desktop, la tarjeta se considera activa cuando ha subido y solapado físicamente a la anterior
-        const threshold = isDesktop ? 220 : window.innerHeight * 0.45;
-
-        const rect2 = panels[2]?.getBoundingClientRect();
-        const rect1 = panels[1]?.getBoundingClientRect();
-
-        if (rect2 && rect2.top <= threshold) {
-          setActiveAct(2);
-        } else if (rect1 && rect1.top <= threshold) {
-          setActiveAct(1);
-        } else {
-          setActiveAct(0);
-        }
-      },
+      setActiveWaypoint(0);
     });
-
-    // Activar acto inicial
-    setActiveAct(0);
   }
 
   function startManifesto() {

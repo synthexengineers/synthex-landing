@@ -98,23 +98,33 @@
   "manifesto": {
     "section_kicker": "Declaration of principles",
     "section_title": "Manifesto",
+    "nav_aria_label": "Manifesto acts",
     "act_1": {
       "num": "01",
-      "name": "Complexity",
-      "title": "The complexity trap",
-      "text": "The industry piles thousands of unverified libraries onto opaque layers, creating fragile and sluggish systems. At Synthex, we craft clean, independent code without superfluous dependencies."
+      "name": "Engineering",
+      "title": "Precision software versus bloated fragility",
+      "problem_label": "The industry problem",
+      "problem_text": "Modern software delivery normalized sluggish applications, packed with unaudited third-party packages and fragile architectures that fail under heavy traffic, multiplying technical debt and operational infrastructure expenses.",
+      "stance_label": "The Synthex principle",
+      "stance_text": "We build and optimize software from first principles. We develop web apps, mobile systems, and data automations with strict typing, clean algorithms, and instantaneous response times. Every line of code is justified, thoroughly tested, and designed to scale without hidden costs."
     },
     "act_2": {
       "num": "02",
-      "name": "Determinism",
-      "title": "Rock-solid reliability",
-      "text": "Software must operate with absolute certainty. No forced restarts, no blank screens, and stable resource consumption so your daily work is never disrupted."
+      "name": "Cybersecurity",
+      "title": "Forensic rigor versus checkbox security",
+      "problem_label": "The industry problem",
+      "problem_text": "Corporate security often settles for running automated scanners that spit out hundreds of false positives just to check a compliance box, leaving critical business logic flaws exposed until an actual breach occurs.",
+      "stance_label": "The Synthex principle",
+      "stance_text": "We evaluate systems from an adversary perspective. We conduct offensive audits and manual penetration tests across web applications, APIs, and mobile platforms. We deliver reproducible proofs of concept, direct guidance for developers, and thirty-day retesting to ensure every vulnerability is eradicated."
     },
     "act_3": {
       "num": "03",
       "name": "Sovereignty",
-      "title": "Your data & code are yours",
-      "text": "We reject closed systems that trap organizations in perpetual subscriptions. We build on universal open standards so you retain absolute ownership."
+      "title": "Built-in security and technical sovereignty",
+      "problem_label": "The industry problem",
+      "problem_text": "Postponing security until after software delivery creates recurring friction in production, while opaque support contracts and vendor lock-in hold source code and corporate data hostage behind unpredictable recurring fees.",
+      "stance_label": "The Synthex principle",
+      "stance_text": "We weave protection into every technical phase through continuous advisory, flexible hourly packs without abusive expiration terms, and open standards. We ensure clients maintain undisputed custody of their infrastructure, code, and data."
     }
   },
   "contact": {

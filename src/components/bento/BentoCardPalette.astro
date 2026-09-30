@@ -1,5 +1,5 @@
 ---
-import { useTranslations, type Language } from '../../i18n/ui';
+import { useTranslations, type Language } from "../../i18n/ui";
 
 interface Props {
   lang: Language;
@@ -10,18 +10,28 @@ const t = useTranslations(lang);
 ---
 
 <!-- 2. Tarjeta Colores Corporativos (4 Columnas) -->
-<div class="lg:col-span-4 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card">
+<div
+  class="lg:col-span-4 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card"
+>
   <div>
     <div class="flex items-center justify-between mb-4">
-      <span class="text-xs md:text-sm font-code font-semibold text-brand-pistachio tracking-wider" data-i18n="bento.card_palette.badge">
+      <span
+        class="text-xs md:text-sm font-code font-semibold text-brand-pistachio tracking-wider"
+        data-i18n="bento.card_palette.badge"
+      >
         {t.bento.card_palette.badge}
       </span>
-      <span class="text-xs md:text-sm font-code text-white/50">WCAG AAA</span>
     </div>
-    <h3 class="text-xl md:text-2xl font-display font-bold text-white mb-2" data-i18n="bento.card_palette.title">
+    <h3
+      class="text-xl md:text-2xl font-display font-bold text-white mb-2"
+      data-i18n="bento.card_palette.title"
+    >
       {t.bento.card_palette.title}
     </h3>
-    <p class="text-sm md:text-base text-white/70 font-body mb-6" data-i18n="bento.card_palette.desc">
+    <p
+      class="text-sm md:text-base text-white/70 font-body mb-6"
+      data-i18n="bento.card_palette.desc"
+    >
       {t.bento.card_palette.desc}
     </p>
   </div>
@@ -34,10 +44,19 @@ const t = useTranslations(lang);
       class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
     >
       <div class="flex items-center gap-3">
-        <span class="w-6 h-6 rounded-md border border-white/20" style="background-color: #111111;"></span>
-        <span class="text-sm md:text-base font-medium text-white/90 group-hover:text-white" data-i18n="bento.card_palette.swatch_charcoal">{t.bento.card_palette.swatch_charcoal}</span>
+        <span
+          class="w-6 h-6 rounded-md border border-white/20"
+          style="background-color: #111111;"></span>
+        <span
+          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
+          data-i18n="bento.card_palette.swatch_charcoal"
+          >{t.bento.card_palette.swatch_charcoal}</span
+        >
       </div>
-      <span class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio">#111111</span>
+      <span
+        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio"
+        >#111111</span
+      >
     </button>
 
     <button
@@ -46,10 +65,19 @@ const t = useTranslations(lang);
       class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
     >
       <div class="flex items-center gap-3">
-        <span class="w-6 h-6 rounded-md border border-black/20" style="background-color: #E0F9B5;"></span>
-        <span class="text-sm md:text-base font-medium text-white/90 group-hover:text-white" data-i18n="bento.card_palette.swatch_pistachio">{t.bento.card_palette.swatch_pistachio}</span>
+        <span
+          class="w-6 h-6 rounded-md border border-black/20"
+          style="background-color: #E0F9B5;"></span>
+        <span
+          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
+          data-i18n="bento.card_palette.swatch_pistachio"
+          >{t.bento.card_palette.swatch_pistachio}</span
+        >
       </div>
-      <span class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio">#E0F9B5</span>
+      <span
+        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio"
+        >#E0F9B5</span
+      >
     </button>
 
     <button
@@ -58,10 +86,19 @@ const t = useTranslations(lang);
       class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
     >
       <div class="flex items-center gap-3">
-        <span class="w-6 h-6 rounded-md border border-black/20" style="background-color: #F4FDE4;"></span>
-        <span class="text-sm md:text-base font-medium text-white/90 group-hover:text-white" data-i18n="bento.card_palette.swatch_snow">{t.bento.card_palette.swatch_snow}</span>
+        <span
+          class="w-6 h-6 rounded-md border border-black/20"
+          style="background-color: #F4FDE4;"></span>
+        <span
+          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
+          data-i18n="bento.card_palette.swatch_snow"
+          >{t.bento.card_palette.swatch_snow}</span
+        >
       </div>
-      <span class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-snow">#F4FDE4</span>
+      <span
+        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-snow"
+        >#F4FDE4</span
+      >
     </button>
 
     <button
@@ -70,10 +107,19 @@ const t = useTranslations(lang);
       class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
     >
       <div class="flex items-center gap-3">
-        <span class="w-6 h-6 rounded-md border border-white/10" style="background-color: #2A2A2A;"></span>
-        <span class="text-sm md:text-base font-medium text-white/90 group-hover:text-white" data-i18n="bento.card_palette.swatch_slate">{t.bento.card_palette.swatch_slate}</span>
+        <span
+          class="w-6 h-6 rounded-md border border-white/10"
+          style="background-color: #2A2A2A;"></span>
+        <span
+          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
+          data-i18n="bento.card_palette.swatch_slate"
+          >{t.bento.card_palette.swatch_slate}</span
+        >
       </div>
-      <span class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio">#2A2A2A</span>
+      <span
+        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio"
+        >#2A2A2A</span
+      >
     </button>
   </div>
 
@@ -84,30 +130,41 @@ const t = useTranslations(lang);
     role="status"
     aria-live="polite"
   >
-    <svg class="w-4 h-4 text-brand-charcoal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    <svg
+      class="w-4 h-4 text-brand-charcoal"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M5 13l4 4L19 7"></path>
     </svg>
-    <span id="copy-toast-msg" data-i18n="bento.card_palette.copied">{t.bento.card_palette.copied}</span>
+    <span id="copy-toast-msg" data-i18n="bento.card_palette.copied"
+      >{t.bento.card_palette.copied}</span
+    >
   </div>
 </div>
 
 <script>
   function initPaletteSwatches() {
-    const copyButtons = document.querySelectorAll('[data-copy-swatch]');
-    const toast = document.getElementById('copy-toast');
-    const toastMsg = document.getElementById('copy-toast-msg');
+    const copyButtons = document.querySelectorAll("[data-copy-swatch]");
+    const toast = document.getElementById("copy-toast");
+    const toastMsg = document.getElementById("copy-toast-msg");
 
     copyButtons.forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const color = btn.getAttribute('data-copy-swatch');
+      btn.addEventListener("click", async () => {
+        const color = btn.getAttribute("data-copy-swatch");
         if (color && toast) {
           await navigator.clipboard.writeText(color);
           if (toastMsg) toastMsg.textContent = `${color} copiado`;
-          toast.classList.remove('hidden');
-          toast.classList.add('flex');
+          toast.classList.remove("hidden");
+          toast.classList.add("flex");
           setTimeout(() => {
-            toast.classList.remove('flex');
-            toast.classList.add('hidden');
+            toast.classList.remove("flex");
+            toast.classList.add("hidden");
           }, 2200);
         }
       });
@@ -115,5 +172,5 @@ const t = useTranslations(lang);
   }
 
   initPaletteSwatches();
-  document.addEventListener('astro:page-load', initPaletteSwatches);
+  document.addEventListener("astro:page-load", initPaletteSwatches);
 </script>

@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from './site';
+import { colors } from '@synthex/refined-tech/tokens';
 
 /**
  * FUENTE ÚNICA DE VERDAD (Single Source of Truth - SSOT)
@@ -124,9 +125,9 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
       {
         id: 'token-pistachio',
         type: 'copy',
-        copyValue: '#E0F9B5',
-        colorSwatch: '#E0F9B5',
-        badge: '#E0F9B5',
+        copyValue: colors.pistachio,
+        colorSwatch: colors.pistachio,
+        badge: colors.pistachio,
         titleKey: 'command_palette.swatch_pistachio',
         defaultTitle: 'Verde Pistacho',
         textClass: 'text-brand-pistachio',
@@ -134,9 +135,9 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
       {
         id: 'token-snow',
         type: 'copy',
-        copyValue: '#F4FDE4',
-        colorSwatch: '#F4FDE4',
-        badge: '#F4FDE4',
+        copyValue: colors.snow,
+        colorSwatch: colors.snow,
+        badge: colors.snow,
         titleKey: 'command_palette.swatch_snow',
         defaultTitle: 'Blanco Nieve',
         textClass: 'text-brand-snow',
@@ -144,9 +145,9 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
       {
         id: 'token-slate',
         type: 'copy',
-        copyValue: '#2A2A2A',
-        colorSwatch: '#2A2A2A',
-        badge: '#2A2A2A',
+        copyValue: colors.slateBorder,
+        colorSwatch: colors.slateBorder,
+        badge: colors.slateBorder,
         titleKey: 'command_palette.swatch_slate',
         defaultTitle: 'Gris Pizarra',
         textClass: 'text-white/60',
@@ -154,9 +155,9 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
       {
         id: 'token-charcoal',
         type: 'copy',
-        copyValue: '#111111',
-        colorSwatch: '#111111',
-        badge: '#111111',
+        copyValue: colors.charcoal,
+        colorSwatch: colors.charcoal,
+        badge: colors.charcoal,
         titleKey: 'command_palette.swatch_charcoal',
         defaultTitle: 'Negro Carbón',
         textClass: 'text-white/50',
