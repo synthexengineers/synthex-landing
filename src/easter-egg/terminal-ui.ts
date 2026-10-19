@@ -254,10 +254,10 @@ export function initInteractiveTerminal(): void {
       if (writeRes.success) {
         const lineCount = content.split('\n').length;
         nanoStatusMsg.textContent = `[ ${lineCount} líneas escritas en /bin/break ]`;
-        nanoStatusMsg.className = 'text-[11px] text-brand-pistachio font-bold py-1';
+        nanoStatusMsg.className = 'text-xs text-brand-pistachio font-bold py-1';
       } else {
         nanoStatusMsg.textContent = writeRes.error || '[ Error al escribir archivo ]';
-        nanoStatusMsg.className = 'text-[11px] text-red-400 font-bold py-1';
+        nanoStatusMsg.className = 'text-xs text-red-400 font-bold py-1';
       }
       setTimeout(() => nanoStatusMsg?.classList.add('hidden'), 3000);
     }

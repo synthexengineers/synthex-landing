@@ -164,13 +164,13 @@ const { fixedProjects } = SERVICES_CATALOG;
 
         return (
           <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-pistachio/20 transition-all duration-200 space-y-1">
-            <div class="w-6 h-6 rounded-md bg-brand-pistachio/10 flex items-center justify-center text-brand-pistachio text-[11px] font-mono font-bold mb-1">
+            <div class="w-6 h-6 rounded-md bg-brand-pistachio/10 flex items-center justify-center text-brand-pistachio text-xs font-mono font-bold mb-1">
               {String(idx + 1).padStart(2, '0')}
             </div>
             <span class="block text-xs font-display font-bold text-white/90" data-i18n={uc.titleKey}>
               {title}
             </span>
-            <span class="block text-[11px] font-body text-white/60 leading-relaxed" data-i18n={uc.descKey}>
+            <span class="block text-xs font-body text-white/60 leading-relaxed" data-i18n={uc.descKey}>
               {desc}
             </span>
           </div>

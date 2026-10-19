@@ -54,7 +54,7 @@ function resolveText(key: string, fallback: string): string {
         autocomplete="off"
         spellcheck="false"
       />
-      <kbd class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-code text-white/50 bg-white/5 border border-white/10 rounded">ESC</kbd>
+      <kbd class="hidden sm:inline-block px-2 py-0.5 text-xs font-code text-white/50 bg-white/5 border border-white/10 rounded">ESC</kbd>
     </div>
 
     <!-- Contenedor para Spotlight Calculator Dinámico -->
@@ -66,7 +66,7 @@ function resolveText(key: string, fallback: string): string {
         <div class="palette-category-group">
           <!-- Cabecera de Categoría -->
           <div
-            class="cmd-category px-3 pt-2.5 pb-1 text-[11px] font-code font-semibold tracking-wider text-white/40 uppercase"
+            class="cmd-category px-3 pt-2.5 pb-1 text-xs font-code font-semibold tracking-wider text-white/40 uppercase"
             data-i18n={category.titleKey}
           >
             {resolveText(category.titleKey, category.defaultTitle)}
@@ -188,7 +188,7 @@ function resolveText(key: string, fallback: string): string {
     </div>
 
     <!-- Pie del Modal con atajos -->
-    <div class="px-4 py-2.5 bg-black/40 border-t border-white/5 flex items-center justify-between text-[11px] font-code text-white/40">
+    <div class="px-4 py-2.5 bg-black/40 border-t border-white/5 flex items-center justify-between text-xs font-code text-white/40">
       <div class="flex items-center gap-3">
         <span data-i18n="command_palette.footer_nav">{t.command_palette.footer_nav}</span>
         <span data-i18n="command_palette.footer_select">{t.command_palette.footer_select}</span>

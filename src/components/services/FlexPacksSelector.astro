@@ -55,7 +55,7 @@ const { flexPacks } = SERVICES_CATALOG;
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] text-white/80 text-xs font-mono font-medium border border-white/10">
                 {pack.hours} horas
               </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-[11px] font-mono font-medium border border-brand-pistachio/30">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-xs font-mono font-medium border border-brand-pistachio/30">
                 -{savings}% {lang === 'es' ? 'vs. tarifa base' : 'vs. base rate'}
               </span>
             </div>
@@ -83,7 +83,7 @@ const { flexPacks } = SERVICES_CATALOG;
                     {lang === 'es' ? `Ahorras ${savingsEur} €` : `Save €${savingsEur}`}
                   </span>
                 </div>
-                <span class="text-[11px] text-white/40">
+                <span class="text-xs text-white/40">
                   {lang === 'es' ? 'Frente a tarifa estándar de 50 €/h' : 'vs. standard base rate of €50/h'}
                 </span>
               </div>
@@ -149,13 +149,13 @@ const { flexPacks } = SERVICES_CATALOG;
 
           return (
             <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-pistachio/20 transition-all duration-200 space-y-1">
-              <div class="w-6 h-6 rounded-md bg-brand-pistachio/10 flex items-center justify-center text-brand-pistachio text-[11px] font-mono font-bold mb-1">
+              <div class="w-6 h-6 rounded-md bg-brand-pistachio/10 flex items-center justify-center text-brand-pistachio text-xs font-mono font-bold mb-1">
                 {String(Math.floor(idx / 2) + 1).padStart(2, '0')}
               </div>
               <h4 class="text-xs font-display font-bold text-white" data-i18n={`services.packs.use_cases.${key}`}>
                 {val}
               </h4>
-              <p class="text-[11px] text-white/60 font-body leading-relaxed" data-i18n={`services.packs.use_cases.${descKey}`}>
+              <p class="text-xs text-white/60 font-body leading-relaxed" data-i18n={`services.packs.use_cases.${descKey}`}>
                 {descVal}
               </p>
             </div>

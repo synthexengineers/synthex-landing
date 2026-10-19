@@ -6,29 +6,88 @@ interface Props {
 }
 
 const { currentLang } = Astro.props;
-const targetLang = currentLang === "es" ? "en" : "es";
-const targetLabel = targetLang.toUpperCase();
-const targetUrl = `/${targetLang}/`;
 ---
 
-<div class="relative inline-flex items-center shrink-0">
-  <a
-    id="lang-toggle-btn"
-    href={targetUrl}
-    data-target-lang={targetLang}
-    aria-label={`${currentLang.toUpperCase()} / ${targetLabel} - Cambiar idioma a ${targetLang === "es" ? "Español" : "Inglés"}`}
-    class="group relative inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 text-xs font-code font-medium text-white/80 hover:text-white rounded-full border border-white/10 hover:border-brand-pistachio transition-all duration-200 bg-white/[0.04] hover:bg-white/[0.08] select-none shrink-0"
+<!-- Selector de Idioma Desplegable con Animación Suave (SRT: animated-dropdown) -->
+<div class="relative inline-block text-left shrink-0 font-sans js-lang-dropdown">
+  <!-- Botón Trigger con Chevron animado y Dot Pistacho -->
+  <button
+    type="button"
+    id="lang-drop-trigger"
+    class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all duration-200 cursor-pointer shadow-sm select-none group"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-label={`Idioma actual: ${currentLang.toUpperCase()} - Cambiar idioma`}
   >
-    <span class="lang-current-label tracking-wider uppercase text-brand-pistachio font-bold"
-      >{currentLang}</span
-    >
-    <span class="text-white/40">/</span>
-    <span
-      class="lang-target-label text-white/40 group-hover:text-white tracking-wider uppercase transition-colors"
-    >
-      {targetLabel}
+    <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio shrink-0"></span>
+    <span class="tracking-wider uppercase text-brand-pistachio font-bold">
+      {currentLang}
     </span>
-  </a>
+    <svg
+      class="w-3.5 h-3.5 text-white/50 transition-transform duration-200 ease-out group-hover:text-white shrink-0 group-aria-expanded:rotate-180"
+      id="lang-drop-chevron"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+    >
+      <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- Panel Desplegable con Animación Suave (interpolación de escala, opacidad y traslación vertical) -->
+  <div
+    id="lang-drop-menu"
+    class="absolute right-0 mt-2 w-44 bg-charcoal border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden transition-all duration-200 ease-out origin-top opacity-0 scale-95 -translate-y-1 pointer-events-none"
+    role="listbox"
+    aria-label="Selección de idioma"
+  >
+    <div class="px-3 py-1 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50">
+      Idioma / Language
+    </div>
+
+    <!-- Opción Español -->
+    <button
+      type="button"
+      class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer js-lang-opt"
+      data-lang="es"
+      role="option"
+      aria-selected={currentLang === 'es' ? 'true' : 'false'}
+    >
+      <div class="flex items-center gap-2">
+        <span class="text-white/60 font-mono text-xs">ES</span>
+        <span class={currentLang === 'es' ? 'text-white font-medium' : 'text-white/70'}>
+          Español
+        </span>
+      </div>
+      {currentLang === 'es' ? (
+        <span class="text-brand-pistachio font-bold">✓</span>
+      ) : (
+        <span class="w-3"></span>
+      )}
+    </button>
+
+    <!-- Opción Inglés -->
+    <button
+      type="button"
+      class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer js-lang-opt"
+      data-lang="en"
+      role="option"
+      aria-selected={currentLang === 'en' ? 'true' : 'false'}
+    >
+      <div class="flex items-center gap-2">
+        <span class="text-white/60 font-mono text-xs">EN</span>
+        <span class={currentLang === 'en' ? 'text-white font-medium' : 'text-white/70'}>
+          English
+        </span>
+      </div>
+      {currentLang === 'en' ? (
+        <span class="text-brand-pistachio font-bold">✓</span>
+      ) : (
+        <span class="w-3"></span>
+      )}
+    </button>
+  </div>
 </div>
 
 <script>
@@ -38,35 +97,84 @@ const targetUrl = `/${targetLang}/`;
     type Language,
   } from "../i18n/client";
 
-  function setupLanguageToggle() {
-    const toggleBtn = document.getElementById("lang-toggle-btn");
-    if (!toggleBtn || (toggleBtn as any).__synthexBound) return;
-    (toggleBtn as any).__synthexBound = true;
+  function setupAnimatedLanguageDropdown() {
+    const trigger = document.getElementById("lang-drop-trigger");
+    const menu = document.getElementById("lang-drop-menu");
+    const chevron = document.getElementById("lang-drop-chevron");
+    const options = document.querySelectorAll<HTMLButtonElement>(".js-lang-opt");
 
-    // Desenfocar en pantallas táctiles para que no se quede pegado el hover/focus
-    toggleBtn.addEventListener("touchend", () => {
-      setTimeout(() => toggleBtn.blur(), 50);
+    if (!trigger || !menu || (trigger as any).__synthexBound) return;
+    (trigger as any).__synthexBound = true;
+
+    const elTrigger = trigger;
+    const elMenu = menu;
+    let isOpen = false;
+
+    function openMenu() {
+      isOpen = true;
+      elTrigger.setAttribute("aria-expanded", "true");
+      chevron?.classList.add("rotate-180");
+      elMenu.classList.remove("opacity-0", "scale-95", "-translate-y-1", "pointer-events-none");
+      elMenu.classList.add("opacity-100", "scale-100", "translate-y-0", "pointer-events-auto");
+    }
+
+    function closeMenu() {
+      isOpen = false;
+      elTrigger.setAttribute("aria-expanded", "false");
+      chevron?.classList.remove("rotate-180");
+      elMenu.classList.remove("opacity-100", "scale-100", "translate-y-0", "pointer-events-auto");
+      elMenu.classList.add("opacity-0", "scale-95", "-translate-y-1", "pointer-events-none");
+    }
+
+    elTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
     });
 
-    toggleBtn.addEventListener("click", (e) => {
-      // Permitir apertura en nueva pestaña si el usuario presiona tecla modificadora
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
+    // Soporte táctil limpio
+    elTrigger.addEventListener("touchend", () => {
+      setTimeout(() => elTrigger.blur(), 50);
+    });
 
-      // Liberar foco inmediatamente tras la pulsación
-      toggleBtn.blur();
+    options.forEach((opt) => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const selectedLang = opt.getAttribute("data-lang") as Language;
+        const currentPathIsEn = location.pathname.startsWith("/en");
+        const activeLang: Language = currentPathIsEn ? "en" : "es";
 
-      const targetLang = (toggleBtn.getAttribute("data-target-lang") ||
-        "en") as Language;
-      const rect = toggleBtn.getBoundingClientRect();
-      const x = e.clientX || rect.left + rect.width / 2;
-      const y = e.clientY || rect.top + rect.height / 2;
+        closeMenu();
 
-      switchLanguageWithRipple(targetLang, { x, y });
+        if (selectedLang && selectedLang !== activeLang) {
+          const rect = opt.getBoundingClientRect();
+          const x = (e as MouseEvent).clientX || rect.left + rect.width / 2;
+          const y = (e as MouseEvent).clientY || rect.top + rect.height / 2;
+          switchLanguageWithRipple(selectedLang, { x, y });
+        }
+      });
+    });
+
+    // Cierre al hacer clic fuera del componente
+    document.addEventListener("click", (e) => {
+      if (isOpen && !trigger.contains(e.target as Node) && !menu.contains(e.target as Node)) {
+        closeMenu();
+      }
+    });
+
+    // Cierre con la tecla Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) {
+        closeMenu();
+        trigger.focus();
+      }
     });
   }
 
-  setupLanguageToggle();
+  setupAnimatedLanguageDropdown();
 
   window.addEventListener("popstate", () => {
     const lang = location.pathname.startsWith("/en") ? "en" : "es";
