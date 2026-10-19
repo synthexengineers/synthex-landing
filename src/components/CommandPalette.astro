@@ -77,9 +77,11 @@ function resolveText(key: string, fallback: string): string {
             const itemLabel = resolveText(item.titleKey, item.defaultTitle);
 
             if (item.type === 'link') {
-              const linkHref = item.id === 'nav-services'
-                ? (lang === 'es' ? '/es/servicios/' : '/en/services/')
-                : item.href;
+              let linkHref = item.href || '#';
+              if (linkHref.startsWith('/servicios/')) {
+                const subPath = linkHref.replace('/servicios/', '');
+                linkHref = lang === 'es' ? `/es/servicios/${subPath}` : `/en/services/${subPath}`;
+              }
 
               return (
                 <a
@@ -183,7 +185,7 @@ function resolveText(key: string, fallback: string): string {
 
       <!-- Estado Vacío cuando no hay coincidencias -->
       <div id="cmd-empty-state" class="hidden py-8 px-4 text-center text-xs md:text-sm text-white/40 font-code">
-        No se encontraron resultados para "<span id="cmd-empty-query" class="text-brand-pistachio font-semibold"></span>"
+        <span data-i18n="command_palette.empty_state">{t.command_palette.empty_state}</span> "<span id="cmd-empty-query" class="text-brand-pistachio font-semibold"></span>"
       </div>
     </div>
 

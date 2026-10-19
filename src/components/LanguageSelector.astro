@@ -1,94 +1,33 @@
 ---
 import { type Language } from "../i18n/ui";
+import { getLocalizedServicesRoute } from "../config/services";
 
 interface Props {
   currentLang: Language;
 }
 
 const { currentLang } = Astro.props;
+const targetLang: Language = currentLang === "es" ? "en" : "es";
+const targetHref = getLocalizedServicesRoute(Astro.url.pathname, targetLang);
 ---
 
-<!-- Selector de Idioma Desplegable con Animación Suave (SRT: animated-dropdown) -->
-<div class="relative inline-block text-left shrink-0 font-sans js-lang-dropdown">
-  <!-- Botón Trigger con Chevron animado y Dot Pistacho -->
-  <button
-    type="button"
-    id="lang-drop-trigger"
-    class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all duration-200 cursor-pointer shadow-sm select-none group"
-    aria-haspopup="listbox"
-    aria-expanded="false"
-    aria-label={`Idioma actual: ${currentLang.toUpperCase()} - Cambiar idioma`}
-  >
-    <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio shrink-0"></span>
-    <span class="tracking-wider uppercase text-brand-pistachio font-bold">
-      {currentLang}
-    </span>
-    <svg
-      class="w-3.5 h-3.5 text-white/50 transition-transform duration-200 ease-out group-hover:text-white shrink-0 group-aria-expanded:rotate-180"
-      id="lang-drop-chevron"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      viewBox="0 0 24 24"
-    >
-      <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </button>
-
-  <!-- Panel Desplegable con Animación Suave (interpolación de escala, opacidad y traslación vertical) -->
-  <div
-    id="lang-drop-menu"
-    class="absolute right-0 mt-2 w-44 bg-charcoal border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden transition-all duration-200 ease-out origin-top opacity-0 scale-95 -translate-y-1 pointer-events-none"
-    role="listbox"
-    aria-label="Selección de idioma"
-  >
-    <div class="px-3 py-1 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50">
-      Idioma / Language
-    </div>
-
-    <!-- Opción Español -->
-    <button
-      type="button"
-      class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer js-lang-opt"
-      data-lang="es"
-      role="option"
-      aria-selected={currentLang === 'es' ? 'true' : 'false'}
-    >
-      <div class="flex items-center gap-2">
-        <span class="text-white/60 font-mono text-xs">ES</span>
-        <span class={currentLang === 'es' ? 'text-white font-medium' : 'text-white/70'}>
-          Español
-        </span>
-      </div>
-      {currentLang === 'es' ? (
-        <span class="text-brand-pistachio font-bold">✓</span>
-      ) : (
-        <span class="w-3"></span>
-      )}
-    </button>
-
-    <!-- Opción Inglés -->
-    <button
-      type="button"
-      class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer js-lang-opt"
-      data-lang="en"
-      role="option"
-      aria-selected={currentLang === 'en' ? 'true' : 'false'}
-    >
-      <div class="flex items-center gap-2">
-        <span class="text-white/60 font-mono text-xs">EN</span>
-        <span class={currentLang === 'en' ? 'text-white font-medium' : 'text-white/70'}>
-          English
-        </span>
-      </div>
-      {currentLang === 'en' ? (
-        <span class="text-brand-pistachio font-bold">✓</span>
-      ) : (
-        <span class="w-3"></span>
-      )}
-    </button>
-  </div>
-</div>
+<!-- Selector de Idioma Inline Pill con Acento Pistacho y Transición Ripple (SRT-NAV-02) -->
+<a
+  href={targetHref}
+  id="lang-toggle-btn"
+  data-target-lang={targetLang}
+  class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none shrink-0"
+  aria-label={`${currentLang.toUpperCase()} / ${targetLang.toUpperCase()} - Cambiar idioma a ${targetLang === "es" ? "Español" : "Inglés"}`}
+>
+  <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio shrink-0"></span>
+  <span class="lang-current-label text-brand-pistachio font-bold">
+    {currentLang.toUpperCase()}
+  </span>
+  <span class="text-white/30 font-light">/</span>
+  <span class="lang-target-label text-white/40 group-hover:text-white transition-colors">
+    {targetLang.toUpperCase()}
+  </span>
+</a>
 
 <script>
   import {
@@ -97,84 +36,26 @@ const { currentLang } = Astro.props;
     type Language,
   } from "../i18n/client";
 
-  function setupAnimatedLanguageDropdown() {
-    const trigger = document.getElementById("lang-drop-trigger");
-    const menu = document.getElementById("lang-drop-menu");
-    const chevron = document.getElementById("lang-drop-chevron");
-    const options = document.querySelectorAll<HTMLButtonElement>(".js-lang-opt");
+  function setupLanguageSelector() {
+    const btn = document.getElementById("lang-toggle-btn");
+    if (!btn || (btn as any).__synthexBound) return;
+    (btn as any).__synthexBound = true;
 
-    if (!trigger || !menu || (trigger as any).__synthexBound) return;
-    (trigger as any).__synthexBound = true;
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = btn.getAttribute("data-target-lang") as Language;
+      if (!target) return;
 
-    const elTrigger = trigger;
-    const elMenu = menu;
-    let isOpen = false;
+      const rect = btn.getBoundingClientRect();
+      const x = (e as MouseEvent).clientX || rect.left + rect.width / 2;
+      const y = (e as MouseEvent).clientY || rect.top + rect.height / 2;
 
-    function openMenu() {
-      isOpen = true;
-      elTrigger.setAttribute("aria-expanded", "true");
-      chevron?.classList.add("rotate-180");
-      elMenu.classList.remove("opacity-0", "scale-95", "-translate-y-1", "pointer-events-none");
-      elMenu.classList.add("opacity-100", "scale-100", "translate-y-0", "pointer-events-auto");
-    }
-
-    function closeMenu() {
-      isOpen = false;
-      elTrigger.setAttribute("aria-expanded", "false");
-      chevron?.classList.remove("rotate-180");
-      elMenu.classList.remove("opacity-100", "scale-100", "translate-y-0", "pointer-events-auto");
-      elMenu.classList.add("opacity-0", "scale-95", "-translate-y-1", "pointer-events-none");
-    }
-
-    elTrigger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    // Soporte táctil limpio
-    elTrigger.addEventListener("touchend", () => {
-      setTimeout(() => elTrigger.blur(), 50);
-    });
-
-    options.forEach((opt) => {
-      opt.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const selectedLang = opt.getAttribute("data-lang") as Language;
-        const currentPathIsEn = location.pathname.startsWith("/en");
-        const activeLang: Language = currentPathIsEn ? "en" : "es";
-
-        closeMenu();
-
-        if (selectedLang && selectedLang !== activeLang) {
-          const rect = opt.getBoundingClientRect();
-          const x = (e as MouseEvent).clientX || rect.left + rect.width / 2;
-          const y = (e as MouseEvent).clientY || rect.top + rect.height / 2;
-          switchLanguageWithRipple(selectedLang, { x, y });
-        }
-      });
-    });
-
-    // Cierre al hacer clic fuera del componente
-    document.addEventListener("click", (e) => {
-      if (isOpen && !trigger.contains(e.target as Node) && !menu.contains(e.target as Node)) {
-        closeMenu();
-      }
-    });
-
-    // Cierre con la tecla Escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isOpen) {
-        closeMenu();
-        trigger.focus();
-      }
+      switchLanguageWithRipple(target, { x, y });
     });
   }
 
-  setupAnimatedLanguageDropdown();
+  setupLanguageSelector();
+  document.addEventListener("astro:page-load", setupLanguageSelector);
 
   window.addEventListener("popstate", () => {
     const lang = location.pathname.startsWith("/en") ? "en" : "es";

@@ -11,8 +11,8 @@ const { lang, currentPath = `/${lang}/` } = Astro.props;
 const t = useTranslations(lang);
 const isServicesPage = currentPath.includes('/servicios') || currentPath.includes('/services');
 const servicesUrl = lang === 'es' ? '/es/servicios/' : '/en/services/';
-const studyUrl = isServicesPage ? `/${lang}/#estudio` : '#estudio';
-const manifestoUrl = isServicesPage ? `/${lang}/#manifiesto` : '#manifiesto';
+const solutionsUrl = isServicesPage ? `/${lang}/#soluciones` : '#soluciones';
+const howWeWorkUrl = isServicesPage ? `/${lang}/#como-trabajamos` : '#como-trabajamos';
 const contactUrl = '#contacto';
 ---
 
@@ -38,25 +38,25 @@ const contactUrl = '#contacto';
       />
     </a>
 
-    <!-- Enlaces de Navegación (Desktop) -->
+    <!-- Enlaces de Navegación (Desktop: 4 Secciones Priorizadas) -->
     <div
       class="hidden md:flex items-center gap-7 text-sm font-medium text-white/70"
     >
       <a
-        href={studyUrl}
+        href={solutionsUrl}
         class="nav-link-desktop hover:text-brand-pistachio transition-colors"
-        data-nav-section="estudio"
-        data-i18n="nav.study"
+        data-nav-section="soluciones"
+        data-i18n="nav.solutions"
       >
-        {t.nav.study}
+        {t.nav.solutions}
       </a>
       <a
-        href={manifestoUrl}
+        href={howWeWorkUrl}
         class="nav-link-desktop hover:text-brand-pistachio transition-colors"
-        data-nav-section="manifiesto"
-        data-i18n="nav.manifesto"
+        data-nav-section="como-trabajamos"
+        data-i18n="nav.how_we_work"
       >
-        {t.nav.manifesto}
+        {t.nav.how_we_work || t.nav.manifesto}
       </a>
       <a
         href={servicesUrl}
@@ -150,20 +150,20 @@ const contactUrl = '#contacto';
   >
     <div class="flex flex-col gap-1 text-sm font-medium">
       <a
-        href={studyUrl}
+        href={solutionsUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
-        data-nav-section="estudio"
-        data-i18n="nav.study"
+        data-nav-section="soluciones"
+        data-i18n="nav.solutions"
       >
-        <span>{t.nav.study}</span>
+        <span>{t.nav.solutions}</span>
       </a>
       <a
-        href={manifestoUrl}
+        href={howWeWorkUrl}
         class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
-        data-nav-section="manifiesto"
-        data-i18n="nav.manifesto"
+        data-nav-section="como-trabajamos"
+        data-i18n="nav.how_we_work"
       >
-        <span>{t.nav.manifesto}</span>
+        <span>{t.nav.how_we_work || t.nav.manifesto}</span>
       </a>
       <a
         href={servicesUrl}
@@ -177,8 +177,8 @@ const contactUrl = '#contacto';
         data-i18n-href="nav.services_url"
       >
         <span>{t.nav.services}</span>
-        <span class="text-xs font-code px-2 py-0.5 rounded bg-brand-pistachio/15 text-brand-pistachio border border-brand-pistachio/30">
-          Tarifas
+        <span class="text-xs font-code px-2 py-0.5 rounded bg-brand-pistachio/15 text-brand-pistachio border border-brand-pistachio/30" data-i18n="nav.rates_badge">
+          {t.nav.rates_badge}
         </span>
       </a>
       <a
@@ -342,7 +342,7 @@ const contactUrl = '#contacto';
       return;
     }
 
-    const sectionIds = ["contacto", "manifiesto", "estudio"];
+    const sectionIds = ["contacto", "como-trabajamos", "soluciones"];
     let ticking = false;
 
     function evaluateScroll() {

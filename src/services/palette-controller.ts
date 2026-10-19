@@ -102,7 +102,13 @@ export function initPaletteController(): void {
    */
   function navigateToSection(targetHash: string) {
     const targetEl = document.querySelector(targetHash);
-    if (!targetEl) return;
+    if (!targetEl) {
+      // Si el elemento no existe en la página actual (ej: usuario en /servicios y pulsa #hero)
+      const currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+      closePalette(true);
+      window.location.href = `/${currentLang}/${targetHash}`;
+      return;
+    }
 
     // Desbloquear Lenis y scroll de inmediato antes de la animación
     closePalette(true);
@@ -156,15 +162,52 @@ export function initPaletteController(): void {
     if (e.target === backdrop) closePalette();
   });
 
-  // Enlaces de navegación interna (ej: #hero, #estudio, #manifiesto, #contacto)
-  document.querySelectorAll('.cmd-item[href^="#"]').forEach((link) => {
+  // Enlaces de navegación de la paleta (anclas internas y enlaces de servicios)
+  document.querySelectorAll<HTMLAnchorElement>('.cmd-item[href]').forEach((link) => {
     link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('mailto:')) return;
+
       e.preventDefault();
       e.stopPropagation();
-      const href = link.getAttribute('href');
-      if (href) {
+
+      const isServicesPage =
+        window.location.pathname.includes('/servicios') ||
+        window.location.pathname.includes('/services');
+
+      // Si es un ancla pura (ej: #hero, #como-trabajamos)
+      if (href.startsWith('#')) {
         navigateToSection(href);
+        return;
       }
+
+      // Si es un enlace a servicios con ancla
+      if (href.includes('#')) {
+        const [targetPath, targetHash] = href.split('#');
+        const hashWithPrefix = `#${targetHash}`;
+
+        // Si ya estamos en servicios y el enlace apunta a servicios
+        if (isServicesPage && (targetPath.includes('/servicios') || targetPath.includes('/services'))) {
+          closePalette(true);
+          const targetEl = document.querySelector(hashWithPrefix);
+          if (targetEl) {
+            const lenis = (window as any).__lenis;
+            if (lenis && typeof lenis.scrollTo === 'function') {
+              lenis.scrollTo(targetEl, { offset: -90 });
+            } else {
+              targetEl.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+          if (window.location.hash !== hashWithPrefix) {
+            window.location.hash = hashWithPrefix;
+          }
+          return;
+        }
+      }
+
+      // Para cualquier otra navegación
+      closePalette(true);
+      window.location.href = href;
     });
   });
 
@@ -202,7 +245,8 @@ export function initPaletteController(): void {
         const toast = document.getElementById('copy-toast');
         const toastMsg = document.getElementById('copy-toast-msg');
         if (toast && toastMsg) {
-          toastMsg.textContent = `${text} copiado`;
+          const isEn = document.documentElement.lang === 'en';
+          toastMsg.textContent = `${text} ${isEn ? 'copied' : 'copiado'}`;
           toast.classList.remove('hidden');
           toast.classList.add('flex');
           setTimeout(() => {
@@ -223,7 +267,8 @@ export function initPaletteController(): void {
       const toast = document.getElementById('copy-toast');
       const toastMsg = document.getElementById('copy-toast-msg');
       if (toast && toastMsg) {
-        toastMsg.textContent = `${currentCalcResult} copiado`;
+        const isEn = document.documentElement.lang === 'en';
+        toastMsg.textContent = `${currentCalcResult} ${isEn ? 'copied' : 'copiado'}`;
         toast.classList.remove('hidden');
         toast.classList.add('flex');
         setTimeout(() => {
@@ -345,12 +390,9 @@ export function initPaletteController(): void {
 
       if (activeIndex >= 0 && activeIndex < visible.length) {
         const selected = visible[activeIndex];
-        const href = selected.getAttribute('href');
         const customAction = selected.getAttribute('data-custom-action');
 
-        if (href && href.startsWith('#')) {
-          navigateToSection(href);
-        } else if (customAction === 'open-terminal') {
+        if (customAction === 'open-terminal') {
           navigateToSection('#estudio');
           setTimeout(() => {
             window.dispatchEvent(new CustomEvent('synthex:open-terminal'));
