@@ -1,43 +1,103 @@
 {
   "meta": {
-    "title": "Synthex — High-Precision Software Studio & Deterministic Systems",
-    "description": "We engineer and build critical software architectures where interface ergonomics meet deterministic, auditable, and zero-latency execution.",
-    "og_title": "Synthex • High-Precision Software Engineering Studio",
-    "og_description": "Deterministic systems, software craftsmanship, p99 latency < 5ms, and strict data sovereignty."
+    "title": "Synthex — Software Engineering and Cybersecurity with Total Transparency",
+    "description": "Critical application engineering and cybersecurity audits with upfront fixed pricing, auditable source code, and direct engineer-to-engineer collaboration.",
+    "og_title": "Synthex — Software Engineering and Cybersecurity with Total Transparency",
+    "og_description": "Critical application engineering and cybersecurity audits with upfront fixed pricing, auditable source code, and direct engineer-to-engineer collaboration."
   },
   "a11y": {
     "skip_to_content": "Skip to main content",
     "nav_label": "Main navigation",
     "lang_selector_label": "Select language",
     "command_palette_label": "Open command palette",
+    "mobile_menu_open": "Open navigation menu",
+    "mobile_menu_close": "Close navigation menu",
+    "switch_lang_to": "Switch language to",
     "close": "Close"
   },
   "nav": {
     "home": "Home // Critical Software",
+    "trust": "Technical Trust & Metrics",
+    "solutions": "Solutions",
     "study": "Studio",
-    "manifesto": "Manifesto",
+    "manifesto": "How we work",
+    "how_we_work": "How we work",
     "contact": "Contact",
     "cmd_k": "Search...",
     "services": "Services",
-    "services_url": "/en/services/"
+    "services_url": "/en/services/",
+    "rates_badge": "Rates"
   },
   "hero": {
-    "headline_prefix": "The standard of excellence in",
-    "headline_highlight": "critical software.",
+    "headline_prefix": "Software engineering and cybersecurity with",
+    "headline_highlight": "total transparency.",
     "kicker": "Software engineering studio • Sovereign systems",
-    "title_line_1": "The standard of excellence",
-    "title_line_2": "in mission-critical software.",
-    "subtitle": "We engineer and build software architectures where visual elegance and interface ergonomics meet deterministic, auditable computational execution with zero latency.",
+    "title_line_1": "Software engineering and cybersecurity",
+    "title_line_2": "with total transparency.",
+    "subtitle": "We build critical applications and conduct security audits with clear pricing, auditable code, and direct engineer-to-engineer communication. No fine print, no inflated estimates, and no lock-in.",
     "commitments": {
-      "latency_title": "Immediate speed",
-      "latency_desc": "Instant response without freezes, slowdowns or waiting times.",
-      "sovereignty_title": "Total ownership",
-      "sovereignty_desc": "Your software and data belong 100% to you, with zero lock-in.",
-      "ergonomics_title": "Ergonomic design",
-      "ergonomics_desc": "Clean and intuitive interfaces built for comfortable everyday work."
+      "transparency_title": "Absolute transparency",
+      "transparency_desc": "Public rates and fixed budgets from day one.",
+      "sovereignty_title": "Complete ownership",
+      "sovereignty_desc": "Your code and data are 100% yours, with no locked platforms.",
+      "direct_title": "Direct engineer contact",
+      "direct_desc": "Zero sales intermediaries; you speak directly with whoever writes and audits your code.",
+      "latency_title": "Absolute transparency",
+      "latency_desc": "Public rates and fixed budgets from day one.",
+      "ergonomics_title": "Direct engineer contact",
+      "ergonomics_desc": "Zero sales intermediaries; you speak directly with whoever writes and audits your code."
     },
-    "cta_explore": "Explore manifesto",
-    "cta_contact": "Start dialogue"
+    "cta_explore": "How we work",
+    "cta_contact": "Start dialogue",
+    "cta_services": "View services & rates",
+    "cta_how_we_work": "How we work"
+  },
+  "client_trust": {
+    "kicker": "Institutional Trust",
+    "title": "Companies that trust Synthex",
+    "client_name": "SD-M GmbH",
+    "client_location": "Germany",
+    "visit_site": "Visit official website"
+  },
+  "solutions": {
+    "section_kicker": "Our technical pillars",
+    "section_title": "Engineering and security solutions",
+    "section_desc": "We build on two complementary disciplines with the same standard of rigor and transparency.",
+    "software": {
+      "badge": "Pillar 1",
+      "title": "Software Engineering & Development",
+      "desc": "High-performance web and mobile applications, legacy system modernization, APIs, and data process automation.",
+      "item_1": "Custom high-performance web and mobile development",
+      "item_2": "Legacy systems modernization and cloud migration",
+      "item_3": "Robust APIs and automated data pipelines",
+      "cta": "Explore flex packs and projects"
+    },
+    "security": {
+      "badge": "Pillar 2",
+      "title": "Offensive Cybersecurity & DevSecOps",
+      "desc": "Expert application and API security audits, penetration testing with reproducible proofs of concept, 30-day retesting, and DevSecOps sprint guidance.",
+      "item_1": "Forensic penetration testing (Web, API, and Mobile Apps)",
+      "item_2": "NIS2 and ENS regulatory compliance audits",
+      "item_3": "Continuous DevSecOps sprint retainers with 30-day retesting",
+      "cta": "Explore audits and retainers"
+    }
+  },
+  "how_we_work": {
+    "section_kicker": "Transparent process",
+    "section_title": "How we work",
+    "section_desc": "A clear, direct, and predictable engineer-to-engineer approach. No intermediaries, no hidden fees.",
+    "step_1_num": "01",
+    "step_1_title": "Diagnostic and fixed scope",
+    "step_1_desc": "We analyze your real technical needs and set a fixed-price proposal with exact deliverables. No surprises or hidden costs.",
+    "step_1_badge": "Fixed scope & budget",
+    "step_2_num": "02",
+    "step_2_title": "Rigorous engineering and testing",
+    "step_2_desc": "Secure development with strict typing, clean algorithms, and continuous automated testing before every milestone.",
+    "step_2_badge": "Strict typing & TDD",
+    "step_3_num": "03",
+    "step_3_title": "Deployment and complete handover",
+    "step_3_desc": "Tested, fully documented code 100% in your hands, with no hidden vendor lock-in or proprietary traps.",
+    "step_3_badge": "Zero technical lock-in"
   },
   "bento": {
     "section_kicker": "Demonstrable engineering",
@@ -45,6 +105,7 @@
     "section_desc": "Every decision stems from clear technical criteria. We do not aggregate unnecessary complexity.",
     "card_focal": {
       "badge": "The Synthex Paradigm",
+      "craftsmanship_label": "High-precision software craftsmanship",
       "title": "Precision software built with deterministic engineering.",
       "desc": "At Synthex, we avoid intermediaries and superfluous libraries. We build direct, fast, and auditable architectures designed for instantaneous response.",
       "feature_1_title": "Direct engineering",
@@ -163,7 +224,19 @@
   },
   "command_palette": {
     "placeholder": "Search section, run action or calculate...",
+    "empty_state": "No results found for",
     "quick_nav": "Quick Navigation",
+    "home_sections": "Home Page",
+    "services_sections": "Services & Rates",
+    "services_catalog": "Services Overview Catalog",
+    "services_engineering": "Software Engineering & Critical Systems",
+    "services_turnkey": "Custom Turnkey Engineering",
+    "services_packs": "Flex Packs Hourly Retainers (20h, 40h, 60h)",
+    "services_cybersecurity": "Offensive Cybersecurity & Pentesting",
+    "services_fixed": "Fixed-Price Forensic Security Audits",
+    "services_retainers": "DevSecOps Sprints Retainers",
+    "services_on_demand": "On-Demand Engineering Support",
+    "services_faq": "Frequently Asked Questions (FAQ)",
     "tools": "Engineering Tools",
     "contact_support": "Contact & Support",
     "theme_tokens": "Design Tokens",
@@ -178,7 +251,9 @@
     "swatch_charcoal": "Charcoal Black (#111111)",
     "footer_nav": "↑↓ navigate",
     "footer_select": "↵ select",
-    "footer_calc": "calc active"
+    "footer_calc": "calc active",
+    "spotlight_calc_title": "Spotlight Calculator",
+    "spotlight_copy_result": "Copy result ↵"
   },
   "services": {
     "common": {
@@ -188,7 +263,15 @@
       "hide_use_cases": "Hide use cases",
       "best_value": "Best value",
       "best_hours_value": "Best hour/price ratio",
-      "recommended": "Recommended"
+      "recommended": "Recommended",
+      "vat": "+ VAT",
+      "closed_rate": "Fixed and closed public rate",
+      "technical_scope": "Technical scope included:",
+      "formal_deliverables": "Formal deliverables:",
+      "hours_suffix": "hours",
+      "validity_suffix": "months validity",
+      "per_month": "/ mo",
+      "per_hour": "€ / hour"
     },
     "meta": {
       "title": "Software Engineering & Cybersecurity Services • Synthex",
@@ -199,9 +282,13 @@
     "hero": {
       "kicker": "Technical transparency • Public pricing and defined scope",
       "title": "Engineering and security services without commercial opacity.",
+      "title_prefix": "Engineering and security services",
+      "title_highlight": "without commercial opacity.",
       "subtitle": "Transparent pricing and granular technical scope. No blind contact forms, no inflated estimates, and uncompromised forensic rigor."
     },
     "nav_tabs": {
+      "engineering": "Software Engineering & Dev",
+      "cybersecurity": "Cybersecurity & Audits",
       "fixed": "Audits & Pentesting",
       "packs": "Flex Packs",
       "retainers": "DevSecOps Retainers",
@@ -287,6 +374,9 @@
       "section_kicker": "Technical flex packs",
       "section_title": "Prepaid hour packs (Flex Packs)",
       "section_desc": "Technical software engineering and security hours without recurring monthly fees. Flexible consumption on-demand for development, automation, or hardening.",
+      "turnkey_title": "Custom development and legacy modernization",
+      "turnkey_desc": "We engineer critical systems from first principles or modernize legacy architectures under a fixed-price proposal with exact deliverables.",
+      "turnkey_cta": "Request custom project scoping",
       "selector_label": "Select hour tier:",
       "badge_savings": "Save",
       "savings_vs_base": "vs. standard rate (€50/h)",
@@ -294,6 +384,16 @@
       "validity": "Validity",
       "sla": "Response SLA",
       "cta": "Purchase flex pack",
+      "discount_tag": "off",
+      "save_label": "Save",
+      "features": {
+        "scope": "of engineering, optimization, or security",
+        "validity_prefix": "Flexible consumption over",
+        "validity_suffix": "months",
+        "sla_prefix": "Technical response in",
+        "direct_prefix": "Direct communication from",
+        "direct_highlight": "engineer to engineer"
+      },
       "use_cases_heading": "What can you use a flex pack for?",
       "items": {
         "starter": {
@@ -332,8 +432,22 @@
       "section_title": "DevSecOps & Continuous Engineering Retainers",
       "section_desc": "A dedicated senior software and security engineer embedded in your agile sprints. Continuous support with an automatic rollover clause for unused hours.",
       "monthly": "per month",
+      "monthly_vat": "/ mo (+ VAT)",
+      "effective_rate_label": "Effective rate:",
+      "save_monthly_prefix": "Save",
+      "save_monthly_suffix": "/mo",
+      "hours_monthly_pill": "hours / mo",
+      "hours_monthly_feature": "hours per month",
       "rollover_note": "Up to 50% of unused hours roll over automatically to the following month.",
       "cta": "Subscribe to retainer",
+      "features": {
+        "scope": "of continuous engineering and security",
+        "sla_prefix": "Priority technical response in",
+        "cve_prefix": "Continuous dependency audit and",
+        "cve_highlight": "active CVE prevention",
+        "followup_prefix": "Dedicated priority channel and",
+        "followup_highlight": "sprint sync meetings"
+      },
       "use_cases_heading": "When to contract a monthly retainer?",
       "items": {
         "basic": {
@@ -364,8 +478,10 @@
       "section_desc": "Direct hourly rate for unforeseen technical emergencies, mission-critical incidents, or trusted long-term partners.",
       "standard_title": "Standard Rate",
       "standard_rate": "€50.00 / hour",
+      "standard_desc": "Invoiced in arrears for exact minutes worked. Requires prior scope validation.",
       "emergency_title": "Emergency Rate (<4h or weekend)",
       "emergency_rate": "€75.00 / hour",
+      "emergency_desc": "For critical outages or security breach containment requiring immediate response in <4h or weekends.",
       "warning_title": "Mandatory Prior Triage & Admission Condition",
       "warning_desc": "This mode does not guarantee automatic acceptance. Every request requires prior evaluation of technical feasibility and operational bandwidth. We reserve the right to decline engagements that do not align with our engineering standards or availability.",
       "cta": "Check feasibility",

@@ -7,15 +7,16 @@ interface Props {
   lang?: Language;
   title?: string;
   description?: string;
+  canonicalPath?: string;
 }
 
-const { lang = "es", title, description } = Astro.props;
+const { lang = "es", title, description, canonicalPath } = Astro.props;
 const t = useTranslations(lang);
 
 const pageTitle = title || t.meta.title;
 const pageDescription = description || t.meta.description;
 const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
-const canonicalUrl = new URL(`/${lang}/`, baseUrl);
+const canonicalUrl = new URL(canonicalPath || `/${lang}/`, baseUrl);
 
 // JSON-LD Structured Data
 const jsonLd = {
@@ -28,13 +29,37 @@ const jsonLd = {
       url: baseUrl,
       logo: `${baseUrl}/brand/synthex-icon-squircle-pistachio.svg`,
       description:
-        "Estudio de software y tecnología de alta precisión, sistemas deterministas y soberanía técnica.",
+        lang === "es"
+          ? "Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero."
+          : "Critical application engineering and cybersecurity audits with upfront fixed pricing, auditable source code, and direct engineer-to-engineer collaboration.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Huelva",
         addressCountry: "ES",
       },
       sameAs: ["https://github.com/mininh1206", "https://mininh.es/"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: lang === "es" ? "Servicios de Ingeniería y Ciberseguridad" : "Engineering & Cybersecurity Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: lang === "es" ? "Ingeniería de Software y Sistemas Críticos" : "Software Engineering & Critical Systems",
+              description: lang === "es" ? "Desarrollo a medida y bolsas de horas Flex Packs." : "Custom engineering and Flex Packs hour retainers.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: lang === "es" ? "Ciberseguridad Ofensiva y Auditorías Periciales" : "Offensive Cybersecurity & Forensic Audits",
+              description: lang === "es" ? "Auditorías a precio cerrado y retainers DevSecOps." : "Fixed-price security audits and DevSecOps retainers.",
+            },
+          },
+        ],
+      },
     },
     {
       "@type": "WebSite",
@@ -65,9 +90,19 @@ const jsonLd = {
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Multilingual Hreflang SEO -->
-    <link rel="alternate" hreflang="es" href={`${baseUrl}/es/`} />
-    <link rel="alternate" hreflang="en" href={`${baseUrl}/en/`} />
-    <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/`} />
+    {!canonicalPath ? (
+      <>
+        <link rel="alternate" hreflang="es" href={`${baseUrl}/es/`} />
+        <link rel="alternate" hreflang="en" href={`${baseUrl}/en/`} />
+        <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/`} />
+      </>
+    ) : (
+      <>
+        <link rel="alternate" hreflang="es" href={`${baseUrl}/es/servicios/`} />
+        <link rel="alternate" hreflang="en" href={`${baseUrl}/en/services/`} />
+        <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/servicios/`} />
+      </>
+    )}
 
     <!-- Official Brand Favicons & Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -121,6 +156,9 @@ const jsonLd = {
       name="google-site-verification"
       content="6ZiPdpPCr_xd8QSH6Z5yn8NuLwBAw9yFZ5qC17zCRjs"
     />
+
+    <!-- Slot opcional para inyecciones adicionales en head (ej: JSON-LD de servicios) -->
+    <slot name="head" />
   </head>
   <body
     class="bg-brand-charcoal text-white antialiased min-h-screen relative overflow-x-hidden analog-noise"

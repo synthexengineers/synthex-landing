@@ -1,43 +1,103 @@
 {
   "meta": {
-    "title": "Synthex — Estudio de Software de Alta Precisión y Sistemas Deterministas",
-    "description": "Concebimos y construimos arquitecturas de software crítico donde la ergonomía de interfaz convive con una ejecución determinista, auditable y de latencia cero.",
-    "og_title": "Synthex • Estudio de Ingeniería de Software de Alta Precisión",
-    "og_description": "Sistemas deterministas, software artesanal, latencia p99 < 5ms y soberanía de datos."
+    "title": "Synthex — Ingeniería de Software y Ciberseguridad con Total Transparencia",
+    "description": "Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero.",
+    "og_title": "Synthex — Ingeniería de Software y Ciberseguridad con Total Transparencia",
+    "og_description": "Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero."
   },
   "a11y": {
     "skip_to_content": "Saltar al contenido principal",
     "nav_label": "Navegación principal",
     "lang_selector_label": "Seleccionar idioma",
     "command_palette_label": "Abrir paleta de comandos",
+    "mobile_menu_open": "Abrir menú de navegación",
+    "mobile_menu_close": "Cerrar menú de navegación",
+    "switch_lang_to": "Cambiar idioma a",
     "close": "Cerrar"
   },
   "nav": {
     "home": "Inicio // Software Crítico",
+    "trust": "Confianza Técnica y Métricas",
+    "solutions": "Soluciones",
     "study": "Estudio",
-    "manifesto": "Manifiesto",
+    "manifesto": "Cómo trabajamos",
+    "how_we_work": "Cómo trabajamos",
     "contact": "Contacto",
     "cmd_k": "Buscar...",
     "services": "Servicios",
-    "services_url": "/es/servicios/"
+    "services_url": "/es/servicios/",
+    "rates_badge": "Tarifas"
   },
   "hero": {
-    "headline_prefix": "El estándar de excelencia en",
-    "headline_highlight": "software crítico.",
+    "headline_prefix": "Ingeniería de software y ciberseguridad con",
+    "headline_highlight": "total transparencia.",
     "kicker": "Estudio de ingeniería de software • Sistemas soberanos",
-    "title_line_1": "El estándar de excelencia",
-    "title_line_2": "en software crítico.",
-    "subtitle": "Concebimos y construimos arquitecturas de software donde la elegancia y la ergonomía de interfaz convive con una ejecución computacional determinista, auditable y de latencia cero.",
+    "title_line_1": "Ingeniería de software y ciberseguridad",
+    "title_line_2": "con total transparencia.",
+    "subtitle": "Construimos aplicaciones críticas y realizamos auditorías de seguridad con precios claros, código auditable y trato directo de ingeniero a ingeniero. Sin letra pequeña, sin estimaciones infladas y sin ataduras.",
     "commitments": {
-      "latency_title": "Velocidad inmediata",
-      "latency_desc": "Respuesta instantánea sin esperas, cuelgues ni pantallas congeladas.",
+      "transparency_title": "Transparencia absoluta",
+      "transparency_desc": "Tarifas públicas y presupuestos cerrados desde el primer día.",
       "sovereignty_title": "Propiedad total",
-      "sovereignty_desc": "Tu software y tus datos son 100% tuyos, sin ataduras ni formatos cerrados.",
-      "ergonomics_title": "Diseño ergonómico",
-      "ergonomics_desc": "Interfaces intuitivas y limpias pensadas para trabajar a diario sin fatiga."
+      "sovereignty_desc": "Tu código y tus datos son 100% tuyos, sin plataformas cautivas.",
+      "direct_title": "Trato directo con ingenieros",
+      "direct_desc": "Cero intermediarios comerciales; hablas con quien programa y audita tu sistema.",
+      "latency_title": "Transparencia absoluta",
+      "latency_desc": "Tarifas públicas y presupuestos cerrados desde el primer día.",
+      "ergonomics_title": "Trato directo con ingenieros",
+      "ergonomics_desc": "Cero intermediarios comerciales; hablas con quien programa y audita tu sistema."
     },
-    "cta_explore": "Explorar manifiesto",
-    "cta_contact": "Iniciar diálogo"
+    "cta_explore": "Cómo trabajamos",
+    "cta_contact": "Iniciar diálogo",
+    "cta_services": "Ver servicios y tarifas",
+    "cta_how_we_work": "Cómo trabajamos"
+  },
+  "client_trust": {
+    "kicker": "Confianza institucional",
+    "title": "Empresas que confían en Synthex",
+    "client_name": "SD-M GmbH",
+    "client_location": "Alemania",
+    "visit_site": "Visitar sitio web oficial"
+  },
+  "solutions": {
+    "section_kicker": "Nuestros pilares técnicos",
+    "section_title": "Soluciones de ingeniería y seguridad",
+    "section_desc": "Construimos sobre dos disciplinas complementarias con el mismo estándar de rigor y transparencia.",
+    "software": {
+      "badge": "Pilar 1",
+      "title": "Ingeniería y Desarrollo de Software",
+      "desc": "Aplicaciones web y móviles de alto rendimiento, modernización de sistemas legacy, APIs y automatización de procesos de datos.",
+      "item_1": "Desarrollo a medida web y móvil de alto rendimiento",
+      "item_2": "Modernización de sistemas legacy y migración cloud",
+      "item_3": "APIs robustas y automatización de procesos de datos",
+      "cta": "Explorar bolsas de horas y proyectos"
+    },
+    "security": {
+      "badge": "Pilar 2",
+      "title": "Ciberseguridad Ofensiva & DevSecOps",
+      "desc": "Auditorías periciales de aplicaciones y APIs, pentesting con evidencias reproducibles y retesting a 30 días, y acompañamiento DevSecOps en sprints.",
+      "item_1": "Pruebas de intrusión periciales (Web, API y Apps Móviles)",
+      "item_2": "Auditorías de adecuación NIS2 y Esquema Nacional de Seguridad (ENS)",
+      "item_3": "Acompañamiento DevSecOps en sprints con retesting a 30 días",
+      "cta": "Explorar auditorías y retainers"
+    }
+  },
+  "how_we_work": {
+    "section_kicker": "Proceso transparente",
+    "section_title": "Cómo trabajamos",
+    "section_desc": "Un método claro, directo y predecible de ingeniero a ingeniero. Sin intermediarios ni costes ocultos.",
+    "step_1_num": "01",
+    "step_1_title": "Diagnóstico y alcance cerrado",
+    "step_1_desc": "Analizamos tu necesidad técnica real y fijamos un presupuesto cerrado con entregables exactos. Sin sorpresas ni costes ocultos.",
+    "step_1_badge": "Presupuesto cerrado",
+    "step_2_num": "02",
+    "step_2_title": "Ingeniería y pruebas rigurosas",
+    "step_2_desc": "Desarrollo seguro con tipado estricto, algoritmos limpios y pruebas automatizadas continuas antes de cada entrega.",
+    "step_2_badge": "TDD y tipado estricto",
+    "step_3_num": "03",
+    "step_3_title": "Puesta en marcha y entrega completa",
+    "step_3_desc": "Código probado, documentado y 100% en tus manos, sin dependencias ocultas ni ataduras a Synthex.",
+    "step_3_badge": "Cero ataduras técnicas"
   },
   "bento": {
     "section_kicker": "Ingeniería demostrable",
@@ -45,6 +105,7 @@
     "section_desc": "Cada decisión responde a criterios técnicos claros. No agregamos complejidad innecesaria.",
     "card_focal": {
       "badge": "El Paradigma Synthex",
+      "craftsmanship_label": "Desarrollo artesanal de precisión",
       "title": "Software de precisión creado directamente sobre el hardware.",
       "desc": "En Synthex prescindimos de capas intermedias y librerías innecesarias. Construimos arquitecturas directas, rápidas y transparentes para que el software responda al instante.",
       "feature_1_title": "Desarrollo directo",
@@ -163,7 +224,19 @@
   },
   "command_palette": {
     "placeholder": "Buscar sección, ejecutar acción o calcular...",
+    "empty_state": "No se encontraron resultados para",
     "quick_nav": "Navegación Rápida",
+    "home_sections": "Página Principal",
+    "services_sections": "Servicios y Tarifas",
+    "services_catalog": "Catálogo General de Servicios",
+    "services_engineering": "Ingeniería de Software y Arquitecturas Críticas",
+    "services_turnkey": "Proyectos a Medida Llave en Mano",
+    "services_packs": "Bolsas de Horas Flex Packs (20h, 40h, 60h)",
+    "services_cybersecurity": "Ciberseguridad Ofensiva y Pentesting",
+    "services_fixed": "Auditorías Periciales a Precio Cerrado",
+    "services_retainers": "Retainers DevSecOps en Sprints",
+    "services_on_demand": "Soporte Bajo Demanda",
+    "services_faq": "Preguntas Frecuentes (FAQ)",
     "tools": "Herramientas de Ingeniería",
     "contact_support": "Contacto y Soporte",
     "theme_tokens": "Tokens de Diseño",
@@ -178,7 +251,9 @@
     "swatch_charcoal": "Negro Carbón (#111111)",
     "footer_nav": "↑↓ navegar",
     "footer_select": "↵ seleccionar",
-    "footer_calc": "calc activa"
+    "footer_calc": "calc activa",
+    "spotlight_calc_title": "Calculadora Spotlight",
+    "spotlight_copy_result": "Copiar resultado ↵"
   },
   "services": {
     "common": {
@@ -188,7 +263,15 @@
       "hide_use_cases": "Ocultar casos",
       "best_value": "Mejor calidad/precio",
       "best_hours_value": "Mejor relación horas / precio",
-      "recommended": "Recomendado"
+      "recommended": "Recomendado",
+      "vat": "+ IVA",
+      "closed_rate": "Tarifa pública única y cerrada",
+      "technical_scope": "Alcance técnico incluido:",
+      "formal_deliverables": "Entregables formales:",
+      "hours_suffix": "horas",
+      "validity_suffix": "meses de validez",
+      "per_month": "/ mes",
+      "per_hour": "€ / hora"
     },
     "meta": {
       "title": "Servicios de Ingeniería de Software y Ciberseguridad • Synthex",
@@ -199,9 +282,13 @@
     "hero": {
       "kicker": "Transparencia técnica • Tarifas públicas y alcance cerrado",
       "title": "Servicios de ingeniería y seguridad sin opacidad comercial.",
+      "title_prefix": "Servicios de ingeniería y seguridad",
+      "title_highlight": "sin opacidad comercial.",
       "subtitle": "Precios transparentes y alcance técnico definido al detalle. Sin formularios a ciegas, sin estimaciones infladas y con total rigor pericial."
     },
     "nav_tabs": {
+      "engineering": "Ingeniería & Desarrollo",
+      "cybersecurity": "Ciberseguridad & Auditorías",
       "fixed": "Auditorías y Pentesting",
       "packs": "Bolsas de Horas",
       "retainers": "Retainers DevSecOps",
@@ -287,6 +374,9 @@
       "section_kicker": "Bolsas de horas técnicas",
       "section_title": "Bolsas de horas prepagadas (Flex Packs)",
       "section_desc": "Saldo de horas técnicas de software y seguridad sin cuotas fijas mensuales. Consumo flexible a tu ritmo para desarrollo, automatización o bastionado.",
+      "turnkey_title": "Proyectos de desarrollo a medida y modernización",
+      "turnkey_desc": "Desarrollamos aplicaciones web y móviles de alta disponibilidad o modernizamos sistemas legacy bajo presupuesto cerrado y alcance técnico exacto.",
+      "turnkey_cta": "Solicitar estudio de proyecto a medida",
       "selector_label": "Seleccionar volumen de horas:",
       "badge_savings": "Ahorro del",
       "savings_vs_base": "frente a tarifa base (50 €/h)",
@@ -294,6 +384,16 @@
       "validity": "Validez",
       "sla": "SLA de respuesta",
       "cta": "Adquirir bolsa de horas",
+      "discount_tag": "dto.",
+      "save_label": "Ahorras",
+      "features": {
+        "scope": "de desarrollo, optimización o seguridad",
+        "validity_prefix": "Consumo flexible durante",
+        "validity_suffix": "meses",
+        "sla_prefix": "Respuesta técnica en",
+        "direct_prefix": "Trato directo de",
+        "direct_highlight": "ingeniero a ingeniero"
+      },
       "use_cases_heading": "¿Para qué puedes usar una bolsa de horas?",
       "items": {
         "starter": {
@@ -332,8 +432,22 @@
       "section_title": "Retainers DevSecOps e Ingeniería Continua",
       "section_desc": "Un perfil senior de ingeniería y seguridad integrado en tus sprints de desarrollo. Asistencia continua y cláusula de traspaso de horas no consumidas.",
       "monthly": "al mes",
+      "monthly_vat": "/ mes (+ IVA)",
+      "effective_rate_label": "Tarifa efectiva:",
+      "save_monthly_prefix": "Ahorras",
+      "save_monthly_suffix": "€/mes",
+      "hours_monthly_pill": "horas / mes",
+      "hours_monthly_feature": "horas al mes",
       "rollover_note": "Traspaso de hasta el 50% de horas no usadas al mes siguiente.",
       "cta": "Contratar retainer",
+      "features": {
+        "scope": "de ingeniería y seguridad continua",
+        "sla_prefix": "Respuesta técnica prioritaria en",
+        "cve_prefix": "Auditoría periódica de dependencias y",
+        "cve_highlight": "prevención activa de CVEs",
+        "followup_prefix": "Canal directo prioritario y",
+        "followup_highlight": "reuniones de seguimiento"
+      },
       "use_cases_heading": "¿Cuándo contratar un retainer mensual?",
       "items": {
         "basic": {
@@ -364,8 +478,10 @@
       "section_desc": "Tarifa horaria directa para incidencias imprevistas y urgencias críticas, o partners históricos de confianza.",
       "standard_title": "Tarifa Estándar",
       "standard_rate": "50,00 € / hora",
+      "standard_desc": "Facturación a mes vencido por minutos exactos trabajados. Requiere validación previa del alcance.",
       "emergency_title": "Tarifa de Urgencia (<4h o fin de semana)",
       "emergency_rate": "75,00 € / hora",
+      "emergency_desc": "Para caídas críticas o contención de brechas de seguridad que exijan respuesta inmediata en <4h o fin de semana.",
       "warning_title": "Condición Obligatoria de Admisión y Triaje Previo",
       "warning_desc": "Esta modalidad no garantiza aceptación automática. Toda solicitud requiere un estudio previo de viabilidad técnica y disponibilidad operativa. Nos reservamos el derecho de rechazar peticiones que no encajen con nuestros estándares de excelencia o capacidad de servicio.",
       "cta": "Consultar viabilidad",
