@@ -14,8 +14,6 @@ export default {
         brand: {
           pistachio: '#E0F9B5',
           'pistachio-muted': '#E0F9B526',
-          lime: '#CCF586',
-          electric: '#CCF586',
           charcoal: '#111111',
           'charcoal-deep': '#0A0A0A',
           slate: '#2A2A2A',
@@ -28,6 +26,8 @@ export default {
       },
       fontFamily: {
         display: ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
         body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         code: ['"JetBrains Mono"', 'monospace'],
       },
@@ -36,7 +36,6 @@ export default {
       },
       boxShadow: {
         'glow-pistachio': '0 0 25px rgba(224, 249, 181, 0.15)',
-        'glow-electric': '0 0 30px rgba(204, 245, 134, 0.20)',
         'card-subtle': '0 4px 20px rgba(0, 0, 0, 0.35)',
       },
       animation: {

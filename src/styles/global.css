@@ -45,7 +45,7 @@
 
   /* Universal Accessibility Focus Visible */
   :focus-visible {
-    outline: 2px solid #CCF586;
+    outline: 2px solid #E0F9B5;
     outline-offset: 3px;
     border-radius: 4px;
   }

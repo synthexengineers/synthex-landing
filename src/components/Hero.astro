@@ -8,13 +8,15 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
+const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
+
 // Separar las palabras y caracteres para animación tipográfica de precisión sin romper palabras en saltos de línea
 const prefixText =
   lang === "es"
-    ? "El estándar de excelencia en"
-    : "The standard of excellence in";
+    ? "Ingeniería de software y ciberseguridad con"
+    : "Software engineering and cybersecurity with";
 const highlightText =
-  lang === "es" ? "software crítico." : "critical software.";
+  lang === "es" ? "total transparencia." : "total transparency.";
 
 const prefixWords = prefixText.split(" ");
 const highlightWords = highlightText.split(" ");
@@ -22,7 +24,7 @@ const highlightWords = highlightText.split(" ");
 
 <section
   id="hero"
-  class="relative min-h-[100dvh] flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-24 overflow-hidden"
+  class="relative flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-28 pb-12 sm:pt-36 sm:pb-16"
 >
   <!-- Ambient Glow en Verde Lima 5% -->
   <div
@@ -81,21 +83,21 @@ const highlightWords = highlightText.split(" ");
         <path
           id="hero-wavy-path"
           d="M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9"
-          stroke="#CCF586"
+          stroke="#E0F9B5"
           stroke-width="3"
           stroke-linecap="round"
           style="stroke-dasharray: 450; stroke-dashoffset: 450; opacity: 0;"></path>
       </svg>
 
-      <!-- Marca de Agua Oficial Synthex (Grande, detrás con z-[1], más abajo a la derecha, sin brillo) -->
+      <!-- Marca de Agua Oficial Synthex (Ajustada dentro de márgenes seguros para evitar recortes) -->
       <img
         id="hero-brand-watermark"
         src="/brand/synthex-icon-squircle-pistachio.svg"
         alt="Synthex"
-        class="absolute -right-12 -bottom-16 sm:-right-20 sm:-bottom-24 md:-right-32 md:-bottom-32 lg:-right-40 lg:-bottom-36 w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 pointer-events-none transform rotate-12 select-none z-[1]"
+        class="absolute -right-4 -bottom-10 sm:-right-8 sm:-bottom-14 md:-right-10 md:-bottom-16 w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 pointer-events-none transform rotate-12 select-none z-[1]"
         style="opacity: 0;"
-        width="384"
-        height="384"
+        width="320"
+        height="320"
         aria-hidden="true"
       />
     </span>
@@ -105,61 +107,64 @@ const highlightWords = highlightText.split(" ");
   <p
     id="hero-subtitle"
     data-i18n="hero.subtitle"
-    class="hero-rest font-sans text-base sm:text-lg md:text-xl text-zinc-400 max-w-3xl leading-[1.7] mb-10 text-balance opacity-0 transform translate-y-4"
+    class="hero-rest font-sans text-base sm:text-lg md:text-xl text-muted max-w-3xl leading-[1.7] mb-10 text-balance opacity-0 transform translate-y-4"
   >
     {t.hero.subtitle}
   </p>
 
-  <!-- Botones de Acción Centrados -->
+  <!-- Botones de Acción Centrados con Primitivas SRT -->
   <div
     id="hero-actions"
     class="hero-rest flex flex-wrap items-center justify-center gap-4 mb-14 md:mb-16 opacity-0 transform translate-y-4"
   >
     <a
-      href="#contacto"
-      class="flex items-center gap-2 bg-brand-pistachio hover:bg-brand-electric text-brand-charcoal font-display font-bold text-sm px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:scale-105 active:scale-95 shadow-glow-pistachio"
+      href={servicesUrl}
+      class="inline-flex items-center gap-2 bg-pistachio hover:bg-snow text-charcoal font-display font-bold text-sm px-6 py-3 rounded-full transition-all duration-200 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
     >
-      <span data-i18n="hero.cta_contact">{t.hero.cta_contact}</span>
-      <span class="text-xs">↓</span>
+      <span data-i18n="hero.cta_services">{t.hero.cta_services}</span>
+      <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
     </a>
     <a
-      href="#manifiesto"
-      data-i18n="hero.cta_explore"
-      class="px-6 py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-white font-display font-medium text-sm border border-white/10 hover:border-brand-electric/40 transition-all duration-300"
+      href="#como-trabajamos"
+      data-i18n="hero.cta_how_we_work"
+      class="inline-flex items-center gap-2 bg-transparent hover:bg-pistachio/10 text-pistachio border border-pistachio/70 hover:border-pistachio font-display font-medium text-sm px-6 py-3 rounded-full transition-all duration-200 cursor-pointer"
     >
-      {t.hero.cta_explore}
+      {t.hero.cta_how_we_work}
+      <span class="text-xs">↓</span>
     </a>
   </div>
 
-  <!-- Los 3 Compromisos de Arquitectura Técnica (Textos Originales Intactos) -->
+  <!-- Los 3 Compromisos de Transparencia e Ingeniería SRT -->
   <div
     id="hero-commitments"
     class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full text-left"
   >
-    <!-- Compromiso 1: Latencia -->
+    <!-- Compromiso 1: Transparencia Absoluta -->
     <div
-      class="hero-commitment-card p-5 rounded-2xl bg-slateSurface/80 border border-brand-slate hover:border-brand-electric/40 transition-colors duration-300 group"
+      class="hero-commitment-card p-5 rounded-2xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-colors duration-300 group"
     >
-      <div class="font-mono text-sm text-brand-electric font-bold mb-2">1.</div>
+      <div class="font-mono text-sm text-pistachio font-bold mb-2">1.</div>
       <h2
-        data-i18n="hero.commitments.latency_title"
+        data-i18n="hero.commitments.transparency_title"
         class="font-display font-bold text-base md:text-lg text-white mb-1.5"
       >
-        {t.hero.commitments.latency_title}
+        {t.hero.commitments.transparency_title}
       </h2>
       <p
-        data-i18n="hero.commitments.latency_desc"
-        class="text-xs text-zinc-400 leading-relaxed font-body"
+        data-i18n="hero.commitments.transparency_desc"
+        class="text-sm text-muted leading-relaxed font-sans"
       >
-        {t.hero.commitments.latency_desc}
+        {t.hero.commitments.transparency_desc}
       </p>
     </div>
 
-    <!-- Compromiso 2: Soberanía -->
+    <!-- Compromiso 2: Propiedad Total -->
     <div
-      class="hero-commitment-card p-5 rounded-2xl bg-slateSurface/80 border border-brand-slate hover:border-brand-electric/40 transition-colors duration-300 group"
+      class="hero-commitment-card p-5 rounded-2xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-colors duration-300 group"
     >
-      <div class="font-mono text-sm text-brand-pistachio font-bold mb-2">2.</div>
+      <div class="font-mono text-sm text-pistachio font-bold mb-2">2.</div>
       <h2
         data-i18n="hero.commitments.sovereignty_title"
         class="font-display font-bold text-base md:text-lg text-white mb-1.5"
@@ -168,28 +173,28 @@ const highlightWords = highlightText.split(" ");
       </h2>
       <p
         data-i18n="hero.commitments.sovereignty_desc"
-        class="text-xs text-zinc-400 leading-relaxed font-body"
+        class="text-sm text-muted leading-relaxed font-sans"
       >
         {t.hero.commitments.sovereignty_desc}
       </p>
     </div>
 
-    <!-- Compromiso 3: Ergonomía -->
+    <!-- Compromiso 3: Trato Directo con Ingenieros -->
     <div
-      class="hero-commitment-card p-5 rounded-2xl bg-slateSurface/80 border border-brand-slate hover:border-brand-electric/40 transition-colors duration-300 group"
+      class="hero-commitment-card p-5 rounded-2xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-colors duration-300 group"
     >
-      <div class="font-mono text-sm text-brand-snow font-bold mb-2">3.</div>
+      <div class="font-mono text-sm text-pistachio font-bold mb-2">3.</div>
       <h2
-        data-i18n="hero.commitments.ergonomics_title"
+        data-i18n="hero.commitments.direct_title"
         class="font-display font-bold text-base md:text-lg text-white mb-1.5"
       >
-        {t.hero.commitments.ergonomics_title}
+        {t.hero.commitments.direct_title}
       </h2>
       <p
-        data-i18n="hero.commitments.ergonomics_desc"
-        class="text-xs text-zinc-400 leading-relaxed font-body"
+        data-i18n="hero.commitments.direct_desc"
+        class="text-sm text-muted leading-relaxed font-sans"
       >
-        {t.hero.commitments.ergonomics_desc}
+        {t.hero.commitments.direct_desc}
       </p>
     </div>
   </div>
@@ -323,10 +328,10 @@ const highlightWords = highlightText.split(" ");
     const lang = e.detail?.lang || "es";
     const prefixText =
       lang === "es"
-        ? "El estándar de excelencia en"
-        : "The standard of excellence in";
+        ? "Ingeniería de software y ciberseguridad con"
+        : "Software engineering and cybersecurity with";
     const highlightText =
-      lang === "es" ? "software crítico." : "critical software.";
+      lang === "es" ? "total transparencia." : "total transparency.";
 
     const prefixEl = document.getElementById("hero-headline-prefix");
     const highlightEl = document.getElementById("hero-headline-highlight");
