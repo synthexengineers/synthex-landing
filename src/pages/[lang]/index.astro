@@ -4,8 +4,10 @@ import Preloader from '../../components/Preloader.astro';
 import Navbar from '../../components/Navbar.astro';
 import CommandPalette from '../../components/CommandPalette.astro';
 import Hero from '../../components/Hero.astro';
+import ClientTrust from '../../components/ClientTrust.astro';
+import HomeSolutions from '../../components/HomeSolutions.astro';
+import HowWeWork from '../../components/HowWeWork.astro';
 import Bento from '../../components/Bento.astro';
-import Manifesto from '../../components/Manifesto.astro';
 import Footer from '../../components/Footer.astro';
 import { type Language } from '../../i18n/ui';
 
@@ -32,8 +34,10 @@ const { lang } = Astro.params as { lang: Language };
   <!-- Contenido Principal Semántico Accesible -->
   <main id="main-content" class="relative">
     <Hero lang={lang} />
+    <ClientTrust lang={lang} />
+    <HomeSolutions lang={lang} />
+    <HowWeWork lang={lang} />
     <Bento lang={lang} />
-    <Manifesto lang={lang} />
   </main>
 
   <!-- Pie de Página Institucional y Terminal de Contacto (100vh) -->

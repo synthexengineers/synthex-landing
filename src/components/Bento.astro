@@ -13,10 +13,10 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="estudio" class="py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
+<section id="estudio" class="pt-20 md:pt-28 pb-40 sm:pb-48 md:pb-56 px-4 md:px-8 max-w-6xl mx-auto">
   <!-- Cabecera de Sección -->
   <div class="text-center max-w-2xl mx-auto mb-16">
-    <span class="text-xs md:text-sm font-code font-semibold tracking-wider text-brand-pistachio mb-3 inline-block" data-i18n="bento.section_kicker">
+    <span class="text-sm font-mono font-semibold tracking-wider text-brand-pistachio mb-3 inline-block" data-i18n="bento.section_kicker">
       {t.bento.section_kicker}
     </span>
     <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-4" data-i18n="bento.section_title">
@@ -43,21 +43,3 @@ const t = useTranslations(lang);
   </div>
 </section>
 
-<script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  function refreshBento() {
-    ScrollTrigger.refresh();
-  }
-
-  if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {
-    refreshBento();
-  } else {
-    window.addEventListener('synthex:page-ready', refreshBento, { once: true });
-  }
-
-  document.addEventListener('astro:page-load', refreshBento);
-</script>

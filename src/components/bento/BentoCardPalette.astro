@@ -159,7 +159,8 @@ const t = useTranslations(lang);
         const color = btn.getAttribute("data-copy-swatch");
         if (color && toast) {
           await navigator.clipboard.writeText(color);
-          if (toastMsg) toastMsg.textContent = `${color} copiado`;
+          const isEn = document.documentElement.lang === 'en';
+          if (toastMsg) toastMsg.textContent = `${color} ${isEn ? 'copied' : 'copiado'}`;
           toast.classList.remove("hidden");
           toast.classList.add("flex");
           setTimeout(() => {
