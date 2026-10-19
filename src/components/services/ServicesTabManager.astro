@@ -1,5 +1,5 @@
 ---
-import { type Language } from '../../i18n/ui';
+import { useTranslations, type Language } from '../../i18n/ui';
 import FixedProjectsGrid from './FixedProjectsGrid.astro';
 import FlexPacksSelector from './FlexPacksSelector.astro';
 import RetainersCard from './RetainersCard.astro';
@@ -12,42 +12,65 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-36 sm:pb-44 md:pb-52">
   <!-- Contenedor de Paneles de Servicios con Transición GSAP Fluida y Altura Estable (Cero Saltos) -->
   <div id="services-panels-container" class="relative">
-    <!-- Panel 1: Auditorías y Pentesting (Activo por defecto) -->
+    <!-- Panel 1: Ingeniería & Desarrollo de Software (Activo por defecto) -->
     <div
-      id="panel-fixed"
+      id="panel-engineering"
       role="tabpanel"
-      aria-labelledby="tab-btn-fixed"
-      class="service-tab-panel"
+      aria-labelledby="tab-btn-engineering"
+      class="service-tab-panel space-y-12 sm:space-y-16"
     >
-      <FixedProjectsGrid lang={lang} />
-    </div>
+      <span id="panel-packs" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
+      <span id="panel-turnkey" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
 
-    <!-- Panel 2: Bolsas de Horas (Flex Packs) -->
-    <div
-      id="panel-packs"
-      role="tabpanel"
-      aria-labelledby="tab-btn-packs"
-      class="service-tab-panel hidden opacity-0"
-    >
+      <!-- Bloque de Proyectos a Medida y Modernización -->
+      <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-slateSurface/60 border border-slateBorder flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+        <div class="space-y-2 text-left">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-pistachio"></span>
+            <h3 class="text-lg sm:text-xl font-display font-bold text-white" data-i18n="services.packs.turnkey_title">
+              {t.services.packs.turnkey_title}
+            </h3>
+          </div>
+          <p class="text-sm sm:text-base text-muted font-sans leading-relaxed max-w-xl" data-i18n="services.packs.turnkey_desc">
+            {t.services.packs.turnkey_desc}
+          </p>
+        </div>
+        <button
+          type="button"
+          data-service-cta="Proyecto a Medida / Modernización"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm transition-all duration-200 shrink-0 whitespace-nowrap cursor-pointer"
+        >
+          <span data-i18n="services.packs.turnkey_cta">{t.services.packs.turnkey_cta}</span>
+          <svg class="w-4 h-4 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bolsas de Horas Flex Packs -->
       <FlexPacksSelector lang={lang} />
     </div>
 
-    <!-- Panel 3: Retainers DevSecOps -->
+    <!-- Panel 2: Ciberseguridad & Auditorías -->
     <div
-      id="panel-retainers"
+      id="panel-cybersecurity"
       role="tabpanel"
-      aria-labelledby="tab-btn-retainers"
-      class="service-tab-panel hidden opacity-0"
+      aria-labelledby="tab-btn-cybersecurity"
+      class="service-tab-panel hidden opacity-0 space-y-16 sm:space-y-20"
     >
+      <span id="panel-fixed" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
+      <span id="panel-retainers" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
+      <FixedProjectsGrid lang={lang} />
       <RetainersCard lang={lang} />
     </div>
 
-    <!-- Panel 4: Soporte Bajo Demanda -->
+    <!-- Panel 3: Soporte Bajo Demanda -->
     <div
       id="panel-on-demand"
       role="tabpanel"
@@ -79,18 +102,19 @@ const { lang } = Astro.props;
     let activeTab = document.querySelector<HTMLButtonElement>('.service-tab-btn[aria-selected="true"]') || tabButtons[0];
     let isTransitioning = false;
 
-    // Posicionamiento exacto de la pastilla indicadora
+    // Posicionamiento exacto de la pastilla indicadora con visibilidad garantizada
     function updatePillPosition(target: HTMLButtonElement, immediate = false) {
       if (!pill || !nav) return;
       const left = target.offsetLeft;
       const width = target.offsetWidth;
 
       if (immediate) {
-        gsap.set(pill, { x: left, width: width });
+        gsap.set(pill, { x: left, width: width, opacity: 1 });
       } else {
         gsap.to(pill, {
           x: left,
           width: width,
+          opacity: 1,
           duration: 0.35,
           ease: 'power2.out',
         });
@@ -125,81 +149,144 @@ const { lang } = Astro.props;
       }, 60);
     });
 
-    // Cambio interactivo de pestaña con transición suave de altura (CERO SALTOS DE SCROLL)
+    // Activación programática o interactiva de pestañas con transición suave de altura
+    function activateTab(btn: HTMLButtonElement, immediate = false, scrollAnchorId?: string) {
+      if (btn === activeTab && !scrollAnchorId) return;
+
+      const targetPanelId = `panel-${btn.dataset.targetPanel?.replace('_', '-')}`;
+      const targetPanel = document.getElementById(targetPanelId);
+      const currentPanelId = `panel-${activeTab.dataset.targetPanel?.replace('_', '-')}`;
+      const currentPanel = document.getElementById(currentPanelId);
+
+      if (!targetPanel || !currentPanel) return;
+
+      // Actualizar estados visuales de los botones de pestaña
+      tabButtons.forEach((b) => {
+        b.setAttribute('aria-selected', 'false');
+        b.classList.remove('text-brand-charcoal');
+        b.classList.add('text-white/70');
+      });
+
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.remove('text-white/70');
+      btn.classList.add('text-brand-charcoal');
+      activeTab = btn;
+
+      updatePillPosition(btn, immediate);
+
+      // Desplazamiento al ancla interior si se especificó
+      function scrollToAnchor() {
+        if (!scrollAnchorId) return;
+        const targetAnchor = document.getElementById(scrollAnchorId);
+        if (targetAnchor) {
+          const lenis = (window as any).__lenis;
+          if (lenis) {
+            lenis.scrollTo(targetAnchor, { offset: -90 });
+          } else {
+            targetAnchor.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      }
+
+      if (immediate) {
+        currentPanel.classList.add('hidden');
+        gsap.set(currentPanel, { opacity: 0, y: -6 });
+        targetPanel.classList.remove('hidden');
+        gsap.set(targetPanel, { opacity: 1, y: 0 });
+        if (scrollAnchorId) {
+          setTimeout(scrollToAnchor, 60);
+        }
+        return;
+      }
+
+      isTransitioning = true;
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+      const panelContainer = container;
+      if (!panelContainer) return;
+
+      // Bloquear altura del contenedor para evitar colapso y saltos de scroll
+      const initialHeight = panelContainer.offsetHeight;
+      panelContainer.style.minHeight = `${initialHeight}px`;
+
+      gsap.killTweensOf([currentPanel, targetPanel, panelContainer]);
+
+      // Desvanecer panel saliente
+      gsap.to(currentPanel, {
+        opacity: 0,
+        y: -6,
+        duration: 0.15,
+        ease: 'power1.in',
+        onComplete: () => {
+          currentPanel.classList.add('hidden');
+          targetPanel.classList.remove('hidden');
+
+          gsap.set(targetPanel, { opacity: 0, y: 8 });
+          const targetHeight = targetPanel.offsetHeight;
+
+          gsap.to(panelContainer, {
+            minHeight: targetHeight,
+            duration: 0.3,
+            ease: 'power2.out',
+            onComplete: () => {
+              panelContainer.style.minHeight = '';
+              isTransitioning = false;
+              scrollToAnchor();
+            },
+          });
+
+          gsap.to(targetPanel, {
+            opacity: 1,
+            y: 0,
+            duration: 0.3,
+            ease: 'power2.out',
+          });
+        },
+      });
+    }
+
     tabButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         if (btn === activeTab || isTransitioning) return;
-
-        const targetPanelId = `panel-${btn.dataset.targetPanel?.replace('_', '-')}`;
-        const targetPanel = document.getElementById(targetPanelId);
-        const currentPanelId = `panel-${activeTab.dataset.targetPanel?.replace('_', '-')}`;
-        const currentPanel = document.getElementById(currentPanelId);
-
-        if (!targetPanel || !currentPanel) return;
-
-        isTransitioning = true;
-
-        // Actualizar estados visuales de los botones de pestaña
-        tabButtons.forEach((b) => {
-          b.setAttribute('aria-selected', 'false');
-          b.classList.remove('text-brand-charcoal');
-          b.classList.add('text-white/70');
-        });
-
-        btn.setAttribute('aria-selected', 'true');
-        btn.classList.remove('text-white/70');
-        btn.classList.add('text-brand-charcoal');
-        activeTab = btn;
-
-        // Deslizar pastilla indicadora
-        updatePillPosition(btn);
-
-        // Auto-centrado suave en móvil si la pestaña desborda el campo visible
-        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-
-        // Bloquear altura del contenedor para evitar colapso y saltos de scroll
-        const initialHeight = container.offsetHeight;
-        container.style.minHeight = `${initialHeight}px`;
-
-        gsap.killTweensOf([currentPanel, targetPanel, container]);
-
-        // Desvanecer panel saliente
-        gsap.to(currentPanel, {
-          opacity: 0,
-          y: -6,
-          duration: 0.15,
-          ease: 'power1.in',
-          onComplete: () => {
-            currentPanel.classList.add('hidden');
-            targetPanel.classList.remove('hidden');
-
-            // Posicionar panel entrante antes de visibilizar
-            gsap.set(targetPanel, { opacity: 0, y: 8 });
-
-            // Medir la altura real del panel entrante
-            const targetHeight = targetPanel.offsetHeight;
-
-            // Transición simultánea de altura suave del contenedor y fade-in
-            gsap.to(container, {
-              minHeight: targetHeight,
-              duration: 0.3,
-              ease: 'power2.out',
-              onComplete: () => {
-                container.style.minHeight = '';
-                isTransitioning = false;
-              },
-            });
-
-            gsap.to(targetPanel, {
-              opacity: 1,
-              y: 0,
-              duration: 0.3,
-              ease: 'power2.out',
-            });
-          },
-        });
+        activateTab(btn, false);
       });
     });
+
+    // Enrutamiento reactivo por Hash (#panel-fixed, #panel-retainers, #panel-packs, #panel-on-demand)
+    function handleHashRoute(immediate = false) {
+      const hash = window.location.hash.toLowerCase().replace('#', '');
+      if (!hash) return;
+
+      if (hash === 'panel-fixed' || hash === 'fixed' || hash === 'panel-cybersecurity' || hash === 'cybersecurity') {
+        const btn = document.getElementById('tab-btn-cybersecurity') as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, 'panel-fixed');
+      } else if (hash === 'panel-retainers' || hash === 'retainers') {
+        const btn = document.getElementById('tab-btn-cybersecurity') as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, 'panel-retainers');
+      } else if (hash === 'panel-on-demand' || hash === 'on-demand' || hash === 'on_demand') {
+        const btn = document.getElementById('tab-btn-on-demand') as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, 'panel-on-demand');
+      } else if (hash === 'panel-turnkey' || hash === 'turnkey') {
+        const btn = document.getElementById('tab-btn-engineering') as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, 'panel-turnkey');
+      } else if (hash === 'panel-packs' || hash === 'packs' || hash === 'panel-engineering' || hash === 'engineering') {
+        const btn = document.getElementById('tab-btn-engineering') as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, 'panel-packs');
+      } else if (hash === 'panel-faq' || hash === 'faq') {
+        const targetAnchor = document.getElementById('panel-faq');
+        if (targetAnchor) {
+          const lenis = (window as any).__lenis;
+          if (lenis) {
+            lenis.scrollTo(targetAnchor, { offset: -90 });
+          } else {
+            targetAnchor.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      }
+    }
+
+    handleHashRoute(true);
+    window.addEventListener('hashchange', () => handleHashRoute(false));
 
     // Reajustar la pastilla si cambia el tamaño de ventana
     window.addEventListener('resize', () => {

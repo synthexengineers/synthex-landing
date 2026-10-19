@@ -7,15 +7,38 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const titlePrefix = t.services.hero.title_prefix || (lang === 'es' ? 'Servicios de ingeniería y seguridad' : 'Engineering and security services');
+const titleHighlight = t.services.hero.title_highlight || (lang === 'es' ? 'sin opacidad comercial.' : 'without commercial opacity.');
 ---
 
 <section class="relative pt-32 pb-12 sm:pt-40 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
-  <!-- Titular Monumental con Outfit -->
+  <!-- Titular Monumental con Subrayado Ondulado Trazado GSAP (Outfit) -->
   <h1
-    class="text-3xl sm:text-5xl md:text-6xl font-display font-black text-white tracking-tight leading-[1.1] mb-6 max-w-4xl mx-auto"
-    data-i18n="services.hero.title"
+    class="text-3xl sm:text-5xl md:text-6xl font-display font-black text-white tracking-tight leading-[1.15] mb-6 max-w-4xl mx-auto select-none"
   >
-    {t.services.hero.title}
+    <span class="inline relative z-10" data-i18n="services.hero.title_prefix">{titlePrefix}</span>{" "}
+    <span class="services-hero-highlight inline-block relative text-brand-pistachio">
+      <span class="relative z-10" data-i18n="services.hero.title_highlight">{titleHighlight}</span>
+      <svg
+        id="services-wavy-underline"
+        class="absolute left-0 -bottom-2 sm:-bottom-3 w-full h-3 sm:h-4 overflow-visible pointer-events-none z-10"
+        style="opacity: 0; visibility: hidden;"
+        viewBox="0 0 300 16"
+        preserveAspectRatio="none"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          id="services-wavy-path"
+          d="M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9"
+          stroke="#E0F9B5"
+          stroke-width="3"
+          stroke-linecap="round"
+          style="stroke-dasharray: 450; stroke-dashoffset: 450; opacity: 0;"
+        ></path>
+      </svg>
+    </span>
   </h1>
 
   <!-- Subtítulo Ergonómico -->
@@ -42,49 +65,36 @@ const t = useTranslations(lang);
         <div
           id="tab-pill-indicator"
           class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-brand-pistachio shadow-sm pointer-events-none transition-none"
-          style="width: 0px; transform: translateX(0px);"
+          style="opacity: 0; width: 0px; transform: translateX(0px);"
         ></div>
 
-        <!-- Pestaña 1: Auditorías y Pentesting -->
+        <!-- Pestaña 1: Ingeniería y Desarrollo de Software -->
         <button
           type="button"
           role="tab"
-          id="tab-btn-fixed"
-          aria-controls="panel-fixed"
+          id="tab-btn-engineering"
+          aria-controls="panel-engineering"
           aria-selected="true"
-          data-target-panel="fixed"
-          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-brand-charcoal whitespace-nowrap shrink-0"
+          data-target-panel="engineering"
+          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-brand-charcoal whitespace-nowrap shrink-0"
         >
-          <span data-i18n="services.nav_tabs.fixed">{t.services.nav_tabs.fixed}</span>
+          <span data-i18n="services.nav_tabs.engineering">{t.services.nav_tabs.engineering}</span>
         </button>
 
-        <!-- Pestaña 2: Bolsas de Horas -->
+        <!-- Pestaña 2: Ciberseguridad & Auditorías -->
         <button
           type="button"
           role="tab"
-          id="tab-btn-packs"
-          aria-controls="panel-packs"
+          id="tab-btn-cybersecurity"
+          aria-controls="panel-cybersecurity"
           aria-selected="false"
-          data-target-panel="packs"
-          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
+          data-target-panel="cybersecurity"
+          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
         >
-          <span data-i18n="services.nav_tabs.packs">{t.services.nav_tabs.packs}</span>
+          <span data-i18n="services.nav_tabs.cybersecurity">{t.services.nav_tabs.cybersecurity}</span>
         </button>
 
-        <!-- Pestaña 3: Retainers DevSecOps -->
-        <button
-          type="button"
-          role="tab"
-          id="tab-btn-retainers"
-          aria-controls="panel-retainers"
-          aria-selected="false"
-          data-target-panel="retainers"
-          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
-        >
-          <span data-i18n="services.nav_tabs.retainers">{t.services.nav_tabs.retainers}</span>
-        </button>
-
-        <!-- Pestaña 4: Soporte Bajo Demanda -->
+        <!-- Pestaña 3: Soporte Bajo Demanda -->
         <button
           type="button"
           role="tab"
@@ -92,7 +102,7 @@ const t = useTranslations(lang);
           aria-controls="panel-on-demand"
           aria-selected="false"
           data-target-panel="on_demand"
-          class="service-tab-btn relative z-10 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
+          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
         >
           <span data-i18n="services.nav_tabs.on_demand">{t.services.nav_tabs.on_demand}</span>
         </button>
@@ -100,3 +110,43 @@ const t = useTranslations(lang);
     </div>
   </div>
 </section>
+
+<script>
+  import gsap from 'gsap';
+
+  function initServicesWavyUnderline() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const underlineSvg = document.getElementById('services-wavy-underline');
+    const underlinePath = document.getElementById('services-wavy-path') as SVGPathElement | null;
+
+    if (!underlineSvg || !underlinePath) return;
+
+    if (prefersReducedMotion) {
+      gsap.set(underlineSvg, { opacity: 1, visibility: 'visible' });
+      gsap.set(underlinePath, { strokeDashoffset: 0, opacity: 1 });
+      return;
+    }
+
+    const pathLength = Math.ceil(underlinePath.getTotalLength()) + 20;
+    gsap.set(underlinePath, {
+      strokeDasharray: pathLength,
+      strokeDashoffset: pathLength,
+      opacity: 1,
+    });
+
+    gsap.timeline({ delay: 0.15 })
+      .set(underlineSvg, { visibility: 'visible' })
+      .to(underlineSvg, {
+        opacity: 1,
+        duration: 0.05,
+      })
+      .to(underlinePath, {
+        strokeDashoffset: 0,
+        duration: 0.65,
+        ease: 'power2.inOut',
+      });
+  }
+
+  initServicesWavyUnderline();
+  document.addEventListener('astro:page-load', initServicesWavyUnderline);
+</script>

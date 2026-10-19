@@ -94,14 +94,10 @@ const servicesJsonLd = {
   lang={lang}
   title={t.services.meta.title}
   description={t.services.meta.description}
+  canonicalPath={currentPath}
 >
   <!-- Inyección de Schema.org específico para servicios -->
   <script type="application/ld+json" set:html={JSON.stringify(servicesJsonLd)} slot="head" />
-
-  <!-- Metadatos de Enrutamiento Hreflang Cruzado -->
-  <link rel="alternate" hreflang="es" href={`${baseUrl}/es/servicios/`} slot="head" />
-  <link rel="alternate" hreflang="en" href={`${baseUrl}/en/services/`} slot="head" />
-  <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/servicios/`} slot="head" />
 
   <!-- Preloader Vectorial Oficial (reproducido si no existe sesión) -->
   <Preloader />

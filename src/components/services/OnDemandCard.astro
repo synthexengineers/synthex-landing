@@ -12,8 +12,8 @@ const t = useTranslations(lang);
 
 <div class="space-y-10 sm:space-y-12">
   <!-- Cabecera de la Modalidad (Sentence Case, sin uppercase) -->
-  <div class="text-center max-w-3xl mx-auto space-y-3">
-    <span class="text-xs font-mono font-semibold tracking-wider text-brand-pistachio" data-i18n="services.on_demand.section_kicker">
+  <div class="relative z-30 text-center max-w-3xl mx-auto space-y-3">
+    <span class="text-sm font-mono font-semibold tracking-wider text-brand-pistachio" data-i18n="services.on_demand.section_kicker">
       {t.services.on_demand.section_kicker}
     </span>
     <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight" data-i18n="services.on_demand.section_title">
@@ -34,7 +34,7 @@ const t = useTranslations(lang);
       </div>
       <div class="space-y-2 flex-1">
         <div class="flex items-center gap-2">
-          <h3 class="text-sm sm:text-base font-display font-bold text-amber-200" data-i18n="services.on_demand.warning_title">
+          <h3 class="text-base sm:text-lg font-display font-bold text-amber-200" data-i18n="services.on_demand.warning_title">
             {t.services.on_demand.warning_title}
           </h3>
           <InfoBubble
@@ -45,26 +45,26 @@ const t = useTranslations(lang);
             align="right"
           />
         </div>
-        <p class="text-xs sm:text-sm text-amber-100/80 font-body leading-relaxed" data-i18n="services.on_demand.warning_desc">
+        <p class="text-base text-amber-100/90 font-body leading-relaxed" data-i18n="services.on_demand.warning_desc">
           {t.services.on_demand.warning_desc}
         </p>
       </div>
     </div>
 
     <!-- Comparativa de Tarifas: Estándar vs Urgencia -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
       <!-- Tarifa Estándar -->
-      <div class="p-6 rounded-3xl bg-brand-slate-dark/70 border border-white/10 frosted-card space-y-3 relative z-10 hover:z-30 focus-within:z-30">
-        <span class="text-xs font-mono font-medium text-white/60 tracking-wide" data-i18n="services.on_demand.standard_title">
+      <div class="p-8 rounded-3xl bg-brand-slate-dark/70 border border-white/10 frosted-card space-y-4 relative z-10 hover:z-30 focus-within:z-30">
+        <span class="text-base font-mono font-medium text-white/70 tracking-wide" data-i18n="services.on_demand.standard_title">
           {t.services.on_demand.standard_title}
         </span>
         <div class="flex items-baseline gap-2">
-          <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight" data-i18n="services.on_demand.standard_rate">
+          <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap" data-i18n="services.on_demand.standard_rate">
             {t.services.on_demand.standard_rate}
           </span>
-          <span class="text-xs font-mono text-white/50">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
+          <span class="text-sm font-mono text-white/50">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
         </div>
-        <p class="text-xs text-white/60 font-body leading-relaxed">
+        <p class="text-base text-white/70 font-body leading-relaxed">
           {lang === 'es'
             ? 'Facturación a mes vencido por minutos exactos trabajados. Requiere validación previa del alcance.'
             : 'Invoiced in arrears for exact minutes worked. Requires prior scope validation.'}
@@ -72,17 +72,17 @@ const t = useTranslations(lang);
       </div>
 
       <!-- Tarifa de Urgencia -->
-      <div class="p-6 rounded-3xl bg-brand-slate-dark/70 border border-white/10 frosted-card space-y-3 relative z-10 hover:z-30 focus-within:z-30">
-        <span class="text-xs font-mono font-medium text-amber-400 tracking-wide" data-i18n="services.on_demand.emergency_title">
+      <div class="p-8 rounded-3xl bg-brand-slate-dark/70 border border-white/10 frosted-card space-y-4 relative z-10 hover:z-30 focus-within:z-30">
+        <span class="text-base font-mono font-medium text-amber-400 tracking-wide" data-i18n="services.on_demand.emergency_title">
           {t.services.on_demand.emergency_title}
         </span>
         <div class="flex items-baseline gap-2">
-          <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight" data-i18n="services.on_demand.emergency_rate">
+          <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap" data-i18n="services.on_demand.emergency_rate">
             {t.services.on_demand.emergency_rate}
           </span>
-          <span class="text-xs font-mono text-white/50">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
+          <span class="text-sm font-mono text-white/50">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
         </div>
-        <p class="text-xs text-white/60 font-body leading-relaxed">
+        <p class="text-base text-white/70 font-body leading-relaxed">
           {lang === 'es'
             ? 'Para caídas críticas o contención de brechas de seguridad que exijan respuesta inmediata en <4h o fin de semana.'
             : 'For critical outages or security breach containment requiring immediate response in <4h or weekends.'}
@@ -91,25 +91,25 @@ const t = useTranslations(lang);
     </div>
 
     <!-- Casos de Uso Reales para Soporte Bajo Demanda (Colapsable ABAJO con Animación Suave) -->
-    <details class="smooth-details group pt-2 text-left">
-      <summary class="flex items-center justify-between text-xs font-mono font-medium text-brand-pistachio hover:text-white cursor-pointer select-none py-2.5 px-4 rounded-2xl bg-white/[0.03] border border-white/5 transition-colors list-none">
+    <details class="smooth-details group pt-4 text-left">
+      <summary class="flex items-center justify-between text-base font-mono font-medium text-brand-pistachio hover:text-white cursor-pointer select-none py-3.5 px-6 rounded-2xl bg-white/[0.03] border border-white/5 transition-colors list-none">
         <span data-i18n="services.on_demand.use_cases_heading">{t.services.on_demand.use_cases_heading}</span>
-        <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform duration-300 ease-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="w-5 h-5 transform group-open:rotate-180 transition-transform duration-300 ease-out text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
         </svg>
       </summary>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6">
         {Object.entries(t.services.on_demand.use_cases).map(([key, val]) => {
           if (key.endsWith('_title')) {
             const descKey = key.replace('_title', '_desc');
             const descVal = t.services.on_demand.use_cases[descKey as keyof typeof t.services.on_demand.use_cases];
 
             return (
-              <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
-                <span class="block text-xs font-display font-bold text-white" data-i18n={`services.on_demand.use_cases.${key}`}>
+              <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2.5">
+                <h4 class="text-base sm:text-lg font-display font-bold text-white tracking-tight" data-i18n={`services.on_demand.use_cases.${key}`}>
                   {val}
-                </span>
-                <p class="text-xs text-white/60 font-body leading-relaxed" data-i18n={`services.on_demand.use_cases.${descKey}`}>
+                </h4>
+                <p class="text-base text-white/70 font-body leading-relaxed" data-i18n={`services.on_demand.use_cases.${descKey}`}>
                   {descVal}
                 </p>
               </div>
@@ -121,11 +121,11 @@ const t = useTranslations(lang);
     </details>
 
     <!-- Botón CTA de Consulta de Viabilidad -->
-    <div class="text-center pt-2">
+    <div class="text-center pt-4">
       <button
         type="button"
         data-service-cta="Soporte Bajo Demanda (Estudio de Viabilidad)"
-        class="inline-flex py-3.5 px-8 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-sm transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] items-center gap-2 cursor-pointer"
+        class="inline-flex py-4 px-8 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] items-center gap-2 cursor-pointer"
       >
         <span data-i18n="services.on_demand.cta">{t.services.on_demand.cta}</span>
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

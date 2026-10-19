@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   name: 'Synthex',
   /** Nombre corporativo e institucional (LinkedIn, entidades y registro) */
   corporateName: 'Synthex Engineers',
-  tagline: 'Estudio de ingeniería de software y sistemas deterministas',
-  description: 'Estudio de software y tecnología de alta precisión, sistemas deterministas y soberanía técnica.',
+  tagline: 'Ingeniería de software y ciberseguridad con total transparencia',
+  description: 'Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero.',
   url: 'https://synthex-engineers.netlify.app',
   domain: 'synthex-engineers.netlify.app',
   contactEmail: 'danielmarchenajimenez2002@gmail.com',
