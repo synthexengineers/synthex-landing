@@ -1,0 +1,112 @@
+---
+import { useTranslations, type Language } from "../i18n/ui";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section
+  id="confianza"
+  class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 sm:pt-6 sm:pb-20 text-center select-none"
+  aria-labelledby="client-trust-heading"
+>
+  <!-- Kicker Discreto -->
+  <p
+    id="client-trust-kicker"
+    data-i18n="client_trust.kicker"
+    class="text-sm font-mono font-semibold text-muted tracking-wide mb-3"
+  >
+    {t.client_trust.kicker}
+  </p>
+
+  <h2
+    id="client-trust-heading"
+    data-i18n="client_trust.title"
+    class="text-base sm:text-lg font-display font-medium text-white/80 mb-8"
+  >
+    {t.client_trust.title}
+  </h2>
+
+  <!-- Tarjeta Minimalista del Cliente SD-M GmbH -->
+  <div class="flex items-center justify-center">
+    <a
+      href="https://sd-kpi.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm cursor-pointer"
+      aria-label={`${t.client_trust.client_name} - ${t.client_trust.client_location}`}
+    >
+      <!-- Logotipo Oficial SD-M GmbH (Sin caja blanca gigante, integrado limpiamente con transparencia) -->
+      <picture>
+        <source srcset="/brand/sd-m-logo-dark.png" />
+        <img
+          src="/brand/sd-m-logo.png"
+          alt={t.client_trust.client_name}
+          class="h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+          width="120"
+          height="44"
+          loading="lazy"
+        />
+      </picture>
+
+      <div class="text-left border-l border-slateBorder/60 pl-4 sm:pl-5">
+        <span class="block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight">
+          {t.client_trust.client_name}
+        </span>
+        <span
+          data-i18n="client_trust.client_location"
+          class="block text-sm font-sans text-muted leading-tight mt-0.5"
+        >
+          {t.client_trust.client_location}
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initClientTrustAnimation() {
+    const section = document.getElementById('confianza');
+    if (!section || (section as any).__synthexAnimated) return;
+    (section as any).__synthexAnimated = true;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    gsap.from('#confianza > *', {
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      },
+      y: 24,
+      autoAlpha: 0,
+      duration: 0.8,
+      stagger: 0.12,
+      ease: 'power2.out',
+    });
+  }
+
+  function start() {
+    initClientTrustAnimation();
+    ScrollTrigger.refresh();
+  }
+
+  if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {
+    start();
+  } else {
+    window.addEventListener('synthex:page-ready', start, { once: true });
+  }
+
+  document.addEventListener('astro:page-load', start);
+</script>
