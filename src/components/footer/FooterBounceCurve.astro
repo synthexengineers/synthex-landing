@@ -1,38 +1,180 @@
 ---
-// FooterBounceCurve.astro - Curva superior elástica con rebote exagerado y textura de grano 35mm palpable
+// FooterBounceCurve.astro - Fondo oficial unificado en SVG con curva elástica deformable y textura de grano 35mm
+interface Props {
+  /**
+   * Altura que ocupará el SVG. Permite cualquier valor CSS válido (ej: '100%', '100vh', '850px').
+   * Por defecto '100%' para acoplarse con exactitud al alto del contenedor padre (el footer).
+   */
+  height?: string | number;
+  /**
+   * Clases CSS opcionales para el contenedor del SVG.
+   */
+  class?: string;
+  /**
+   * Selector o ID del elemento trigger para disparar el rebote con ScrollTrigger.
+   * Por defecto: 'contacto' (el ID oficial del footer).
+   */
+  triggerId?: string;
+  /**
+   * Amplitud vertical máxima de la deformación elástica en unidades de viewBox (por defecto: 160).
+   */
+  bounceAmplitude?: number;
+}
+
+const {
+  height = '100%',
+  class: className = '',
+  triggerId = 'contacto',
+  bounceAmplitude = 95,
+} = Astro.props;
+
+const containerHeight = typeof height === 'number' ? `${height}px` : height;
 ---
 
-<!-- Curva Superior de Rebote Elástico en Verde Pistacho (#E0F9B5) sobre el Fondo Oscuro -->
 <div
   id="footer-bounce-wrap"
-  class="absolute -top-24 sm:-top-32 md:-top-40 left-0 w-full h-24 sm:h-32 md:h-40 overflow-visible pointer-events-none z-20"
+  class:list={[
+    "absolute inset-x-0 top-0 pointer-events-none select-none overflow-visible z-10",
+    className,
+  ]}
+  style={{ height: containerHeight }}
+  aria-hidden="true"
+  data-trigger-id={triggerId}
+  data-amplitude={bounceAmplitude}
 >
   <svg
-    preserveAspectRatio="none"
-    id="footer-img"
-    class="w-full h-full block"
+    id="footer-bounce-svg"
+    class="w-full h-full block overflow-visible"
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 1440 320"
+    viewBox="0 0 1440 1000"
+    preserveAspectRatio="none"
   >
+    <defs>
+      <!-- Gradiente oficial Synthex: Pistacho (#E0F9B5) a Blanco Nieve (#F4FDE4) -->
+      <linearGradient id="footer-bounce-gradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E0F9B5" />
+        <stop offset="100%" stop-color="#F4FDE4" />
+      </linearGradient>
+
+      <!-- Filtro de Grano de Película 35mm integrado y recortado exactamente a la silueta del trazado -->
+      <filter
+        id="footer-bounce-grain"
+        x="-20%"
+        y="-40%"
+        width="140%"
+        height="180%"
+        color-interpolation-filters="sRGB"
+      >
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.75"
+          numOctaves="4"
+          stitchTiles="stitch"
+          result="noise"
+        />
+        <feColorMatrix
+          type="saturate"
+          values="0"
+          in="noise"
+          result="grayNoise"
+        />
+        <feComponentTransfer in="grayNoise" result="subtleNoise">
+          <feFuncR type="linear" slope="0.5" intercept="0.5" />
+          <feFuncG type="linear" slope="0.5" intercept="0.5" />
+          <feFuncB type="linear" slope="0.5" intercept="0.5" />
+        </feComponentTransfer>
+        <feBlend in="SourceGraphic" in2="subtleNoise" mode="multiply" result="blended" />
+        <feComposite in="blended" in2="SourceAlpha" operator="in" />
+      </filter>
+    </defs>
+
+    <!-- Trazado ÚNICO: Fondo Pistacho Deformable con Granulado 35mm Palpable -->
     <path
-      class="footer-svg"
       id="bouncy-path"
-      fill="#E0F9B5"
-      d="M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z"
+      class="footer-bounce-path"
+      fill="url(#footer-bounce-gradient)"
+      filter="url(#footer-bounce-grain)"
+      d="M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z"
     />
   </svg>
 </div>
 
-<!-- Efecto de Granulado de Película (35mm Film Grain) Notorio y Palpable sobre Fondos Pasteles -->
-<div
-  class="absolute -top-24 sm:-top-32 md:-top-40 inset-x-0 bottom-0 pointer-events-none overflow-hidden opacity-60 mix-blend-multiply select-none z-[25]"
-  aria-hidden="true"
->
-  <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-    <filter id="film-grain-footer">
-      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" />
-      <feColorMatrix type="saturate" values="0" />
-    </filter>
-    <rect width="100%" height="100%" filter="url(#film-grain-footer)" />
-  </svg>
-</div>
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initFooterBounce() {
+    const wrap = document.getElementById("footer-bounce-wrap");
+    const bouncyPath = document.getElementById("bouncy-path");
+    if (!wrap || !bouncyPath) return;
+
+    const triggerId = wrap.getAttribute("data-trigger-id") || "contacto";
+    const triggerEl = document.getElementById(triggerId) || wrap.parentElement;
+    if (!triggerEl) return;
+
+    // Evitar registros duplicados en recargas/navegación de Astro
+    if ((wrap as any).__synthexBounceActive) return;
+    (wrap as any).__synthexBounceActive = true;
+
+    const amp = parseInt(wrap.getAttribute("data-amplitude") || "160", 10);
+
+    // Rutas SVG idénticas en estructura de comandos para interpolación matemática de GSAP
+    // En viewBox 0 0 1440 1000:
+    const rest = "M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z";
+    const down = `M 0,0 Q 720,${amp} 1440,0 L 1440,1000 L 0,1000 Z`;
+    const up = `M 0,0 Q 720,-${amp} 1440,0 L 1440,1000 L 0,1000 Z`;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (!prefersReducedMotion) {
+      const triggerBounce = (direction: "down" | "up" = "down") => {
+        gsap.killTweensOf(bouncyPath);
+        const startPath = direction === "down" ? down : up;
+
+        gsap.fromTo(
+          bouncyPath,
+          { attr: { d: startPath } },
+          {
+            duration: 2.0,
+            attr: { d: rest },
+            ease: "elastic.out(1.2, 0.35)",
+            overwrite: "auto",
+          },
+        );
+      };
+
+      ScrollTrigger.create({
+        trigger: triggerEl,
+        start: "top 95%",
+        onEnter: () => triggerBounce("down"),
+        onEnterBack: () => triggerBounce("up"),
+      });
+    }
+  }
+
+  function startFooterBounce() {
+    initFooterBounce();
+    ScrollTrigger.refresh();
+  }
+
+  if (
+    (window as any).__synthexPageReady ||
+    sessionStorage.getItem("synthex_preloaded_session")
+  ) {
+    startFooterBounce();
+  } else {
+    window.addEventListener("synthex:page-ready", startFooterBounce, {
+      once: true,
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    const wrap = document.getElementById("footer-bounce-wrap");
+    if (wrap) (wrap as any).__synthexBounceActive = false;
+    startFooterBounce();
+  });
+</script>

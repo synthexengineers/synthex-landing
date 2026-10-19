@@ -1,6 +1,6 @@
 ---
-import { useTranslations, type Language } from '../../i18n/ui';
-import { SITE_CONFIG } from '../../config/site';
+import { useTranslations, type Language } from "../../i18n/ui";
+import { SITE_CONFIG } from "../../config/site";
 
 interface Props {
   lang: Language;
@@ -12,20 +12,35 @@ const contactEmail = SITE_CONFIG.contactEmail;
 ---
 
 <!-- ZONA DE CONTACTO: Gran Tarjeta Blanca Unificada Vertical Centrada -->
-<div class="relative z-30 flex flex-col items-center justify-center px-4 sm:px-8 py-10 sm:py-14 md:py-16 w-full">
-  <div class="bg-white/85 backdrop-blur-md rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 border border-black/10 shadow-xl max-w-4xl mx-auto w-full space-y-5 sm:space-y-6">
+<div
+  class="relative z-30 flex flex-col items-center justify-center px-4 sm:px-8 py-10 sm:py-14 md:py-16 w-full"
+>
+  <div
+    class="bg-white/85 backdrop-blur-md rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 border border-black/10 shadow-xl max-w-4xl mx-auto w-full space-y-5 sm:space-y-6"
+  >
     <!-- Header de Contacto Centrado -->
     <div class="text-center max-w-2xl mx-auto space-y-2.5">
-      <span class="text-xs font-code font-semibold tracking-wider text-brand-charcoal/70 inline-block uppercase" data-i18n="contact.section_kicker">
+      <span
+        class="text-sm font-mono font-semibold tracking-wider text-brand-charcoal/70 inline-block uppercase"
+        data-i18n="contact.section_kicker"
+      >
         {t.contact.section_kicker}
       </span>
-      <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-black text-brand-charcoal tracking-tight leading-tight" data-i18n="contact.title">
+      <h2
+        class="text-2xl sm:text-3xl md:text-4xl font-display font-black text-brand-charcoal tracking-tight leading-tight"
+        data-i18n="contact.title"
+      >
         {t.contact.title}
       </h2>
-      <p class="text-sm md:text-base text-brand-charcoal/80 font-body leading-relaxed max-w-xl mx-auto" data-i18n="contact.desc">
+      <p
+        class="text-sm md:text-base text-brand-charcoal/80 font-body leading-relaxed max-w-xl mx-auto"
+        data-i18n="contact.desc"
+      >
         {t.contact.desc}
       </p>
-      <div class="inline-flex items-center gap-2.5 text-xs font-code text-brand-charcoal bg-black/[0.04] px-3.5 py-1.5 rounded-full border border-black/10">
+      <div
+        class="inline-flex items-center gap-2.5 text-sm font-mono text-brand-charcoal bg-black/[0.04] px-3.5 py-1.5 rounded-full border border-black/10"
+      >
         <span data-i18n="contact.guarantees">{t.contact.guarantees}</span>
       </div>
     </div>
@@ -40,8 +55,13 @@ const contactEmail = SITE_CONFIG.contactEmail;
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <!-- Campo: Nombre y Cargo -->
         <div class="relative">
-          <label for="footer-contact-name" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-            <span data-i18n="contact.form.name_label">{t.contact.form.name_label}</span> *
+          <label
+            for="footer-contact-name"
+            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+          >
+            <span data-i18n="contact.form.name_label"
+              >{t.contact.form.name_label}</span
+            > *
           </label>
           <input
             type="text"
@@ -51,14 +71,19 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="name"
             placeholder={t.contact.form.name_placeholder}
             data-i18n-placeholder="contact.form.name_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
+            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
           />
         </div>
 
         <!-- Campo: Correo Corporativo -->
         <div class="relative">
-          <label for="footer-contact-email" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-            <span data-i18n="contact.form.email_label">{t.contact.form.email_label}</span> *
+          <label
+            for="footer-contact-email"
+            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+          >
+            <span data-i18n="contact.form.email_label"
+              >{t.contact.form.email_label}</span
+            > *
           </label>
           <input
             type="email"
@@ -68,7 +93,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="email"
             placeholder={t.contact.form.email_placeholder}
             data-i18n-placeholder="contact.form.email_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
+            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
           />
         </div>
       </div>
@@ -76,8 +101,13 @@ const contactEmail = SITE_CONFIG.contactEmail;
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <!-- Campo: Organización -->
         <div class="relative">
-          <label for="footer-contact-org" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-            <span data-i18n="contact.form.org_label">{t.contact.form.org_label}</span> *
+          <label
+            for="footer-contact-org"
+            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+          >
+            <span data-i18n="contact.form.org_label"
+              >{t.contact.form.org_label}</span
+            > *
           </label>
           <input
             type="text"
@@ -87,14 +117,19 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="organization"
             placeholder={t.contact.form.org_placeholder}
             data-i18n-placeholder="contact.form.org_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
+            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
           />
         </div>
 
         <!-- Campo: Asunto -->
         <div class="relative">
-          <label for="footer-contact-subject" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-            <span data-i18n="contact.form.subject_label">{t.contact.form.subject_label}</span> *
+          <label
+            for="footer-contact-subject"
+            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+          >
+            <span data-i18n="contact.form.subject_label"
+              >{t.contact.form.subject_label}</span
+            > *
           </label>
           <input
             type="text"
@@ -104,15 +139,20 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="off"
             placeholder={t.contact.form.subject_placeholder}
             data-i18n-placeholder="contact.form.subject_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
+            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
           />
         </div>
       </div>
 
       <!-- Campo: Contexto -->
       <div class="relative">
-        <label for="footer-contact-context" class="block text-xs font-code text-brand-charcoal/80 mb-2">
-          <span data-i18n="contact.form.context_label">{t.contact.form.context_label}</span> *
+        <label
+          for="footer-contact-context"
+          class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+        >
+          <span data-i18n="contact.form.context_label"
+            >{t.contact.form.context_label}</span
+          > *
         </label>
         <textarea
           id="footer-contact-context"
@@ -128,23 +168,42 @@ const contactEmail = SITE_CONFIG.contactEmail;
       </div>
 
       <!-- Acciones: Enviar por mailto & Enlace Directo -->
-      <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div
+        class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
         <button
           type="submit"
           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-charcoal text-brand-pistachio font-display font-semibold text-sm hover:bg-black transition-all duration-200 shadow-md hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
         >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            ></path>
           </svg>
-          <span data-i18n="contact.form.submit_btn">{t.contact.form.submit_btn}</span>
+          <span data-i18n="contact.form.submit_btn"
+            >{t.contact.form.submit_btn}</span
+          >
         </button>
 
         <a
           href={`mailto:${contactEmail}`}
           class="text-xs font-code text-brand-charcoal/70 hover:text-brand-charcoal transition-colors flex items-center gap-1.5"
         >
-          <span data-i18n="contact.form.or_direct">{t.contact.form.or_direct}</span>
-          <span class="text-brand-charcoal font-semibold underline underline-offset-4 break-all text-xs sm:text-sm">{contactEmail}</span>
+          <span data-i18n="contact.form.or_direct"
+            >{t.contact.form.or_direct}</span
+          >
+          <span
+            class="text-brand-charcoal font-semibold underline underline-offset-4 break-all text-xs sm:text-sm"
+            >{contactEmail}</span
+          >
           <span class="text-xs shrink-0">↗</span>
         </a>
       </div>
@@ -155,11 +214,24 @@ const contactEmail = SITE_CONFIG.contactEmail;
         class="hidden p-3.5 rounded-xl bg-brand-charcoal/5 border border-brand-charcoal/15 text-brand-charcoal text-xs font-code items-center gap-2.5"
         role="status"
       >
-        <svg class="w-4 h-4 shrink-0 text-brand-charcoal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        <svg
+          class="w-4 h-4 shrink-0 text-brand-charcoal"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 13l4 4L19 7"></path>
         </svg>
-        <span id="footer-contact-status-msg" data-i18n="contact.form.status_opening">
-          {t.contact.form.status_opening} {contactEmail}...
+        <span
+          id="footer-contact-status-msg"
+          data-i18n="contact.form.status_opening"
+        >
+          {t.contact.form.status_opening}
+          {contactEmail}...
         </span>
       </div>
     </form>
@@ -167,33 +239,35 @@ const contactEmail = SITE_CONFIG.contactEmail;
 </div>
 
 <script>
-  import { buildContactMailto } from '../../services/contact-mailto';
+  import { buildContactMailto } from "../../services/contact-mailto";
 
   function initContactForm() {
-    const form = document.getElementById('footer-contact-form') as HTMLFormElement | null;
-    const statusBox = document.getElementById('footer-contact-status');
+    const form = document.getElementById(
+      "footer-contact-form",
+    ) as HTMLFormElement | null;
+    const statusBox = document.getElementById("footer-contact-status");
 
     if (!form) return;
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       const formData = new FormData(form);
-      const name = (formData.get('name') as string) || '';
-      const email = (formData.get('email') as string) || '';
-      const organization = (formData.get('organization') as string) || '';
-      const subject = (formData.get('subject') as string) || '';
-      const context = (formData.get('context') as string) || '';
-      const isEn = document.documentElement.lang === 'en';
-      const targetEmail = form.dataset.contactEmail || 'contacto@synthex.dev';
+      const name = (formData.get("name") as string) || "";
+      const email = (formData.get("email") as string) || "";
+      const organization = (formData.get("organization") as string) || "";
+      const subject = (formData.get("subject") as string) || "";
+      const context = (formData.get("context") as string) || "";
+      const isEn = document.documentElement.lang === "en";
+      const targetEmail = form.dataset.contactEmail || "contacto@synthex.dev";
 
       const mailtoUrl = buildContactMailto(
         { name, email, organization, subject, context },
-        { lang: isEn ? 'en' : 'es', targetEmail }
+        { lang: isEn ? "en" : "es", targetEmail },
       );
 
       if (statusBox) {
-        statusBox.classList.remove('hidden');
-        statusBox.classList.add('flex');
+        statusBox.classList.remove("hidden");
+        statusBox.classList.add("flex");
       }
 
       window.location.href = mailtoUrl;
@@ -201,5 +275,5 @@ const contactEmail = SITE_CONFIG.contactEmail;
   }
 
   initContactForm();
-  document.addEventListener('astro:page-load', initContactForm);
+  document.addEventListener("astro:page-load", initContactForm);
 </script>

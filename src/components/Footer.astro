@@ -1,8 +1,8 @@
 ---
-import { type Language } from '../i18n/ui';
-import FooterBounceCurve from './footer/FooterBounceCurve.astro';
-import ContactCard from './footer/ContactCard.astro';
-import FooterBottomBar from './footer/FooterBottomBar.astro';
+import { type Language } from "../i18n/ui";
+import FooterBounceCurve from "./footer/FooterBounceCurve.astro";
+import ContactCard from "./footer/ContactCard.astro";
+import FooterBottomBar from "./footer/FooterBottomBar.astro";
 
 interface Props {
   lang: Language;
@@ -14,10 +14,9 @@ const { lang } = Astro.props;
 <footer
   id="contacto"
   class="relative overflow-x-clip overflow-y-visible text-brand-charcoal select-none flex flex-col"
-  style="background: linear-gradient(180deg, #E0F9B5 0%, #F4FDE4 100%);"
 >
-  <!-- Curva de Rebote Elástico Exagerado y Filtro 35mm Palpable -->
-  <FooterBounceCurve />
+  <!-- Curva de Rebote Elástico y Fondo Verde con Filtro de Grano 35mm Unificado -->
+  <FooterBounceCurve height="100%" />
 
   <!-- Tarjeta Unificada de Contacto -->
   <ContactCard lang={lang} />
@@ -25,71 +24,3 @@ const { lang } = Astro.props;
   <!-- Barra Inferior de Navegación, Reloj CET y Copyright -->
   <FooterBottomBar lang={lang} />
 </footer>
-
-<script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  function initFooterBounce() {
-    const colophon = document.getElementById('contacto');
-    const bouncyPath = document.getElementById('bouncy-path');
-    const bounceWrap = document.getElementById('footer-bounce-wrap') || colophon;
-
-    if (!colophon || !bouncyPath || !bounceWrap) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Rutas SVG idénticas en comando para interpolación matemática pura nativa de GSAP
-    // En viewBox 0 0 1440 320:
-    const rest = 'M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z';
-    const down = 'M 0,160 Q 720,310 1440,160 L 1440,320 L 0,320 Z';
-    const up   = 'M 0,160 Q 720,10 1440,160 L 1440,320 L 0,320 Z';
-
-    if (!prefersReducedMotion) {
-      const triggerBounce = (direction: 'down' | 'up' = 'down') => {
-        gsap.killTweensOf(bouncyPath);
-        const startPath = direction === 'down' ? down : up;
-
-        gsap.fromTo(
-          bouncyPath,
-          { attr: { d: startPath } },
-          {
-            duration: 2.4,
-            attr: { d: rest },
-            ease: 'elastic.out(1.8, 0.22)',
-            overwrite: 'auto',
-          }
-        );
-      };
-
-      ScrollTrigger.create({
-        trigger: bounceWrap,
-        start: 'top 98%',
-        onEnter: () => triggerBounce('down'),
-        onEnterBack: () => triggerBounce('up'),
-      });
-
-      // Efecto interactivo al pasar el cursor cerca del borde superior
-      bounceWrap.addEventListener('pointerenter', () => {
-        triggerBounce('down');
-      });
-    }
-  }
-
-  function startFooter() {
-    initFooterBounce();
-    ScrollTrigger.refresh();
-  }
-
-  if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {
-    startFooter();
-  } else {
-    window.addEventListener('synthex:page-ready', startFooter, { once: true });
-  }
-
-  document.addEventListener('astro:page-load', () => {
-    startFooter();
-  });
-</script>
