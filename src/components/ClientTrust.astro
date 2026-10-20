@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Language } from "../i18n/ui";
+import { ClientTrustCard } from "@synthex/refined-tech/astro";
 
 interface Props {
   lang: Language;
@@ -31,40 +32,17 @@ const t = useTranslations(lang);
     {t.client_trust.title}
   </h2>
 
-  <!-- Tarjeta Minimalista del Cliente SD-M GmbH -->
+  <!-- Tarjeta Minimalista del Cliente SD-M GmbH (Canónica desde SRT) -->
   <div class="flex items-center justify-center">
-    <a
+    <ClientTrustCard
+      clientName={t.client_trust.client_name}
+      location={t.client_trust.client_location}
       href="https://sd-kpi.com/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm cursor-pointer"
-      aria-label={`${t.client_trust.client_name} - ${t.client_trust.client_location}`}
-    >
-      <!-- Logotipo Oficial SD-M GmbH (Sin caja blanca gigante, integrado limpiamente con transparencia) -->
-      <picture>
-        <source srcset="/brand/sd-m-logo-dark.png" />
-        <img
-          src="/brand/sd-m-logo.png"
-          alt={t.client_trust.client_name}
-          class="h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
-          width="120"
-          height="44"
-          loading="lazy"
-        />
-      </picture>
-
-      <div class="text-left border-l border-slateBorder/60 pl-4 sm:pl-5">
-        <span class="block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight">
-          {t.client_trust.client_name}
-        </span>
-        <span
-          data-i18n="client_trust.client_location"
-          class="block text-sm font-sans text-muted leading-tight mt-0.5"
-        >
-          {t.client_trust.client_location}
-        </span>
-      </div>
-    </a>
+      logoSrc="/brand/sd-m-logo.png"
+      logoDarkSrc="/brand/sd-m-logo-dark.png"
+      clientNameI18nKey="client_trust.client_name"
+      locationI18nKey="client_trust.client_location"
+    />
   </div>
 </section>
 

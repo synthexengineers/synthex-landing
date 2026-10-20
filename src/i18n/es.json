@@ -271,7 +271,8 @@
       "hours_suffix": "horas",
       "validity_suffix": "meses de validez",
       "per_month": "/ mes",
-      "per_hour": "€ / hora"
+      "per_hour": "€ / hora",
+      "monthly_badge": "Cuota mensual fija"
     },
     "meta": {
       "title": "Servicios de Ingeniería de Software y Ciberseguridad • Synthex",

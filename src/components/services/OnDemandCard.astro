@@ -1,6 +1,6 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
-import InfoBubble from './InfoBubble.astro';
+import { HelpTooltip } from '@synthex/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -37,7 +37,7 @@ const t = useTranslations(lang);
           <h3 class="text-base sm:text-lg font-display font-bold text-amber-200" data-i18n="services.on_demand.warning_title">
             {t.services.on_demand.warning_title}
           </h3>
-          <InfoBubble
+          <HelpTooltip
             title={t.services.tooltips.triage_title}
             description={t.services.tooltips.triage_desc}
             titleKey="services.tooltips.triage_title"
@@ -62,12 +62,10 @@ const t = useTranslations(lang);
           <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap" data-i18n="services.on_demand.standard_rate">
             {t.services.on_demand.standard_rate}
           </span>
-          <span class="text-sm font-mono text-white/50">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
+          <span class="text-sm font-mono text-white/50" data-i18n="services.common.vat">{t.services.common.vat}</span>
         </div>
-        <p class="text-base text-white/70 font-body leading-relaxed">
-          {lang === 'es'
-            ? 'Facturación a mes vencido por minutos exactos trabajados. Requiere validación previa del alcance.'
-            : 'Invoiced in arrears for exact minutes worked. Requires prior scope validation.'}
+        <p class="text-base text-white/70 font-body leading-relaxed" data-i18n="services.on_demand.standard_desc">
+          {t.services.on_demand.standard_desc}
         </p>
       </div>
 
@@ -80,12 +78,10 @@ const t = useTranslations(lang);
           <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap" data-i18n="services.on_demand.emergency_rate">
             {t.services.on_demand.emergency_rate}
           </span>
-          <span class="text-sm font-mono text-white/50">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
+          <span class="text-sm font-mono text-white/50" data-i18n="services.common.vat">{t.services.common.vat}</span>
         </div>
-        <p class="text-base text-white/70 font-body leading-relaxed">
-          {lang === 'es'
-            ? 'Para caídas críticas o contención de brechas de seguridad que exijan respuesta inmediata en <4h o fin de semana.'
-            : 'For critical outages or security breach containment requiring immediate response in <4h or weekends.'}
+        <p class="text-base text-white/70 font-body leading-relaxed" data-i18n="services.on_demand.emergency_desc">
+          {t.services.on_demand.emergency_desc}
         </p>
       </div>
     </div>

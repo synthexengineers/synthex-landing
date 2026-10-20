@@ -34,8 +34,17 @@ export function applyLanguage(targetLang: Language): void {
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (!key) return;
-    const val = getNestedValue(dict, key);
+    let val = getNestedValue(dict, key);
     if (val !== undefined) {
+      const paramsAttr = el.getAttribute('data-i18n-params');
+      if (paramsAttr) {
+        try {
+          const params = JSON.parse(paramsAttr);
+          for (const [pKey, pVal] of Object.entries(params)) {
+            val = val.replace(new RegExp(`\\{${pKey}\\}`, 'g'), String(pVal));
+          }
+        } catch {}
+      }
       el.textContent = val;
     }
   });
@@ -86,9 +95,12 @@ export function applyLanguage(targetLang: Language): void {
     const nextHref = getLocalizedServicesRoute(window.location.pathname, nextLang);
     toggleBtn.setAttribute('data-target-lang', nextLang);
     toggleBtn.setAttribute('href', nextHref);
+    const targetLangName = nextLang === 'es' ? 'Español' : 'English';
+    const switchPattern = dict.a11y?.switch_lang_to || (targetLang === 'es' ? 'Switch language to {lang}' : 'Cambiar idioma a {lang}');
+    const switchText = switchPattern.replace('{lang}', targetLangName);
     toggleBtn.setAttribute(
       'aria-label',
-      `${targetLang.toUpperCase()} / ${nextLang.toUpperCase()} - Cambiar idioma a ${nextLang === 'es' ? 'Español' : 'Inglés'}`
+      `${targetLang.toUpperCase()} / ${nextLang.toUpperCase()} - ${switchText}`
     );
 
     const currentSpan = toggleBtn.querySelector('.lang-current-label');

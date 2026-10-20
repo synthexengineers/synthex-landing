@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
 import { SERVICES_CATALOG } from '../../config/services';
-import InfoBubble from './InfoBubble.astro';
+import { HelpTooltip } from '@synthex/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -37,7 +37,7 @@ const { retainers } = SERVICES_CATALOG;
       const savingsPercent = Math.round((savingsMonthlyEur / standardMonthlyCost) * 100);
 
       return (
-        <article class={`p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
+        <article class={`p-6 sm:p-7 xl:p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
           isPro
             ? 'bg-brand-slate-dark/90 border-brand-pistachio shadow-glow-pistachio/15'
             : 'bg-brand-slate-dark/60 border-white/10 hover:border-brand-pistachio/30'
@@ -53,7 +53,7 @@ const { retainers } = SERVICES_CATALOG;
             <!-- Zona Superior: Horas Mensuales y Subtítulo -->
             <div class="flex items-center justify-between gap-3">
               <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-sm font-mono font-bold border border-brand-pistachio/30 whitespace-nowrap">
-                {plan.hoursPerMonth} horas / mes
+                {plan.hoursPerMonth} <span class="ml-1" data-i18n="services.retainers.hours_monthly_pill">{t.services.retainers.hours_monthly_pill}</span>
               </span>
               <span class="text-sm font-mono text-white/60 whitespace-nowrap" data-i18n={`services.retainers.items.${planKey}.subtitle`}>
                 {planData.subtitle}
@@ -70,27 +70,39 @@ const { retainers } = SERVICES_CATALOG;
               </p>
             </div>
 
-            <!-- Bloque de Precio Mensual Estandarizado (Limpio, con whitespace-nowrap y min-h-[110px]) -->
-            <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3 min-h-[110px] flex flex-col justify-between">
-              <div class="flex items-baseline justify-between gap-2">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
-                    {plan.monthlyPriceEur.toLocaleString('es-ES')} €
-                  </span>
-                  <span class="text-sm font-mono text-white/50 whitespace-nowrap" data-i18n="services.retainers.monthly">
-                    {lang === 'es' ? '/ mes (+ IVA)' : '/ mo (+ VAT)'}
-                  </span>
-                </div>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-sm font-mono font-bold whitespace-nowrap shrink-0">
-                  -{savingsPercent}% dto.
+            <!-- Bloque de Precio Mensual Estandarizado (Limpio, con distribución vertical anti-desborde) -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3 min-h-[120px] flex flex-col justify-between">
+              <!-- Fila Superior: Tarifa periódica y badge de descuento -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono text-white/50 uppercase tracking-wider whitespace-nowrap" data-i18n="services.common.monthly_badge">
+                  {t.services.common.monthly_badge}
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs sm:text-sm font-mono font-bold whitespace-nowrap shrink-0"
+                  data-i18n="services.packs.discount_tag"
+                  data-i18n-params={JSON.stringify({ percent: savingsPercent })}
+                >
+                  {t.services.packs.discount_tag.replace('{percent}', savingsPercent.toString())}
                 </span>
               </div>
-              <div class="flex items-center justify-between text-sm font-mono pt-3 border-t border-white/5">
-                <span class="text-brand-pistachio font-semibold whitespace-nowrap">
-                  Tarifa efectiva: {plan.effectiveHourlyRateEur} € / hora
+
+              <!-- Fila Central: Precio + Cuota Mensual -->
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
+                  {plan.monthlyPriceEur.toLocaleString('es-ES')} €
                 </span>
-                <span class="text-white/50 whitespace-nowrap">
-                  {lang === 'es' ? `Ahorras ${savingsMonthlyEur} €/mes` : `Save €${savingsMonthlyEur}/mo`}
+                <span class="text-sm font-mono text-white/50 whitespace-nowrap" data-i18n="services.retainers.monthly_vat">
+                  {t.services.retainers.monthly_vat}
+                </span>
+              </div>
+
+              <!-- Fila Inferior: Tarifa horaria y Ahorro mensual -->
+              <div class="flex items-center justify-between gap-2 text-sm font-mono pt-3 border-t border-white/5">
+                <span class="text-brand-pistachio font-semibold whitespace-nowrap">
+                  <span data-i18n="services.retainers.effective_rate_label">{t.services.retainers.effective_rate_label}</span>: {plan.effectiveHourlyRateEur} {t.services.common.per_hour}
+                </span>
+                <span class="text-white/50 text-xs sm:text-sm whitespace-nowrap">
+                  <span data-i18n="services.retainers.save_monthly_prefix">{t.services.retainers.save_monthly_prefix}</span> {savingsMonthlyEur} <span data-i18n="services.retainers.save_monthly_suffix">{t.services.retainers.save_monthly_suffix}</span>
                 </span>
               </div>
             </div>
@@ -104,7 +116,7 @@ const { retainers } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <span class="leading-relaxed">
-                  <strong class="text-white font-semibold">{plan.hoursPerMonth} horas al mes</strong> de ingeniería y seguridad continua
+                  <strong class="text-white font-semibold">{plan.hoursPerMonth} <span data-i18n="services.retainers.hours_monthly_feature">{t.services.retainers.hours_monthly_feature}</span></strong> <span data-i18n="services.retainers.features.scope">{t.services.retainers.features.scope}</span>
                 </span>
               </div>
 
@@ -116,7 +128,7 @@ const { retainers } = SERVICES_CATALOG;
                 </div>
                 <div class="flex items-center gap-1.5 leading-relaxed">
                   <span data-i18n="services.retainers.rollover_note">{t.services.retainers.rollover_note}</span>
-                  <InfoBubble
+                  <HelpTooltip
                     title={t.services.tooltips.rollover_title}
                     description={t.services.tooltips.rollover_desc}
                     titleKey="services.tooltips.rollover_title"
@@ -133,8 +145,8 @@ const { retainers } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <div class="flex items-center gap-1.5 leading-relaxed">
-                  <span>Respuesta técnica prioritaria en <strong class="text-brand-pistachio font-semibold">&lt; {plan.slaHours}h</strong></span>
-                  <InfoBubble
+                  <span><span data-i18n="services.retainers.features.sla_prefix">{t.services.retainers.features.sla_prefix}</span> <strong class="text-brand-pistachio font-semibold">&lt; {plan.slaHours}h</strong></span>
+                  <HelpTooltip
                     title={t.services.tooltips.sla_title}
                     description={t.services.tooltips.sla_desc}
                     titleKey="services.tooltips.sla_title"
@@ -151,7 +163,7 @@ const { retainers } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <span class="leading-relaxed">
-                  Auditoría periódica de dependencias y <strong class="text-white font-semibold">prevención activa de CVEs</strong>
+                  <span data-i18n="services.retainers.features.cve_prefix">{t.services.retainers.features.cve_prefix}</span> <strong class="text-white font-semibold" data-i18n="services.retainers.features.cve_highlight">{t.services.retainers.features.cve_highlight}</strong>
                 </span>
               </div>
 
@@ -162,7 +174,7 @@ const { retainers } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <span class="leading-relaxed">
-                  Canal directo prioritario y <strong class="text-white font-semibold">reuniones de seguimiento</strong>
+                  <span data-i18n="services.retainers.features.followup_prefix">{t.services.retainers.features.followup_prefix}</span> <strong class="text-white font-semibold" data-i18n="services.retainers.features.followup_highlight">{t.services.retainers.features.followup_highlight}</strong>
                 </span>
               </div>
             </div>

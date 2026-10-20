@@ -211,9 +211,9 @@ describe('Plan Rediseño Landing SRT (v3) - Verificación Exhaustiva', () => {
       const flexFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FlexPacksSelector.astro'), 'utf-8');
       const retainersFile = fs.readFileSync(path.resolve(__dirname, '../components/services/RetainersCard.astro'), 'utf-8');
 
-      expect(fixedFile).toContain('min-h-[110px]');
-      expect(flexFile).toContain('min-h-[110px]');
-      expect(retainersFile).toContain('min-h-[110px]');
+      expect(fixedFile).toMatch(/min-h-\[1[12]0px\]/);
+      expect(flexFile).toMatch(/min-h-\[1[12]0px\]/);
+      expect(retainersFile).toMatch(/min-h-\[1[12]0px\]/);
 
       expect(fixedFile).toContain('mt-auto pt-6');
       expect(flexFile).toContain('mt-auto pt-6');

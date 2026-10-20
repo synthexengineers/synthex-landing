@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
 import { SERVICES_CATALOG, calculatePackSavings } from '../../config/services';
-import InfoBubble from './InfoBubble.astro';
+import { HelpTooltip } from '@synthex/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -37,12 +37,12 @@ const { flexPacks } = SERVICES_CATALOG;
       const savingsEur = standardCost - pack.priceEur;
 
       return (
-        <article class={`p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
+        <article class={`p-6 sm:p-7 xl:p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
           isGrowth
             ? 'bg-brand-slate-dark/90 border-brand-pistachio shadow-glow-pistachio/15'
             : 'bg-brand-slate-dark/60 border-white/10 hover:border-brand-pistachio/30'
         }`}>
-          <!-- Píldora Superior Centrada "Mejor Calidad / Precio" -->
+          <!-- Píldora Superior Centrada "Mejor Relación Valor" -->
           {isGrowth && (
             <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-pistachio text-brand-charcoal text-sm font-mono font-bold shadow-md whitespace-nowrap z-20" data-i18n="services.common.best_value">
               {t.services.common.best_value}
@@ -53,10 +53,10 @@ const { flexPacks } = SERVICES_CATALOG;
             <!-- Zona Superior: Horas y Validez -->
             <div class="flex items-center justify-between gap-3">
               <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-sm font-mono font-bold border border-brand-pistachio/30 whitespace-nowrap">
-                {pack.hours} horas
+                {pack.hours} <span class="ml-1" data-i18n="services.common.hours_suffix">{t.services.common.hours_suffix}</span>
               </span>
               <span class="text-sm font-mono text-white/60 whitespace-nowrap">
-                {pack.validityMonths} {lang === 'es' ? 'meses de validez' : 'months validity'}
+                {pack.validityMonths} <span data-i18n="services.common.validity_suffix">{t.services.common.validity_suffix}</span>
               </span>
             </div>
 
@@ -70,25 +70,43 @@ const { flexPacks } = SERVICES_CATALOG;
               </p>
             </div>
 
-            <!-- Bloque de Precio Estandarizado (Limpio, con whitespace-nowrap y min-h-[110px]) -->
-            <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3 min-h-[110px] flex flex-col justify-between">
-              <div class="flex items-baseline justify-between gap-2">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
-                    {pack.priceEur.toLocaleString('es-ES')} €
-                  </span>
-                  <span class="text-sm font-mono text-white/50 whitespace-nowrap">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
-                </div>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-sm font-mono font-bold whitespace-nowrap shrink-0">
-                  -{savings}% dto.
+            <!-- Bloque de Precio Estandarizado (Limpio, con distribución vertical anti-desborde) -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3 min-h-[120px] flex flex-col justify-between">
+              <!-- Fila Superior de Tarifa y Badge de Descuento (Amplio espacio para ambos sin competir con el precio) -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono text-white/50 uppercase tracking-wider whitespace-nowrap" data-i18n="services.common.closed_rate">
+                  {t.services.common.closed_rate}
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs sm:text-sm font-mono font-bold whitespace-nowrap shrink-0"
+                  data-i18n="services.packs.discount_tag"
+                  data-i18n-params={JSON.stringify({ percent: savings })}
+                >
+                  {t.services.packs.discount_tag.replace('{percent}', savings.toString())}
                 </span>
               </div>
+
+              <!-- Fila Central: Precio Destacado + IVA -->
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
+                  {pack.priceEur.toLocaleString('es-ES')} €
+                </span>
+                <span class="text-sm font-mono text-white/50 whitespace-nowrap" data-i18n="services.common.vat">
+                  {t.services.common.vat}
+                </span>
+              </div>
+
+              <!-- Fila Inferior: Tarifa horaria y ahorro estimado -->
               <div class="flex items-center justify-between gap-3 text-sm font-mono pt-3 border-t border-white/5">
                 <span class="text-brand-pistachio font-semibold whitespace-nowrap">
-                  {pack.hourlyRateEur.toFixed(2).replace('.', ',')} €/h
+                  {pack.hourlyRateEur.toFixed(2).replace('.', ',')} {t.services.common.per_hour}
                 </span>
-                <span class="text-white/50 text-xs sm:text-sm whitespace-nowrap">
-                  {lang === 'es' ? `Ahorras ${savingsEur} €` : `Save €${savingsEur}`}
+                <span
+                  class="text-white/50 text-xs sm:text-sm whitespace-nowrap"
+                  data-i18n="services.packs.save_label"
+                  data-i18n-params={JSON.stringify({ amount: savingsEur.toLocaleString('es-ES') })}
+                >
+                  {t.services.packs.save_label.replace('{amount}', savingsEur.toLocaleString('es-ES'))}
                 </span>
               </div>
             </div>
@@ -102,7 +120,7 @@ const { flexPacks } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <span class="leading-relaxed">
-                  <strong class="text-white font-semibold">{pack.hours} horas</strong> de desarrollo, optimización o seguridad
+                  <strong class="text-white font-semibold">{pack.hours} <span data-i18n="services.common.hours_suffix">{t.services.common.hours_suffix}</span></strong> <span data-i18n="services.packs.features.scope">{t.services.packs.features.scope}</span>
                 </span>
               </div>
 
@@ -113,7 +131,7 @@ const { flexPacks } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <span class="leading-relaxed">
-                  Consumo flexible durante <strong class="text-white font-semibold">{pack.validityMonths} meses</strong>
+                  <span data-i18n="services.packs.features.validity_prefix">{t.services.packs.features.validity_prefix}</span> <strong class="text-white font-semibold">{pack.validityMonths} <span data-i18n="services.packs.features.validity_suffix">{t.services.packs.features.validity_suffix}</span></strong>
                 </span>
               </div>
 
@@ -124,8 +142,8 @@ const { flexPacks } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <div class="flex items-center gap-1.5 leading-relaxed">
-                  <span>Respuesta técnica en <strong class="text-brand-pistachio font-semibold">&lt; {pack.slaHours}h</strong></span>
-                  <InfoBubble
+                  <span><span data-i18n="services.packs.features.sla_prefix">{t.services.packs.features.sla_prefix}</span> <strong class="text-brand-pistachio font-semibold">&lt; {pack.slaHours}h</strong></span>
+                  <HelpTooltip
                     title={t.services.tooltips.sla_title}
                     description={t.services.tooltips.sla_desc}
                     titleKey="services.tooltips.sla_title"
@@ -142,7 +160,7 @@ const { flexPacks } = SERVICES_CATALOG;
                   </svg>
                 </div>
                 <span class="leading-relaxed">
-                  Trato directo de <strong class="text-white font-semibold">ingeniero a ingeniero</strong>
+                  <span data-i18n="services.packs.features.direct_prefix">{t.services.packs.features.direct_prefix}</span> <strong class="text-white font-semibold" data-i18n="services.packs.features.direct_highlight">{t.services.packs.features.direct_highlight}</strong>
                 </span>
               </div>
             </div>

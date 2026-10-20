@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
 import { SERVICES_CATALOG } from '../../config/services';
-import InfoBubble from './InfoBubble.astro';
+import { HelpTooltip } from '@synthex/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -25,7 +25,7 @@ const { fixedProjects } = SERVICES_CATALOG;
       <span data-i18n="services.fixed.section_desc_prefix">{t.services.fixed.section_desc_prefix}</span>{" "}
       <span class="inline-flex items-center text-brand-pistachio font-medium">
         <span data-i18n="services.fixed.section_desc_retest">{t.services.fixed.section_desc_retest}</span>
-        <InfoBubble
+        <HelpTooltip
           title={t.services.tooltips.retesting_title}
           description={t.services.tooltips.retesting_desc}
           titleKey="services.tooltips.retesting_title"
@@ -49,7 +49,7 @@ const { fixedProjects } = SERVICES_CATALOG;
             ? 'bg-brand-slate-dark/85 border-brand-pistachio shadow-glow-pistachio/15'
             : 'bg-brand-slate-dark/60 border-white/10 hover:border-brand-pistachio/30'
         }`}>
-          <!-- Píldora Superior Centrada "Mejor Calidad / Precio" según boceto del usuario -->
+          <!-- Píldora Superior Centrada "Mejor Calidad / Precio" -->
           {isBestValue && (
             <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-pistachio text-brand-charcoal text-sm font-mono font-bold shadow-md whitespace-nowrap z-20" data-i18n="services.common.best_value">
               {t.services.common.best_value}
@@ -73,19 +73,19 @@ const { fixedProjects } = SERVICES_CATALOG;
                 <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
                   {project.priceEur.toLocaleString('es-ES')} €
                 </span>
-                <span class="text-sm font-mono text-white/50 whitespace-nowrap">{lang === 'es' ? '+ IVA' : '+ VAT'}</span>
+                <span class="text-sm font-mono text-white/50 whitespace-nowrap" data-i18n="services.common.vat">{t.services.common.vat}</span>
               </div>
-              <span class="block text-sm font-body text-white/50 pt-3 border-t border-white/5">
-                {lang === 'es' ? 'Tarifa pública única y cerrada' : 'Fixed and closed public rate'}
+              <span class="block text-sm font-body text-white/50 pt-3 border-t border-white/5" data-i18n="services.common.closed_rate">
+                {t.services.common.closed_rate}
               </span>
             </div>
 
-            <!-- Alcance Técnico con InfoBubble de Modo de Caja (solo en Web & API) -->
+            <!-- Alcance Técnico con HelpTooltip de Modo de Caja (solo en Web & API) -->
             <div class="space-y-2">
               <div class="flex items-center gap-1.5 text-sm font-mono font-semibold text-brand-pistachio/90">
-                <span>{lang === 'es' ? 'Alcance técnico incluido:' : 'Technical scope included:'}</span>
+                <span data-i18n="services.common.technical_scope">{t.services.common.technical_scope}</span>
                 {itemKey === 'web_api' && (
-                  <InfoBubble
+                  <HelpTooltip
                     title={t.services.tooltips.box_mode_title}
                     description={t.services.tooltips.box_mode_desc}
                     titleKey="services.tooltips.box_mode_title"
@@ -101,8 +101,8 @@ const { fixedProjects } = SERVICES_CATALOG;
 
             <!-- Lista de Entregables Formales -->
             <div class="space-y-2.5">
-              <span class="block text-sm font-mono font-semibold text-brand-pistachio/90">
-                {lang === 'es' ? 'Entregables formales:' : 'Formal deliverables:'}
+              <span class="block text-sm font-mono font-semibold text-brand-pistachio/90" data-i18n="services.common.formal_deliverables">
+                {t.services.common.formal_deliverables}
               </span>
               <ul class="space-y-2 text-base text-white/80 font-body">
                 {itemData.deliverables.map((deliv, idx) => (
@@ -112,7 +112,7 @@ const { fixedProjects } = SERVICES_CATALOG;
                     </svg>
                     <span class="flex-1 leading-relaxed" data-i18n={`services.fixed.items.${itemKey}.deliverables.${idx}`}>{deliv}</span>
                     {itemKey === 'web_api' && idx === 0 && (
-                      <InfoBubble
+                      <HelpTooltip
                         title={t.services.tooltips.roe_title}
                         description={t.services.tooltips.roe_desc}
                         titleKey="services.tooltips.roe_title"

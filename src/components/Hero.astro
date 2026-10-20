@@ -11,12 +11,8 @@ const t = useTranslations(lang);
 const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
 
 // Separar las palabras y caracteres para animación tipográfica de precisión sin romper palabras en saltos de línea
-const prefixText =
-  lang === "es"
-    ? "Ingeniería de software y ciberseguridad con"
-    : "Software engineering and cybersecurity with";
-const highlightText =
-  lang === "es" ? "total transparencia." : "total transparency.";
+const prefixText = t.hero.headline_prefix;
+const highlightText = t.hero.headline_highlight;
 
 const prefixWords = prefixText.split(" ");
 const highlightWords = highlightText.split(" ");
