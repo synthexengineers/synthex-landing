@@ -1,14 +1,16 @@
 # Build & Output
 dist/
 .astro/
+*.tgz
 
 # Dependencies
 node_modules/
 
-# Environment
+# Environment & Secrets
 .env
 .env.*
 !.env.example
+.npmrc
 
 # OS & Editor Files
 .DS_Store

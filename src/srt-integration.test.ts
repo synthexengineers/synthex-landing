@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import tokens, { colors } from '@synthex/refined-tech/tokens';
-import preset from '@synthex/refined-tech/tailwind-preset';
-import { tokens as rootTokens, registry } from '@synthex/refined-tech';
-import * as ReactComponents from '@synthex/refined-tech/react';
+import tokens, { colors } from '@synthex-engineers/refined-tech/tokens';
+import preset from '@synthex-engineers/refined-tech/tailwind-preset';
+import { tokens as rootTokens, registry } from '@synthex-engineers/refined-tech';
+import * as ReactComponents from '@synthex-engineers/refined-tech/react';
 
 describe('Synthex Refined Tech Integration in Landing', () => {
   it('debe importar tokens de diseño correctamente', () => {
@@ -16,7 +16,7 @@ describe('Synthex Refined Tech Integration in Landing', () => {
     expect(preset.theme.extend.colors.pistachio).toBe('#E0F9B5');
   });
 
-  it('debe importar desde el punto de entrada raíz @synthex/refined-tech', () => {
+  it('debe importar desde el punto de entrada raíz @synthex-engineers/refined-tech', () => {
     expect(rootTokens).toBeDefined();
     expect(rootTokens.colors.pistachio).toBe('#E0F9B5');
     expect(registry).toBeDefined();

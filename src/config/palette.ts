@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from './site';
-import { colors } from '@synthex/refined-tech/tokens';
+import { colors } from '@synthex-engineers/refined-tech/tokens';
 
 /**
  * FUENTE ÚNICA DE VERDAD (Single Source of Truth - SSOT)
