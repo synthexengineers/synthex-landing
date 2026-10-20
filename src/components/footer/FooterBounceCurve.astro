@@ -25,7 +25,7 @@ const {
   height = '100%',
   class: className = '',
   triggerId = 'contacto',
-  bounceAmplitude = 95,
+  bounceAmplitude = 70,
 } = Astro.props;
 
 const containerHeight = typeof height === 'number' ? `${height}px` : height;
@@ -105,61 +105,208 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
 
   gsap.registerPlugin(ScrollTrigger);
 
+  let activeScrollTrigger: ScrollTrigger | null = null;
+  let activeCleanup: (() => void) | null = null;
+  let refreshDebounceTimer: any = null;
+
+  function scheduleRefresh() {
+    clearTimeout(refreshDebounceTimer);
+    refreshDebounceTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+      const lenis = (window as any).__lenis;
+      if (lenis && typeof lenis.resize === "function") {
+        lenis.resize();
+      }
+    }, 60);
+  }
+
   function initFooterBounce() {
     const wrap = document.getElementById("footer-bounce-wrap");
     const bouncyPath = document.getElementById("bouncy-path");
     if (!wrap || !bouncyPath) return;
 
-    const triggerId = wrap.getAttribute("data-trigger-id") || "contacto";
-    const triggerEl = document.getElementById(triggerId) || wrap.parentElement;
-    if (!triggerEl) return;
+    // Destruir instancias previas y listeners para evitar fugas de memoria
+    if (activeCleanup) {
+      activeCleanup();
+      activeCleanup = null;
+    }
+    if (activeScrollTrigger) {
+      activeScrollTrigger.kill();
+      activeScrollTrigger = null;
+    }
 
-    // Evitar registros duplicados en recargas/navegación de Astro
-    if ((wrap as any).__synthexBounceActive) return;
-    (wrap as any).__synthexBounceActive = true;
-
-    const amp = parseInt(wrap.getAttribute("data-amplitude") || "160", 10);
-
-    // Rutas SVG idénticas en estructura de comandos para interpolación matemática de GSAP
-    // En viewBox 0 0 1440 1000:
     const rest = "M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z";
-    const down = `M 0,0 Q 720,${amp} 1440,0 L 1440,1000 L 0,1000 Z`;
-    const up = `M 0,0 Q 720,-${amp} 1440,0 L 1440,1000 L 0,1000 Z`;
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const baseStretch = parseInt(wrap.getAttribute("data-amplitude") || "70", 10) || 70;
+    // Calibración ágil y armónica: 45px en móvil y 70px en web para despegue rápido
+    // sin invadir ni solaparse con el contenedor de la tarjeta de contacto
+    const STRETCH_PIXELS = isMobile ? Math.min(baseStretch, 45) : baseStretch;
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (!prefersReducedMotion) {
-      const triggerBounce = (direction: "down" | "up" = "down") => {
-        gsap.killTweensOf(bouncyPath);
-        const startPath = direction === "down" ? down : up;
+      let hasSnapped = false;
+      let activeTween: gsap.core.Tween | null = null;
 
-        gsap.fromTo(
-          bouncyPath,
-          { attr: { d: startPath } },
-          {
-            duration: 2.0,
-            attr: { d: rest },
+      // Si al cargar o refrescar el footer ya está visible (e.g. salto a ancla o recarga con scroll abajo),
+      // se inicializa directamente en reposo plano para evitar rebotes falsos no solicitados.
+      const initialRect = wrap.getBoundingClientRect();
+      if (initialRect.top < window.innerHeight - STRETCH_PIXELS) {
+        hasSnapped = true;
+        bouncyPath.setAttribute("d", rest);
+      }
+
+      const updateMembrane = () => {
+        const rect = wrap.getBoundingClientRect();
+        const S = window.innerHeight - rect.top;
+
+        // 1. Salida completa por abajo:
+        // Rearmamos el ciclo para que la próxima vez que entre vuelva a ser pegajoso.
+        if (S <= 0) {
+          if (hasSnapped || activeTween) {
+            hasSnapped = false;
+            if (activeTween) {
+              activeTween.kill();
+              activeTween = null;
+            }
+            bouncyPath.setAttribute("d", rest);
+          }
+          return;
+        }
+
+        // 2. Si ya se despegó y rebotó en esta entrada:
+        // Por mucho que se haga scroll (arriba o abajo), mientras el footer siga en pantalla
+        // NO se vuelve a hacer el efecto pegajoso.
+        if (hasSnapped) {
+          return;
+        }
+
+        // 3. Cruce del umbral de tensión (S >= STRETCH_PIXELS):
+        // Se DESPEGA del borde inferior y ejecuta el rebote elástico hacia reposo (Y=0).
+        if (S >= STRETCH_PIXELS) {
+          hasSnapped = true;
+          if (activeTween) {
+            activeTween.kill();
+            activeTween = null;
+          }
+
+          const H = rect.height || 1000;
+          // Amplitud en viewBox en el punto de máxima tensión antes de soltarse
+          const snapC = (2 * STRETCH_PIXELS * 1000) / H;
+          const snapAnim = { c: snapC };
+
+          activeTween = gsap.to(snapAnim, {
+            c: 0,
+            duration: 1.8,
             ease: "elastic.out(1.2, 0.35)",
             overwrite: "auto",
-          },
+            onUpdate: () => {
+              bouncyPath.setAttribute(
+                "d",
+                `M 0,0 Q 720,${snapAnim.c} 1440,0 L 1440,1000 L 0,1000 Z`,
+              );
+            },
+            onComplete: () => {
+              bouncyPath.setAttribute("d", rest);
+              activeTween = null;
+            },
+          });
+          return;
+        }
+
+        // 4. En rango de tensión (0 < S < STRETCH_PIXELS) y aún no ha rebotado:
+        // El centro de la curva (Q 720, C) se mantiene LITERALMENTE PEGADO al borde inferior
+        // de la pantalla (window.innerHeight).
+        // Matemática exacta: En t=0.5, y_svg = C / 2.
+        // En píxeles en pantalla: (C / 2) * (H / 1000) = S => C = 2 * S * (1000 / H).
+        const H = rect.height || 1000;
+        const currentC = (2 * S * 1000) / H;
+        bouncyPath.setAttribute(
+          "d",
+          `M 0,0 Q 720,${currentC} 1440,0 L 1440,1000 L 0,1000 Z`,
         );
       };
 
-      ScrollTrigger.create({
-        trigger: triggerEl,
-        start: "top 95%",
-        onEnter: () => triggerBounce("down"),
-        onEnterBack: () => triggerBounce("up"),
+      activeScrollTrigger = ScrollTrigger.create({
+        trigger: wrap,
+        start: "top bottom",
+        end: "bottom top",
+        onUpdate: updateMembrane,
+        onLeaveBack: () => {
+          hasSnapped = false;
+          if (activeTween) {
+            activeTween.kill();
+            activeTween = null;
+          }
+          bouncyPath.setAttribute("d", rest);
+        },
       });
+
+      // Sincronización instantánea con scroll nativo y Lenis
+      window.addEventListener("scroll", updateMembrane, { passive: true });
+      const lenis = (window as any).__lenis;
+      if (lenis && typeof lenis.on === "function") {
+        lenis.on("scroll", updateMembrane);
+      }
+
+      activeCleanup = () => {
+        window.removeEventListener("scroll", updateMembrane);
+        const l = (window as any).__lenis;
+        if (l && typeof l.off === "function") {
+          l.off("scroll", updateMembrane);
+        }
+        if (activeTween) {
+          activeTween.kill();
+          activeTween = null;
+        }
+      };
+    } else {
+      bouncyPath.setAttribute("d", rest);
     }
+
+    scheduleRefresh();
   }
 
   function startFooterBounce() {
     initFooterBounce();
-    ScrollTrigger.refresh();
   }
+
+  // ResizeObserver continuo para recalcular la posición ante cualquier cambio de altura
+  // (cambio de tabs en servicios, cambio de idioma, apertura de acordeones, etc.)
+  if (typeof window !== "undefined" && "ResizeObserver" in window) {
+    const bodyResizeObserver = new ResizeObserver(() => {
+      scheduleRefresh();
+    });
+    if (document.body) {
+      bodyResizeObserver.observe(document.body);
+    } else {
+      document.addEventListener("DOMContentLoaded", () => {
+        bodyResizeObserver.observe(document.body);
+      });
+    }
+  }
+
+  // Reactividad ante cambio de idioma en caliente
+  window.addEventListener("synthex:lang-changed", () => {
+    scheduleRefresh();
+    setTimeout(scheduleRefresh, 120);
+  });
+
+  // Reactividad ante redimensionado de ventana
+  window.addEventListener("resize", scheduleRefresh);
+
+  // Reactividad ante apertura/cierre de acordeones <details>
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      if ((e.target as HTMLElement)?.tagName === "DETAILS") {
+        scheduleRefresh();
+      }
+    },
+    true,
+  );
 
   if (
     (window as any).__synthexPageReady ||
@@ -173,8 +320,6 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
   }
 
   document.addEventListener("astro:page-load", () => {
-    const wrap = document.getElementById("footer-bounce-wrap");
-    if (wrap) (wrap as any).__synthexBounceActive = false;
     startFooterBounce();
   });
 </script>

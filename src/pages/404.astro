@@ -1,11 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { useTranslations } from "../i18n/ui";
+
+const t = useTranslations("es");
 ---
 
 <Layout
   lang="es"
-  title="404 — Ruta No Encontrada • Synthex"
-  description="La coordenada solicitada no existe en los registros del sistema."
+  title={t.not_found.meta_title}
+  description={t.not_found.meta_description}
 >
   <main
     id="main-content"
@@ -17,26 +20,55 @@ import Layout from "../layouts/Layout.astro";
       <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio"></span>
       <span
         class="text-xs font-code font-semibold tracking-wide text-brand-pistachio uppercase"
-        >ESTADO 404</span
+        data-i18n="not_found.status"
       >
+        {t.not_found.status}
+      </span>
     </div>
 
     <h1
       class="text-5xl md:text-7xl font-display font-extrabold text-white tracking-tight mb-4"
+      data-i18n="not_found.title"
     >
-      Ruta No Encontrada
+      {t.not_found.title}
     </h1>
 
-    <p class="text-base text-white/60 font-body max-w-md mb-8">
-      La coordenada solicitada no existe en la arquitectura del sistema o ha
-      sido reubicada.
+    <p
+      class="text-base text-white/60 font-body max-w-md mb-8"
+      data-i18n="not_found.desc"
+    >
+      {t.not_found.desc}
     </p>
 
     <a
+      id="not-found-return-btn"
       href="/es/"
-      class="px-6 py-3 rounded-full bg-brand-pistachio text-brand-charcoal font-display font-semibold text-sm hover:bg-brand-pistachio transition-all duration-200 shadow-glow-pistachio"
+      class="px-6 py-3 rounded-full bg-brand-pistachio text-brand-charcoal font-display font-semibold text-sm hover:bg-snow hover:scale-105 active:scale-95 transition-all duration-200 shadow-glow-pistachio"
+      data-i18n="not_found.cta"
     >
-      Retornar a Synthex
+      {t.not_found.cta}
     </a>
   </main>
 </Layout>
+
+<script>
+  import { applyLanguage, type Language } from "../i18n/client";
+
+  function init404Lang() {
+    const saved = localStorage.getItem("synthex_lang");
+    const browserLang = navigator.language?.toLowerCase().startsWith("en") ? "en" : "es";
+    const userLang = (saved === "en" || saved === "es" ? saved : browserLang) as Language;
+
+    const returnBtn = document.getElementById("not-found-return-btn");
+    if (returnBtn) {
+      returnBtn.setAttribute("href", `/${userLang}/`);
+    }
+
+    if (userLang === "en") {
+      applyLanguage("en");
+    }
+  }
+
+  init404Lang();
+  document.addEventListener("astro:page-load", init404Lang);
+</script>

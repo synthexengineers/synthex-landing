@@ -149,6 +149,8 @@ const t = useTranslations(lang);
 </div>
 
 <script>
+  import { dictionaries, type Language } from "../../i18n/client";
+
   function initPaletteSwatches() {
     const copyButtons = document.querySelectorAll("[data-copy-swatch]");
     const toast = document.getElementById("copy-toast");
@@ -159,8 +161,10 @@ const t = useTranslations(lang);
         const color = btn.getAttribute("data-copy-swatch");
         if (color && toast) {
           await navigator.clipboard.writeText(color);
-          const isEn = document.documentElement.lang === 'en';
-          if (toastMsg) toastMsg.textContent = `${color} ${isEn ? 'copied' : 'copiado'}`;
+          const lang = (document.documentElement.lang === 'en' ? 'en' : 'es') as Language;
+          const dict = dictionaries[lang] || dictionaries.es;
+          const copiedText = dict.bento.card_palette.copied;
+          if (toastMsg) toastMsg.textContent = `${color} — ${copiedText}`;
           toast.classList.remove("hidden");
           toast.classList.add("flex");
           setTimeout(() => {

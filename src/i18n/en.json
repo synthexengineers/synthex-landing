@@ -13,6 +13,7 @@
     "mobile_menu_open": "Open navigation menu",
     "mobile_menu_close": "Close navigation menu",
     "switch_lang_to": "Switch language to",
+    "services_tabs_label": "Service modalities",
     "close": "Close"
   },
   "nav": {
@@ -136,10 +137,12 @@
       "p2_title": "2. Cleanliness",
       "p2_desc": "Absolute clarity in source code and clean, well-spaced visual interfaces for effortless daily work.",
       "p3_title": "3. Quality & Security",
-      "p3_desc": "Secure-by-design development, systematic testing prior to every release, and continuous data protection."
+      "p3_desc": "Secure-by-design development, systematic testing prior to every release, and continuous data protection.",
+      "footer_note": "Architecture designed to stand the test of time."
     },
     "card_standards": {
       "badge": "Professional rigor",
+      "certification_badge": "Technical certification",
       "title": "Standards we follow",
       "desc": "We enforce established international standards to guarantee enterprise reliability:",
       "s1_code": "ISO/IEC 25010",
@@ -153,7 +156,8 @@
       "s3_desc": "Continuous verification and test-driven development (TDD) to prevent regressions.",
       "s4_code": "Clean Architecture",
       "s4_title": "Clean Architecture",
-      "s4_desc": "Clear separation of concerns, decoupled components, and long-term modular stability."
+      "s4_desc": "Clear separation of concerns, decoupled components, and long-term modular stability.",
+      "footer_note": "Systematic engineering methodology and continuous quality."
     }
   },
   "manifesto": {
@@ -211,7 +215,8 @@
       "mail_body_name": "Name",
       "mail_body_org": "Organization",
       "mail_body_context": "Inquiry Details",
-      "mail_body_sent_from": "Sent from synthex.dev"
+      "mail_body_sent_from": "Sent from synthex.dev",
+      "subject_request_prefix": "[Synthex] Inquiry: "
     }
   },
   "footer": {
@@ -253,7 +258,8 @@
     "footer_select": "↵ select",
     "footer_calc": "calc active",
     "spotlight_calc_title": "Spotlight Calculator",
-    "spotlight_copy_result": "Copy result ↵"
+    "spotlight_copy_result": "Copy result ↵",
+    "toast_copied": "copied to clipboard"
   },
   "services": {
     "common": {
@@ -434,7 +440,7 @@
       "section_desc": "A dedicated senior software and security engineer embedded in your agile sprints. Continuous support with an automatic rollover clause for unused hours.",
       "monthly": "per month",
       "monthly_vat": "/ mo (+ VAT)",
-      "effective_rate_label": "Effective rate:",
+      "effective_rate_label": "Effective rate",
       "save_monthly_prefix": "Save",
       "save_monthly_suffix": "/mo",
       "hours_monthly_pill": "hours / mo",
@@ -532,5 +538,13 @@
       "title": "Forensic Delimitation & Legal Framework",
       "text": "Synthex issues independent technical forensic diagnostic reports, remediation master plans, and adequacy audits. Under applicable EU and national legislation (Regulation EC 765/2008 and Spanish Industry Law 21/1992), official accredited certificates under standards such as ISO 27001 or ENS are legally reserved for accredited Certification Bodies under ISO/IEC 17021. Our deliverables constitute forensic engineering assessments and high-fidelity diagnostic audits, not regulated certifications."
     }
+  },
+  "not_found": {
+    "meta_title": "404 — Page Not Found • Synthex",
+    "meta_description": "The requested coordinate does not exist in system records.",
+    "status": "Status 404",
+    "title": "Page not found",
+    "desc": "The requested coordinate does not exist in the system architecture or has been relocated.",
+    "cta": "Return to Synthex"
   }
 }

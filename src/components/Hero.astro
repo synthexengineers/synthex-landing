@@ -198,6 +198,7 @@ const highlightWords = highlightText.split(" ");
 
 <script>
   import gsap from "gsap";
+  import { dictionaries, type Language } from "../i18n/client";
 
   function initHeroAnimation() {
     const prefersReducedMotion = window.matchMedia(
@@ -321,13 +322,10 @@ const highlightWords = highlightText.split(" ");
 
   // Re-partir texto en caracteres cuando cambia el idioma sin desbordar
   window.addEventListener("synthex:lang-changed", (e: any) => {
-    const lang = e.detail?.lang || "es";
-    const prefixText =
-      lang === "es"
-        ? "Ingeniería de software y ciberseguridad con"
-        : "Software engineering and cybersecurity with";
-    const highlightText =
-      lang === "es" ? "total transparencia." : "total transparency.";
+    const lang = (e.detail?.lang || "es") as Language;
+    const dict = dictionaries[lang] || dictionaries.es;
+    const prefixText = dict.hero.headline_prefix;
+    const highlightText = dict.hero.headline_highlight;
 
     const prefixEl = document.getElementById("hero-headline-prefix");
     const highlightEl = document.getElementById("hero-headline-highlight");

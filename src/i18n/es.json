@@ -13,6 +13,7 @@
     "mobile_menu_open": "Abrir menú de navegación",
     "mobile_menu_close": "Cerrar menú de navegación",
     "switch_lang_to": "Cambiar idioma a",
+    "services_tabs_label": "Modalidades de servicio",
     "close": "Cerrar"
   },
   "nav": {
@@ -136,10 +137,12 @@
       "p2_title": "2. Limpieza",
       "p2_desc": "Claridad absoluta en el código fuente e interfaces visuales diáfanas, ordenadas y con amplio aire para trabajar a diario.",
       "p3_title": "3. Seguridad y calidad",
-      "p3_desc": "Desarrollo seguro por diseño, pruebas sistemáticas antes de cada entrega y protección continua de la información."
+      "p3_desc": "Desarrollo seguro por diseño, pruebas sistemáticas antes de cada entrega y protección continua de la información.",
+      "footer_note": "Arquitectura concebida para resistir el paso del tiempo."
     },
     "card_standards": {
       "badge": "Rigor profesional",
+      "certification_badge": "Certificación técnica",
       "title": "Estándares que seguimos",
       "desc": "Aplicamos normas internacionales reconocidas para garantizar la fiabilidad del software:",
       "s1_code": "ISO/IEC 25010",
@@ -153,7 +156,8 @@
       "s3_desc": "Verificación continua y desarrollo guiado por pruebas (TDD) para evitar fallos.",
       "s4_code": "Clean Architecture",
       "s4_title": "Arquitectura limpia",
-      "s4_desc": "Separación clara de responsabilidades y modularidad duradera en el tiempo."
+      "s4_desc": "Separación clara de responsabilidades y modularidad duradera en el tiempo.",
+      "footer_note": "Metodología sistemática de ingeniería y calidad continua."
     }
   },
   "manifesto": {
@@ -211,7 +215,8 @@
       "mail_body_name": "Nombre",
       "mail_body_org": "Organización",
       "mail_body_context": "Detalle de la consulta",
-      "mail_body_sent_from": "Enviado desde synthex.dev"
+      "mail_body_sent_from": "Enviado desde synthex.dev",
+      "subject_request_prefix": "[Synthex] Solicitud: "
     }
   },
   "footer": {
@@ -253,7 +258,8 @@
     "footer_select": "↵ seleccionar",
     "footer_calc": "calc activa",
     "spotlight_calc_title": "Calculadora Spotlight",
-    "spotlight_copy_result": "Copiar resultado ↵"
+    "spotlight_copy_result": "Copiar resultado ↵",
+    "toast_copied": "copiado al portapapeles"
   },
   "services": {
     "common": {
@@ -434,7 +440,7 @@
       "section_desc": "Un perfil senior de ingeniería y seguridad integrado en tus sprints de desarrollo. Asistencia continua y cláusula de traspaso de horas no consumidas.",
       "monthly": "al mes",
       "monthly_vat": "/ mes (+ IVA)",
-      "effective_rate_label": "Tarifa efectiva:",
+      "effective_rate_label": "Tarifa efectiva",
       "save_monthly_prefix": "Ahorras",
       "save_monthly_suffix": "€/mes",
       "hours_monthly_pill": "horas / mes",
@@ -532,5 +538,13 @@
       "title": "Delimitación Pericial y Marco Legal",
       "text": "Synthex emite memorias periciales técnicas de diagnóstico, planes directores de remediación y auditorías de adecuación independiente. Conforme a la legislación vigente (Reglamento CE 765/2008 y Ley 21/1992 de Industria), la emisión de sellos y certificados oficiales acreditados en normas como ISO 27001 o ENS corresponde en exclusiva a Entidades de Certificación Acreditadas por ENAC bajo la norma ISO/IEC 17021. Nuestros informes constituyen pruebas periciales de ingeniería y diagnósticos previos de alta fidelidad, no certificaciones regladas."
     }
+  },
+  "not_found": {
+    "meta_title": "404 — Ruta No Encontrada • Synthex",
+    "meta_description": "La coordenada solicitada no existe en los registros del sistema.",
+    "status": "Estado 404",
+    "title": "Ruta no encontrada",
+    "desc": "La coordenada solicitada no existe en la arquitectura del sistema o ha sido reubicada.",
+    "cta": "Retornar a Synthex"
   }
 }

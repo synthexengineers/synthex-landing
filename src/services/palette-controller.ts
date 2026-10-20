@@ -1,4 +1,4 @@
-import { switchLanguageWithRipple, type Language } from '../i18n/client';
+import { switchLanguageWithRipple, dictionaries, type Language } from '../i18n/client';
 import { evaluateSpotlightMath } from './spotlight-calculator';
 
 /**
@@ -246,7 +246,9 @@ export function initPaletteController(): void {
         const toastMsg = document.getElementById('copy-toast-msg');
         if (toast && toastMsg) {
           const isEn = document.documentElement.lang === 'en';
-          toastMsg.textContent = `${text} ${isEn ? 'copied' : 'copiado'}`;
+          const dict = isEn ? dictionaries.en : dictionaries.es;
+          const toastCopied = dict.command_palette?.toast_copied || (isEn ? 'copied to clipboard' : 'copiado al portapapeles');
+          toastMsg.textContent = `${text} — ${toastCopied}`;
           toast.classList.remove('hidden');
           toast.classList.add('flex');
           setTimeout(() => {
@@ -268,7 +270,9 @@ export function initPaletteController(): void {
       const toastMsg = document.getElementById('copy-toast-msg');
       if (toast && toastMsg) {
         const isEn = document.documentElement.lang === 'en';
-        toastMsg.textContent = `${currentCalcResult} ${isEn ? 'copied' : 'copiado'}`;
+        const dict = isEn ? dictionaries.en : dictionaries.es;
+        const toastCopied = dict.command_palette?.toast_copied || (isEn ? 'copied to clipboard' : 'copiado al portapapeles');
+        toastMsg.textContent = `${currentCalcResult} — ${toastCopied}`;
         toast.classList.remove('hidden');
         toast.classList.add('flex');
         setTimeout(() => {

@@ -21,9 +21,12 @@ const t = useTranslations(lang);
       >
         {t.bento.card_standards.badge}
       </span>
-      <span class="text-sm font-mono text-white/50"
-        >Certificación Técnica</span
+      <span
+        class="text-sm font-mono text-white/50"
+        data-i18n="bento.card_standards.certification_badge"
       >
+        {t.bento.card_standards.certification_badge}
+      </span>
     </div>
     <h3
       class="text-xl md:text-2xl font-display font-bold text-white mb-2"
@@ -152,8 +155,8 @@ const t = useTranslations(lang);
         stroke-linejoin="round"
         d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
     </svg>
-    <span class="font-body text-sm text-white/80">
-      Metodología sistemática de ingeniería y calidad continua.
+    <span class="font-body text-sm text-white/80" data-i18n="bento.card_standards.footer_note">
+      {t.bento.card_standards.footer_note}
     </span>
   </div>
 </div>
