@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Language } from "../i18n/ui";
 import { getLocalizedServicesRoute } from "../config/services";
+import { LanguageSelectorPill } from "@synthex-engineers/refined-tech/astro";
 
 interface Props {
   currentLang: Language;
@@ -14,23 +15,12 @@ const targetLangName = targetLang === "es" ? "Español" : "English";
 const ariaLabel = `${currentLang.toUpperCase()} / ${targetLang.toUpperCase()} - ${t.a11y.switch_lang_to.replace('{lang}', targetLangName)}`;
 ---
 
-<!-- Selector de Idioma Inline Pill con Acento Pistacho y Transición Ripple (SRT-NAV-02) -->
-<a
-  href={targetHref}
-  id="lang-toggle-btn"
-  data-target-lang={targetLang}
-  class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none shrink-0"
-  aria-label={ariaLabel}
->
-  <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio shrink-0"></span>
-  <span class="lang-current-label text-brand-pistachio font-bold">
-    {currentLang.toUpperCase()}
-  </span>
-  <span class="text-white/30 font-light">/</span>
-  <span class="lang-target-label text-white/40 group-hover:text-white transition-colors">
-    {targetLang.toUpperCase()}
-  </span>
-</a>
+<!-- Selector de Idioma Inline Pill con Acento Pistacho y Transición Ripple (Canónico SRT) -->
+<LanguageSelectorPill
+  currentLang={currentLang}
+  targetHref={targetHref}
+  ariaLabel={ariaLabel}
+/>
 
 <script>
   import {

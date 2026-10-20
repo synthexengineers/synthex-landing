@@ -1,6 +1,6 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
-import { HelpTooltip } from '@synthex/refined-tech/astro';
+import { HelpTooltip } from '@synthex-engineers/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -120,8 +120,8 @@ const t = useTranslations(lang);
     <div class="text-center pt-4">
       <button
         type="button"
-        data-service-cta="Soporte Bajo Demanda (Estudio de Viabilidad)"
-        class="inline-flex py-4 px-8 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] items-center gap-2 cursor-pointer"
+        data-service-cta={t.services.on_demand.section_title}
+        class="inline-flex py-4 px-8 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-105 active:scale-95 items-center gap-2 cursor-pointer"
       >
         <span data-i18n="services.on_demand.cta">{t.services.on_demand.cta}</span>
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

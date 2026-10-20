@@ -167,10 +167,20 @@ describe('Plan Rediseño Landing SRT (v3) - Verificación Exhaustiva', () => {
         path.resolve(__dirname, '../components/LanguageSelector.astro'),
         'utf-8'
       );
+      expect(selectorFile).toContain('LanguageSelectorPill');
       expect(selectorFile).toContain('lang-toggle-btn');
-      expect(selectorFile).toContain('lang-current-label');
-      expect(selectorFile).toContain('lang-target-label');
       expect(selectorFile).toContain('switchLanguageWithRipple');
+
+      const pillFile = fs.readFileSync(
+        path.resolve(
+          __dirname,
+          '../../../synthex-refined-tech/src/components/library/language-selector-pill/astro/LanguageSelectorPill.astro'
+        ),
+        'utf-8'
+      );
+      expect(pillFile).toContain('lang-toggle-btn');
+      expect(pillFile).toContain('lang-current-label');
+      expect(pillFile).toContain('lang-target-label');
     });
 
     it('Navbar.astro expone los 4 enlaces de navegación principales', () => {
@@ -206,18 +216,17 @@ describe('Plan Rediseño Landing SRT (v3) - Verificación Exhaustiva', () => {
       expect(retainersFile).toContain('whitespace-nowrap');
     });
 
-    it('todas las tarjetas de precios usan contenedores estandarizados de precio y alineación de CTA con mt-auto pt-6', () => {
+    it('todas las tarjetas de precios usan cards de precio bg-white/[0.03] border-white/5 y alineación de CTA con mt-auto pt-6', () => {
       const fixedFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FixedProjectsGrid.astro'), 'utf-8');
       const flexFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FlexPacksSelector.astro'), 'utf-8');
       const retainersFile = fs.readFileSync(path.resolve(__dirname, '../components/services/RetainersCard.astro'), 'utf-8');
 
-      expect(fixedFile).toMatch(/min-h-\[1[12]0px\]/);
-      expect(flexFile).toMatch(/min-h-\[1[12]0px\]/);
-      expect(retainersFile).toMatch(/min-h-\[1[12]0px\]/);
-
       expect(fixedFile).toContain('mt-auto pt-6');
       expect(flexFile).toContain('mt-auto pt-6');
       expect(retainersFile).toContain('mt-auto pt-6');
+      expect(fixedFile).toContain('rounded-2xl bg-white/[0.03] border border-white/5');
+      expect(flexFile).toContain('rounded-2xl bg-white/[0.03] border border-white/5');
+      expect(retainersFile).toContain('rounded-2xl bg-white/[0.03] border border-white/5');
     });
   });
 });

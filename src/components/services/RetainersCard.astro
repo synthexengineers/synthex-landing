@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
 import { SERVICES_CATALOG } from '../../config/services';
-import { HelpTooltip } from '@synthex/refined-tech/astro';
+import { HelpTooltip } from '@synthex-engineers/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -32,12 +32,9 @@ const { retainers } = SERVICES_CATALOG;
       const planKey = plan.id as 'basic' | 'pro';
       const planData = t.services.retainers.items[planKey];
       const isPro = planKey === 'pro';
-      const standardMonthlyCost = plan.hoursPerMonth * 50;
-      const savingsMonthlyEur = standardMonthlyCost - plan.monthlyPriceEur;
-      const savingsPercent = Math.round((savingsMonthlyEur / standardMonthlyCost) * 100);
 
       return (
-        <article class={`p-6 sm:p-7 xl:p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
+        <article class={`p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
           isPro
             ? 'bg-brand-slate-dark/90 border-brand-pistachio shadow-glow-pistachio/15'
             : 'bg-brand-slate-dark/60 border-white/10 hover:border-brand-pistachio/30'
@@ -50,17 +47,14 @@ const { retainers } = SERVICES_CATALOG;
           )}
 
           <div class="flex-1 flex flex-col space-y-6">
-            <!-- Zona Superior: Horas Mensuales y Subtítulo -->
-            <div class="flex items-center justify-between gap-3">
+            <!-- Zona Superior: Horas Mensuales -->
+            <div class="flex items-center">
               <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-sm font-mono font-bold border border-brand-pistachio/30 whitespace-nowrap">
                 {plan.hoursPerMonth} <span class="ml-1" data-i18n="services.retainers.hours_monthly_pill">{t.services.retainers.hours_monthly_pill}</span>
               </span>
-              <span class="text-sm font-mono text-white/60 whitespace-nowrap" data-i18n={`services.retainers.items.${planKey}.subtitle`}>
-                {planData.subtitle}
-              </span>
             </div>
 
-            <!-- Título y Descripción -->
+            <!-- Título y Subtítulo -->
             <div class="space-y-2">
               <h3 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n={`services.retainers.items.${planKey}.title`}>
                 {planData.title}
@@ -70,23 +64,8 @@ const { retainers } = SERVICES_CATALOG;
               </p>
             </div>
 
-            <!-- Bloque de Precio Mensual Estandarizado (Limpio, con distribución vertical anti-desborde) -->
-            <div class="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3 min-h-[120px] flex flex-col justify-between">
-              <!-- Fila Superior: Tarifa periódica y badge de descuento -->
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono text-white/50 uppercase tracking-wider whitespace-nowrap" data-i18n="services.common.monthly_badge">
-                  {t.services.common.monthly_badge}
-                </span>
-                <span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs sm:text-sm font-mono font-bold whitespace-nowrap shrink-0"
-                  data-i18n="services.packs.discount_tag"
-                  data-i18n-params={JSON.stringify({ percent: savingsPercent })}
-                >
-                  {t.services.packs.discount_tag.replace('{percent}', savingsPercent.toString())}
-                </span>
-              </div>
-
-              <!-- Fila Central: Precio + Cuota Mensual -->
+            <!-- Bloque de Cuota y Coste/Hora (con card, sin tarifa pública única y cerrada) -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-2">
               <div class="flex items-baseline gap-2">
                 <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
                   {plan.monthlyPriceEur.toLocaleString('es-ES')} €
@@ -95,15 +74,8 @@ const { retainers } = SERVICES_CATALOG;
                   {t.services.retainers.monthly_vat}
                 </span>
               </div>
-
-              <!-- Fila Inferior: Tarifa horaria y Ahorro mensual -->
-              <div class="flex items-center justify-between gap-2 text-sm font-mono pt-3 border-t border-white/5">
-                <span class="text-brand-pistachio font-semibold whitespace-nowrap">
-                  <span data-i18n="services.retainers.effective_rate_label">{t.services.retainers.effective_rate_label}</span>: {plan.effectiveHourlyRateEur} {t.services.common.per_hour}
-                </span>
-                <span class="text-white/50 text-xs sm:text-sm whitespace-nowrap">
-                  <span data-i18n="services.retainers.save_monthly_prefix">{t.services.retainers.save_monthly_prefix}</span> {savingsMonthlyEur} <span data-i18n="services.retainers.save_monthly_suffix">{t.services.retainers.save_monthly_suffix}</span>
-                </span>
+              <div class="text-sm font-mono text-brand-pistachio font-semibold whitespace-nowrap pt-2 border-t border-white/5">
+                <span data-i18n="services.retainers.effective_rate_label">{t.services.retainers.effective_rate_label}</span>: {plan.effectiveHourlyRateEur} {t.services.common.per_hour}
               </div>
             </div>
 
@@ -184,8 +156,8 @@ const { retainers } = SERVICES_CATALOG;
           <div class="mt-auto pt-6">
             <button
               type="button"
-              data-service-cta={`Retainer (${planData.title})`}
-              class={`w-full py-4 px-6 rounded-full font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer ${
+              data-service-cta={`${planData.title} (${plan.hoursPerMonth} ${t.services.retainers.hours_monthly_pill})`}
+              class={`w-full py-4 px-6 rounded-full font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer ${
                 isPro
                   ? 'bg-brand-pistachio hover:bg-white text-brand-charcoal'
                   : 'bg-white/10 hover:bg-white hover:text-brand-charcoal text-white'

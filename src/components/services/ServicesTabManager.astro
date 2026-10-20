@@ -1,11 +1,11 @@
 ---
-import { useTranslations, type Language } from '../../i18n/ui';
-import FixedProjectsGrid from './FixedProjectsGrid.astro';
-import FlexPacksSelector from './FlexPacksSelector.astro';
-import RetainersCard from './RetainersCard.astro';
-import OnDemandCard from './OnDemandCard.astro';
-import ServicesFAQ from './ServicesFAQ.astro';
-import LegalDisclaimer from './LegalDisclaimer.astro';
+import { useTranslations, type Language } from "../../i18n/ui";
+import FixedProjectsGrid from "./FixedProjectsGrid.astro";
+import FlexPacksSelector from "./FlexPacksSelector.astro";
+import RetainersCard from "./RetainersCard.astro";
+import OnDemandCard from "./OnDemandCard.astro";
+import ServicesFAQ from "./ServicesFAQ.astro";
+import LegalDisclaimer from "./LegalDisclaimer.astro";
 
 interface Props {
   lang: Language;
@@ -15,7 +15,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-36 sm:pb-44 md:pb-52">
+<div
+  class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-36 sm:pb-44 md:pb-52"
+>
   <!-- Contenedor de Paneles de Servicios con Transición GSAP Fluida y Altura Estable (Cero Saltos) -->
   <div id="services-panels-container" class="relative">
     <!-- Panel 1: Ingeniería & Desarrollo de Software (Activo por defecto) -->
@@ -25,30 +27,55 @@ const t = useTranslations(lang);
       aria-labelledby="tab-btn-engineering"
       class="service-tab-panel space-y-12 sm:space-y-16"
     >
-      <span id="panel-packs" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
-      <span id="panel-turnkey" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
+      <span
+        id="panel-packs"
+        class="absolute -top-24 pointer-events-none"
+        aria-hidden="true"></span>
+      <span
+        id="panel-turnkey"
+        class="absolute -top-24 pointer-events-none"
+        aria-hidden="true"></span>
 
       <!-- Bloque de Proyectos a Medida y Modernización -->
-      <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-slateSurface/60 border border-slateBorder flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+      <div
+        class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-slateSurface/60 border border-slateBorder flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm"
+      >
         <div class="space-y-2 text-left">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-pistachio"></span>
-            <h3 class="text-lg sm:text-xl font-display font-bold text-white" data-i18n="services.packs.turnkey_title">
+            <h3
+              class="text-lg sm:text-xl font-display font-bold text-white"
+              data-i18n="services.packs.turnkey_title"
+            >
               {t.services.packs.turnkey_title}
             </h3>
           </div>
-          <p class="text-sm sm:text-base text-muted font-sans leading-relaxed max-w-xl" data-i18n="services.packs.turnkey_desc">
+          <p
+            class="text-sm sm:text-base text-muted font-sans leading-relaxed max-w-xl"
+            data-i18n="services.packs.turnkey_desc"
+          >
             {t.services.packs.turnkey_desc}
           </p>
         </div>
         <button
           type="button"
-          data-service-cta="Proyecto a Medida / Modernización"
+          data-service-cta={t.services.packs.turnkey_title}
           class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm transition-all duration-200 shrink-0 whitespace-nowrap cursor-pointer"
         >
-          <span data-i18n="services.packs.turnkey_cta">{t.services.packs.turnkey_cta}</span>
-          <svg class="w-4 h-4 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          <span data-i18n="services.packs.turnkey_cta"
+            >{t.services.packs.turnkey_cta}</span
+          >
+          <svg
+            class="w-4 h-4 text-pistachio"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
           </svg>
         </button>
       </div>
@@ -64,8 +91,14 @@ const t = useTranslations(lang);
       aria-labelledby="tab-btn-cybersecurity"
       class="service-tab-panel hidden opacity-0 space-y-16 sm:space-y-20"
     >
-      <span id="panel-fixed" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
-      <span id="panel-retainers" class="absolute -top-24 pointer-events-none" aria-hidden="true"></span>
+      <span
+        id="panel-fixed"
+        class="absolute -top-24 pointer-events-none"
+        aria-hidden="true"></span>
+      <span
+        id="panel-retainers"
+        class="absolute -top-24 pointer-events-none"
+        aria-hidden="true"></span>
       <FixedProjectsGrid lang={lang} />
       <RetainersCard lang={lang} />
     </div>
@@ -89,17 +122,25 @@ const t = useTranslations(lang);
 </div>
 
 <script>
-  import gsap from 'gsap';
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { dictionaries } from "../../i18n/client";
+
+  gsap.registerPlugin(ScrollTrigger);
 
   function setupServicesTabs() {
-    const nav = document.getElementById('services-tabs-nav');
-    const pill = document.getElementById('tab-pill-indicator');
-    const tabButtons = document.querySelectorAll<HTMLButtonElement>('.service-tab-btn');
-    const container = document.getElementById('services-panels-container');
+    const nav = document.getElementById("services-tabs-nav");
+    const pill = document.getElementById("tab-pill-indicator");
+    const tabButtons =
+      document.querySelectorAll<HTMLButtonElement>(".service-tab-btn");
+    const container = document.getElementById("services-panels-container");
 
     if (!nav || !pill || !tabButtons.length || !container) return;
 
-    let activeTab = document.querySelector<HTMLButtonElement>('.service-tab-btn[aria-selected="true"]') || tabButtons[0];
+    let activeTab =
+      document.querySelector<HTMLButtonElement>(
+        '.service-tab-btn[aria-selected="true"]',
+      ) || tabButtons[0];
     let isTransitioning = false;
 
     // Posicionamiento exacto de la pastilla indicadora con visibilidad garantizada
@@ -116,7 +157,7 @@ const t = useTranslations(lang);
           width: width,
           opacity: 1,
           duration: 0.35,
-          ease: 'power2.out',
+          ease: "power2.out",
         });
       }
     }
@@ -140,7 +181,7 @@ const t = useTranslations(lang);
     tabButtons.forEach((btn) => resizeObserver.observe(btn));
 
     // Escuchar evento personalizado de cambio de idioma en caliente
-    window.addEventListener('synthex:lang-changed', () => {
+    window.addEventListener("synthex:lang-changed", () => {
       requestAnimationFrame(() => {
         if (activeTab) updatePillPosition(activeTab, true);
       });
@@ -150,26 +191,30 @@ const t = useTranslations(lang);
     });
 
     // Activación programática o interactiva de pestañas con transición suave de altura
-    function activateTab(btn: HTMLButtonElement, immediate = false, scrollAnchorId?: string) {
+    function activateTab(
+      btn: HTMLButtonElement,
+      immediate = false,
+      scrollAnchorId?: string,
+    ) {
       if (btn === activeTab && !scrollAnchorId) return;
 
-      const targetPanelId = `panel-${btn.dataset.targetPanel?.replace('_', '-')}`;
+      const targetPanelId = `panel-${btn.dataset.targetPanel?.replace("_", "-")}`;
       const targetPanel = document.getElementById(targetPanelId);
-      const currentPanelId = `panel-${activeTab.dataset.targetPanel?.replace('_', '-')}`;
+      const currentPanelId = `panel-${activeTab.dataset.targetPanel?.replace("_", "-")}`;
       const currentPanel = document.getElementById(currentPanelId);
 
       if (!targetPanel || !currentPanel) return;
 
       // Actualizar estados visuales de los botones de pestaña
       tabButtons.forEach((b) => {
-        b.setAttribute('aria-selected', 'false');
-        b.classList.remove('text-brand-charcoal');
-        b.classList.add('text-white/70');
+        b.setAttribute("aria-selected", "false");
+        b.classList.remove("text-brand-charcoal");
+        b.classList.add("text-white/70");
       });
 
-      btn.setAttribute('aria-selected', 'true');
-      btn.classList.remove('text-white/70');
-      btn.classList.add('text-brand-charcoal');
+      btn.setAttribute("aria-selected", "true");
+      btn.classList.remove("text-white/70");
+      btn.classList.add("text-brand-charcoal");
       activeTab = btn;
 
       updatePillPosition(btn, immediate);
@@ -183,24 +228,37 @@ const t = useTranslations(lang);
           if (lenis) {
             lenis.scrollTo(targetAnchor, { offset: -90 });
           } else {
-            targetAnchor.scrollIntoView({ behavior: 'smooth' });
+            targetAnchor.scrollIntoView({ behavior: "smooth" });
           }
         }
       }
 
+      function notifyLayoutChange() {
+        ScrollTrigger.refresh();
+        const lenis = (window as any).__lenis;
+        if (lenis && typeof lenis.resize === "function") {
+          lenis.resize();
+        }
+      }
+
       if (immediate) {
-        currentPanel.classList.add('hidden');
+        currentPanel.classList.add("hidden");
         gsap.set(currentPanel, { opacity: 0, y: -6 });
-        targetPanel.classList.remove('hidden');
+        targetPanel.classList.remove("hidden");
         gsap.set(targetPanel, { opacity: 1, y: 0 });
         if (scrollAnchorId) {
           setTimeout(scrollToAnchor, 60);
         }
+        notifyLayoutChange();
         return;
       }
 
       isTransitioning = true;
-      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      btn.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
 
       const panelContainer = container;
       if (!panelContainer) return;
@@ -216,10 +274,10 @@ const t = useTranslations(lang);
         opacity: 0,
         y: -6,
         duration: 0.15,
-        ease: 'power1.in',
+        ease: "power1.in",
         onComplete: () => {
-          currentPanel.classList.add('hidden');
-          targetPanel.classList.remove('hidden');
+          currentPanel.classList.add("hidden");
+          targetPanel.classList.remove("hidden");
 
           gsap.set(targetPanel, { opacity: 0, y: 8 });
           const targetHeight = targetPanel.offsetHeight;
@@ -227,11 +285,12 @@ const t = useTranslations(lang);
           gsap.to(panelContainer, {
             minHeight: targetHeight,
             duration: 0.3,
-            ease: 'power2.out',
+            ease: "power2.out",
             onComplete: () => {
-              panelContainer.style.minHeight = '';
+              panelContainer.style.minHeight = "";
               isTransitioning = false;
               scrollToAnchor();
+              notifyLayoutChange();
             },
           });
 
@@ -239,14 +298,14 @@ const t = useTranslations(lang);
             opacity: 1,
             y: 0,
             duration: 0.3,
-            ease: 'power2.out',
+            ease: "power2.out",
           });
         },
       });
     }
 
     tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener("click", () => {
         if (btn === activeTab || isTransitioning) return;
         activateTab(btn, false);
       });
@@ -254,87 +313,131 @@ const t = useTranslations(lang);
 
     // Enrutamiento reactivo por Hash (#panel-fixed, #panel-retainers, #panel-packs, #panel-on-demand)
     function handleHashRoute(immediate = false) {
-      const hash = window.location.hash.toLowerCase().replace('#', '');
+      const hash = window.location.hash.toLowerCase().replace("#", "");
       if (!hash) return;
 
-      if (hash === 'panel-fixed' || hash === 'fixed' || hash === 'panel-cybersecurity' || hash === 'cybersecurity') {
-        const btn = document.getElementById('tab-btn-cybersecurity') as HTMLButtonElement | null;
-        if (btn) activateTab(btn, immediate, 'panel-fixed');
-      } else if (hash === 'panel-retainers' || hash === 'retainers') {
-        const btn = document.getElementById('tab-btn-cybersecurity') as HTMLButtonElement | null;
-        if (btn) activateTab(btn, immediate, 'panel-retainers');
-      } else if (hash === 'panel-on-demand' || hash === 'on-demand' || hash === 'on_demand') {
-        const btn = document.getElementById('tab-btn-on-demand') as HTMLButtonElement | null;
-        if (btn) activateTab(btn, immediate, 'panel-on-demand');
-      } else if (hash === 'panel-turnkey' || hash === 'turnkey') {
-        const btn = document.getElementById('tab-btn-engineering') as HTMLButtonElement | null;
-        if (btn) activateTab(btn, immediate, 'panel-turnkey');
-      } else if (hash === 'panel-packs' || hash === 'packs' || hash === 'panel-engineering' || hash === 'engineering') {
-        const btn = document.getElementById('tab-btn-engineering') as HTMLButtonElement | null;
-        if (btn) activateTab(btn, immediate, 'panel-packs');
-      } else if (hash === 'panel-faq' || hash === 'faq') {
-        const targetAnchor = document.getElementById('panel-faq');
+      if (
+        hash === "panel-fixed" ||
+        hash === "fixed" ||
+        hash === "panel-cybersecurity" ||
+        hash === "cybersecurity"
+      ) {
+        const btn = document.getElementById(
+          "tab-btn-cybersecurity",
+        ) as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, "panel-fixed");
+      } else if (hash === "panel-retainers" || hash === "retainers") {
+        const btn = document.getElementById(
+          "tab-btn-cybersecurity",
+        ) as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, "panel-retainers");
+      } else if (
+        hash === "panel-on-demand" ||
+        hash === "on-demand" ||
+        hash === "on_demand"
+      ) {
+        const btn = document.getElementById(
+          "tab-btn-on-demand",
+        ) as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, "panel-on-demand");
+      } else if (hash === "panel-turnkey" || hash === "turnkey") {
+        const btn = document.getElementById(
+          "tab-btn-engineering",
+        ) as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, "panel-turnkey");
+      } else if (
+        hash === "panel-packs" ||
+        hash === "packs" ||
+        hash === "panel-engineering" ||
+        hash === "engineering"
+      ) {
+        const btn = document.getElementById(
+          "tab-btn-engineering",
+        ) as HTMLButtonElement | null;
+        if (btn) activateTab(btn, immediate, "panel-packs");
+      } else if (hash === "panel-faq" || hash === "faq") {
+        const targetAnchor = document.getElementById("panel-faq");
         if (targetAnchor) {
           const lenis = (window as any).__lenis;
           if (lenis) {
             lenis.scrollTo(targetAnchor, { offset: -90 });
           } else {
-            targetAnchor.scrollIntoView({ behavior: 'smooth' });
+            targetAnchor.scrollIntoView({ behavior: "smooth" });
           }
         }
       }
     }
 
     handleHashRoute(true);
-    window.addEventListener('hashchange', () => handleHashRoute(false));
+    window.addEventListener("hashchange", () => handleHashRoute(false));
 
     // Reajustar la pastilla si cambia el tamaño de ventana
-    window.addEventListener('resize', () => {
+    window.addEventListener("resize", () => {
       if (activeTab) updatePillPosition(activeTab, true);
     });
   }
 
   // Manejo de botones CTA de servicios hacia el formulario de contacto
   function setupServiceCTAs() {
-    document.querySelectorAll<HTMLElement>('[data-service-cta]').forEach((btn) => {
-      if ((btn as any).__synthexCTABound) return;
-      (btn as any).__synthexCTABound = true;
+    document
+      .querySelectorAll<HTMLElement>("[data-service-cta]")
+      .forEach((btn) => {
+        if ((btn as any).__synthexCTABound) return;
+        (btn as any).__synthexCTABound = true;
 
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const serviceName = btn.getAttribute('data-service-cta') || '';
-        const subjectInput = document.getElementById('footer-contact-subject') as HTMLInputElement | null;
-        const targetSection = document.getElementById('contacto');
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const serviceName = btn.getAttribute("data-service-cta") || "";
+          const subjectInput = document.getElementById(
+            "footer-contact-subject",
+          ) as HTMLInputElement | null;
+          const targetSection = document.getElementById("contacto");
 
-        if (!targetSection) return;
+          if (!targetSection) return;
 
-        // Prellenar asunto en el formulario
-        if (subjectInput && serviceName) {
-          subjectInput.value = `[Synthex] Solicitud: ${serviceName}`;
+          // Prellenar asunto en el formulario
+          if (subjectInput && serviceName) {
+            const isEn = document.documentElement.lang === "en";
+            const dict = isEn ? dictionaries.en : dictionaries.es;
+            const subjectPrefix =
+              dict.contact?.form?.subject_request_prefix ||
+              (isEn ? "[Synthex] Inquiry: " : "[Synthex] Solicitud: ");
+            subjectInput.value = `${subjectPrefix}${serviceName}`;
 
-          // Micro-animación de destello temporal en el input
-          subjectInput.classList.add('ring-2', 'ring-brand-pistachio', 'bg-brand-pistachio/10');
-          setTimeout(() => {
-            subjectInput.classList.remove('ring-2', 'ring-brand-pistachio', 'bg-brand-pistachio/10');
-          }, 2000);
-        }
+            // Micro-animación de destello temporal en el input
+            subjectInput.classList.add(
+              "ring-2",
+              "ring-brand-pistachio",
+              "bg-brand-pistachio/10",
+            );
+            setTimeout(() => {
+              subjectInput.classList.remove(
+                "ring-2",
+                "ring-brand-pistachio",
+                "bg-brand-pistachio/10",
+              );
+            }, 2000);
+          }
 
-        // Scroll asistido suave
-        const lenis = (window as any).__lenis;
-        if (lenis) {
-          lenis.scrollTo(targetSection, { offset: -80 });
-        } else {
-          const targetY = targetSection.getBoundingClientRect().top + window.pageYOffset - 80;
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-        }
+          // Scroll asistido suave
+          const lenis = (window as any).__lenis;
+          if (lenis) {
+            lenis.scrollTo(targetSection, { offset: -80 });
+          } else {
+            const targetY =
+              targetSection.getBoundingClientRect().top +
+              window.pageYOffset -
+              80;
+            window.scrollTo({ top: targetY, behavior: "smooth" });
+          }
 
-        if (subjectInput) {
-          setTimeout(() => {
-            subjectInput.focus();
-          }, 600);
-        }
+          if (subjectInput) {
+            setTimeout(() => {
+              subjectInput.focus();
+            }, 600);
+          }
+        });
       });
-    });
   }
 
   function initServices() {
@@ -343,6 +446,6 @@ const t = useTranslations(lang);
   }
 
   initServices();
-  document.addEventListener('astro:page-load', initServices);
-  window.addEventListener('synthex:page-ready', initServices);
+  document.addEventListener("astro:page-load", initServices);
+  window.addEventListener("synthex:page-ready", initServices);
 </script>

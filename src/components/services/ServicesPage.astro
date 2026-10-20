@@ -28,7 +28,7 @@ const servicesJsonLd = {
     {
       '@type': 'Service',
       '@id': `${canonicalUrl}#security-audits`,
-      name: isEs ? 'Auditorías de Ciberseguridad y Pentesting' : 'Cybersecurity Audits & Penetration Testing',
+      name: t.solutions.security.title,
       provider: {
         '@type': 'Organization',
         name: SITE_CONFIG.corporateName,
@@ -37,29 +37,31 @@ const servicesJsonLd = {
       offers: [
         {
           '@type': 'Offer',
-          name: isEs ? 'Auditoría Web & API' : 'Web & API Security Audit',
+          name: t.services.fixed.items.web_api.title,
           price: '2400.00',
           priceCurrency: 'EUR',
-          description: isEs ? 'Pentesting estándar con RoE y retesting a 30 días incluido' : 'Standard penetration testing with RoE and 30-day retesting included',
+          description: t.services.fixed.items.web_api.subtitle,
         },
         {
           '@type': 'Offer',
-          name: isEs ? 'Auditoría Full-Stack (Web + Móvil)' : 'Full-Stack Security Audit (Web + Mobile)',
+          name: t.services.fixed.items.full_stack.title,
           price: '3900.00',
           priceCurrency: 'EUR',
+          description: t.services.fixed.items.full_stack.subtitle,
         },
         {
           '@type': 'Offer',
-          name: isEs ? 'Auditoría de Adecuación NIS2 / ENS' : 'NIS2 / ENS Compliance Audit',
+          name: t.services.fixed.items.nis2_ens.title,
           price: '2800.00',
           priceCurrency: 'EUR',
+          description: t.services.fixed.items.nis2_ens.subtitle,
         },
       ],
     },
     {
       '@type': 'Service',
       '@id': `${canonicalUrl}#software-engineering-packs`,
-      name: isEs ? 'Bolsas de Horas de Ingeniería de Software' : 'Software Engineering Flex Packs',
+      name: t.solutions.software.title,
       provider: {
         '@type': 'Organization',
         name: SITE_CONFIG.corporateName,
@@ -68,19 +70,19 @@ const servicesJsonLd = {
       offers: [
         {
           '@type': 'Offer',
-          name: 'Pack Starter (20h)',
+          name: `${t.services.packs.items.starter.title} (20h)`,
           price: '900.00',
           priceCurrency: 'EUR',
         },
         {
           '@type': 'Offer',
-          name: 'Pack Growth (40h)',
+          name: `${t.services.packs.items.growth.title} (40h)`,
           price: '1700.00',
           priceCurrency: 'EUR',
         },
         {
           '@type': 'Offer',
-          name: 'Pack Enterprise (60h)',
+          name: `${t.services.packs.items.enterprise.title} (60h)`,
           price: '2400.00',
           priceCurrency: 'EUR',
         },

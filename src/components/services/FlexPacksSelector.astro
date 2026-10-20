@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
-import { SERVICES_CATALOG, calculatePackSavings } from '../../config/services';
-import { HelpTooltip } from '@synthex/refined-tech/astro';
+import { SERVICES_CATALOG } from '../../config/services';
+import { HelpTooltip } from '@synthex-engineers/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -27,17 +27,14 @@ const { flexPacks } = SERVICES_CATALOG;
   </div>
 
   <!-- Cuadrícula de 3 Bolsas de Horas con Amplio Aire Visual y Estructura Clara -->
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-stretch max-w-7xl mx-auto pt-2">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto pt-2">
     {flexPacks.map((pack) => {
       const packKey = pack.id as 'starter' | 'growth' | 'enterprise';
       const packData = t.services.packs.items[packKey];
-      const savings = calculatePackSavings(pack);
       const isGrowth = packKey === 'growth';
-      const standardCost = pack.hours * 50;
-      const savingsEur = standardCost - pack.priceEur;
 
       return (
-        <article class={`p-6 sm:p-7 xl:p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
+        <article class={`p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
           isGrowth
             ? 'bg-brand-slate-dark/90 border-brand-pistachio shadow-glow-pistachio/15'
             : 'bg-brand-slate-dark/60 border-white/10 hover:border-brand-pistachio/30'
@@ -60,7 +57,7 @@ const { flexPacks } = SERVICES_CATALOG;
               </span>
             </div>
 
-            <!-- Título y Descripción con Tipografía Cómoda y Espaciosa -->
+            <!-- Título y Subtítulo -->
             <div class="space-y-2">
               <h3 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n={`services.packs.items.${packKey}.title`}>
                 {packData.title}
@@ -70,23 +67,8 @@ const { flexPacks } = SERVICES_CATALOG;
               </p>
             </div>
 
-            <!-- Bloque de Precio Estandarizado (Limpio, con distribución vertical anti-desborde) -->
-            <div class="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3 min-h-[120px] flex flex-col justify-between">
-              <!-- Fila Superior de Tarifa y Badge de Descuento (Amplio espacio para ambos sin competir con el precio) -->
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono text-white/50 uppercase tracking-wider whitespace-nowrap" data-i18n="services.common.closed_rate">
-                  {t.services.common.closed_rate}
-                </span>
-                <span
-                  class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-pistachio/20 text-brand-pistachio text-xs sm:text-sm font-mono font-bold whitespace-nowrap shrink-0"
-                  data-i18n="services.packs.discount_tag"
-                  data-i18n-params={JSON.stringify({ percent: savings })}
-                >
-                  {t.services.packs.discount_tag.replace('{percent}', savings.toString())}
-                </span>
-              </div>
-
-              <!-- Fila Central: Precio Destacado + IVA -->
+            <!-- Bloque de Precio Estandarizado (con card, sin tarifa pública única y cerrada) -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/5 space-y-2">
               <div class="flex items-baseline gap-2">
                 <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
                   {pack.priceEur.toLocaleString('es-ES')} €
@@ -95,19 +77,8 @@ const { flexPacks } = SERVICES_CATALOG;
                   {t.services.common.vat}
                 </span>
               </div>
-
-              <!-- Fila Inferior: Tarifa horaria y ahorro estimado -->
-              <div class="flex items-center justify-between gap-3 text-sm font-mono pt-3 border-t border-white/5">
-                <span class="text-brand-pistachio font-semibold whitespace-nowrap">
-                  {pack.hourlyRateEur.toFixed(2).replace('.', ',')} {t.services.common.per_hour}
-                </span>
-                <span
-                  class="text-white/50 text-xs sm:text-sm whitespace-nowrap"
-                  data-i18n="services.packs.save_label"
-                  data-i18n-params={JSON.stringify({ amount: savingsEur.toLocaleString('es-ES') })}
-                >
-                  {t.services.packs.save_label.replace('{amount}', savingsEur.toLocaleString('es-ES'))}
-                </span>
+              <div class="text-sm font-mono text-brand-pistachio font-semibold whitespace-nowrap pt-2 border-t border-white/5">
+                {pack.hourlyRateEur.toFixed(2).replace('.', ',')} {t.services.common.per_hour}
               </div>
             </div>
 
@@ -170,8 +141,8 @@ const { flexPacks } = SERVICES_CATALOG;
           <div class="mt-auto pt-6">
             <button
               type="button"
-              data-service-cta={`Bolsa de Horas (${packData.title} ${pack.hours}h)`}
-              class={`w-full py-4 px-6 rounded-full font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer ${
+              data-service-cta={`${packData.title} (${pack.hours} ${t.services.common.hours_suffix})`}
+              class={`w-full py-4 px-6 rounded-full font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer ${
                 isGrowth
                   ? 'bg-brand-pistachio hover:bg-white text-brand-charcoal'
                   : 'bg-white/10 hover:bg-white hover:text-brand-charcoal text-white'
