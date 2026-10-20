@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import tokens, { colors } from '@synthex-engineers/refined-tech/tokens';
-import preset from '@synthex-engineers/refined-tech/tailwind-preset';
+import * as presetModule from '@synthex-engineers/refined-tech/tailwind-preset';
+const preset = (presetModule as any).default || (presetModule as any).preset || presetModule;
 import { tokens as rootTokens, registry } from '@synthex-engineers/refined-tech';
 import * as ReactComponents from '@synthex-engineers/refined-tech/react';
 
