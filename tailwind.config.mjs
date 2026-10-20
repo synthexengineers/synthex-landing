@@ -6,7 +6,11 @@ export default {
   future: {
     hoverOnlyWhenSupported: true,
   },
-  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  content: [
+    './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}',
+    './node_modules/@synthex-engineers/refined-tech/dist/**/*.{astro,js}',
+    '../../node_modules/@synthex-engineers/refined-tech/dist/**/*.{astro,js}',
+  ],
   darkMode: 'class',
   theme: {
     extend: {

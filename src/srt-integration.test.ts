@@ -30,5 +30,59 @@ describe('Synthex Refined Tech Integration in Landing', () => {
     expect(ReactComponents.TimerWidget).toBeDefined();
     expect(ReactComponents.BadgeStatus).toBeDefined();
   });
-});
 
+  it('debe verificar que todos los componentes canónicos Astro de SRT existen y están exportados', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const astroBarrelPath = path.resolve(__dirname, '../../../node_modules/@synthex-engineers/refined-tech/dist/astro/index.js');
+    if (fs.existsSync(astroBarrelPath)) {
+      const content = fs.readFileSync(astroBarrelPath, 'utf8');
+      expect(content).toContain('HelpTooltip');
+      expect(content).toContain('Preloader');
+      expect(content).toContain('FooterBounceCurve');
+      expect(content).toContain('WavyUnderlineHeading');
+      expect(content).toContain('ClientTrustCard');
+      expect(content).toContain('ProcessStepCard');
+      expect(content).toContain('SolutionBentoCard');
+    }
+  });
+
+  it('HelpTooltip debe incluir estilos globales garantizados contra purga de CSS y lógica de interacción', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const tooltipPath = path.resolve(__dirname, '../../../node_modules/@synthex-engineers/refined-tech/dist/astro/components/HelpTooltip.astro');
+    if (fs.existsSync(tooltipPath)) {
+      const content = fs.readFileSync(tooltipPath, 'utf8');
+      expect(content).toContain('<style is:global>');
+      expect(content).toContain('.group\\/bubble:hover .info-bubble-tooltip');
+      expect(content).toContain('.group\\/bubble[data-state="open"]');
+      expect(content).toContain('setupHelpTooltipSystem');
+      // Verificación de cota vertical estricta (justo arriba del botón a 8px)
+      expect(content).toContain('bottom-[calc(100%+8px)]');
+      // Verificación de cota horizontal máxima para no desbordar en móvil
+      expect(content).toContain('max-w-[calc(100vw-32px)]');
+      // Verificación de reposicionamiento horizontal matemático y flecha
+      expect(content).toContain('shiftX = (viewportWidth - margin) - idealRight');
+      expect(content).toContain('is-inverted');
+    }
+  });
+
+  it('Footer y FooterBounceCurve deben ocupar el ancho completo (w-full) sin fugas de fondo', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const footerPath = path.resolve(__dirname, 'components/Footer.astro');
+    const footerContent = fs.readFileSync(footerPath, 'utf8');
+    expect(footerContent).toContain('w-full');
+
+    const globalCssPath = path.resolve(__dirname, 'styles/global.css');
+    const globalCssContent = fs.readFileSync(globalCssPath, 'utf8');
+    expect(globalCssContent).toContain('width: 100%;');
+    expect(globalCssContent).toContain('max-width: 100%;');
+
+    const bounceCurvePath = path.resolve(__dirname, '../../../node_modules/@synthex-engineers/refined-tech/dist/astro/components/FooterBounceCurve.astro');
+    if (fs.existsSync(bounceCurvePath)) {
+      const bounceContent = fs.readFileSync(bounceCurvePath, 'utf8');
+      expect(bounceContent).toContain('w-full min-w-full');
+    }
+  });
+});

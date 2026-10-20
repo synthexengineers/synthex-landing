@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
+import { WavyUnderlineHeading } from '@synthex-engineers/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -13,33 +14,16 @@ const titleHighlight = t.services.hero.title_highlight;
 ---
 
 <section class="relative pt-32 pb-12 sm:pt-40 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
-  <!-- Titular Monumental con Subrayado Ondulado Trazado GSAP (Outfit) -->
-  <h1
-    class="text-3xl sm:text-5xl md:text-6xl font-display font-black text-white tracking-tight leading-[1.15] mb-6 max-w-4xl mx-auto select-none"
-  >
-    <span class="inline relative z-10" data-i18n="services.hero.title_prefix">{titlePrefix}</span>{" "}
-    <span class="services-hero-highlight inline-block relative text-brand-pistachio">
-      <span class="relative z-10" data-i18n="services.hero.title_highlight">{titleHighlight}</span>
-      <svg
-        id="services-wavy-underline"
-        class="absolute left-0 -bottom-2 sm:-bottom-3 w-full h-3 sm:h-4 overflow-visible pointer-events-none z-10"
-        style="opacity: 0; visibility: hidden;"
-        viewBox="0 0 300 16"
-        preserveAspectRatio="none"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          id="services-wavy-path"
-          d="M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9"
-          stroke="#E0F9B5"
-          stroke-width="3"
-          stroke-linecap="round"
-          style="stroke-dasharray: 450; stroke-dashoffset: 450; opacity: 0;"
-        ></path>
-      </svg>
-    </span>
-  </h1>
+  <!-- Titular Monumental con Subrayado Ondulado Trazado GSAP (Canónico SRT) -->
+  <WavyUnderlineHeading
+    as="h1"
+    headingClass="text-3xl sm:text-5xl md:text-6xl font-display font-black text-white tracking-tight leading-[1.15] mb-6 max-w-4xl mx-auto select-none"
+    prefixText={titlePrefix}
+    highlightText={titleHighlight}
+    prefixI18nKey="services.hero.title_prefix"
+    highlightI18nKey="services.hero.title_highlight"
+    id="services-wavy-hero"
+  />
 
   <!-- Subtítulo Ergonómico -->
   <p
@@ -112,42 +96,3 @@ const titleHighlight = t.services.hero.title_highlight;
   </div>
 </section>
 
-<script>
-  import gsap from 'gsap';
-
-  function initServicesWavyUnderline() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const underlineSvg = document.getElementById('services-wavy-underline');
-    const underlinePath = document.getElementById('services-wavy-path') as SVGPathElement | null;
-
-    if (!underlineSvg || !underlinePath) return;
-
-    if (prefersReducedMotion) {
-      gsap.set(underlineSvg, { opacity: 1, visibility: 'visible' });
-      gsap.set(underlinePath, { strokeDashoffset: 0, opacity: 1 });
-      return;
-    }
-
-    const pathLength = Math.ceil(underlinePath.getTotalLength()) + 20;
-    gsap.set(underlinePath, {
-      strokeDasharray: pathLength,
-      strokeDashoffset: pathLength,
-      opacity: 1,
-    });
-
-    gsap.timeline({ delay: 0.15 })
-      .set(underlineSvg, { visibility: 'visible' })
-      .to(underlineSvg, {
-        opacity: 1,
-        duration: 0.05,
-      })
-      .to(underlinePath, {
-        strokeDashoffset: 0,
-        duration: 0.65,
-        ease: 'power2.inOut',
-      });
-  }
-
-  initServicesWavyUnderline();
-  document.addEventListener('astro:page-load', initServicesWavyUnderline);
-</script>

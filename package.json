@@ -1,7 +1,7 @@
 {
   "name": "synthex-landing",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Sitio web institucional oficial de Synthex - Estudio de software y tecnología de alta precisión",
   "scripts": {
@@ -16,12 +16,12 @@
     "@astrojs/check": "^0.9.10",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/tailwind": "^5.1.5",
+    "@synthex-engineers/refined-tech": "^1.0.3",
     "astro": "^7.3.3",
     "gsap": "^3.12.7",
     "lenis": "^1.1.20",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.9.3",
-    "@synthex-engineers/refined-tech": "^1.0.0"
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@emnapi/runtime": "^1.11.3",
