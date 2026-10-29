@@ -379,7 +379,7 @@ const navActs: NavActItem[] = [
 
   if (
     (window as any).__synthexPageReady ||
-    sessionStorage.getItem("synthex_preloaded_session")
+    (() => { try { return Boolean(sessionStorage.getItem("synthex_preloaded_session")); } catch { return Boolean((window as any).__synthex_synthex_preloaded_session); } })()
   ) {
     startManifesto();
   } else {

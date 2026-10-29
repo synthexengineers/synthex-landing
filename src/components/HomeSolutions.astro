@@ -141,7 +141,9 @@ const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
     initHomeSolutionsAnimation();
   }
 
-  if ((window as any).__synthexPageReady || sessionStorage.getItem('synthex_preloaded_session')) {
+  let isPreloaded = false;
+  try { isPreloaded = Boolean(sessionStorage.getItem('synthex_preloaded_session')); } catch { isPreloaded = Boolean((window as any).__synthex_synthex_preloaded_session); }
+  if ((window as any).__synthexPageReady || isPreloaded) {
     start();
   } else {
     window.addEventListener('synthex:page-ready', start, { once: true });

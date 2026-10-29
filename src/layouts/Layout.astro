@@ -147,7 +147,8 @@ const jsonLd = {
 
     <!-- Control Síncrono de Precarga para Erradicar FOUC -->
     <script is:inline>
-      if (sessionStorage.getItem("synthex_preloaded_session")) {
+      let isPre = false; try { isPre = Boolean(sessionStorage.getItem("synthex_preloaded_session")); } catch {}
+      if (isPre) {
         document.documentElement.classList.add("synthex-preloaded");
       }
     </script>
@@ -216,7 +217,7 @@ const jsonLd = {
         (window as any).__lenis = lenis;
 
         if (
-          !sessionStorage.getItem("synthex_preloaded_session") &&
+          !(() => { try { return Boolean(sessionStorage.getItem("synthex_preloaded_session")); } catch { return false; } })() &&
           !(window as any).__synthexPageReady
         ) {
           lenis.stop();
