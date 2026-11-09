@@ -23,7 +23,7 @@ export function buildContactMailto(
   options: BuildMailtoOptions = {}
 ): string {
   const lang = options.lang || 'es';
-  const targetEmail = options.targetEmail || 'contacto@synthex.dev';
+  const targetEmail = options.targetEmail || 'synthexengineers@gmail.com';
 
   const isEn = lang === 'en';
   const defaultSubject = isEn ? 'Engineering Inquiry' : 'Consulta de Ingeniería';
@@ -33,7 +33,7 @@ export function buildContactMailto(
   const lblEmail = isEn ? 'Work email' : 'Correo corporativo';
   const lblOrg = isEn ? 'Organization' : 'Organización';
   const lblDetails = isEn ? 'Inquiry details' : 'Detalle de la Consulta';
-  const lblSentFrom = isEn ? 'Sent from synthex.dev' : 'Enviado desde synthex.dev';
+  const lblSentFrom = isEn ? 'Sent from synthex-engineers.netlify.app' : 'Enviado desde synthex-engineers.netlify.app';
 
   const name = data.name.trim();
   const email = data.email.trim();

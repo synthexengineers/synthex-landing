@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   description: 'Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero.',
   url: 'https://synthex-engineers.netlify.app',
   domain: 'synthex-engineers.netlify.app',
-  contactEmail: 'danielmarchenajimenez2002@gmail.com',
+  contactEmail: 'synthexengineers@gmail.com',
   location: 'Huelva, España',
   foundedYear: 2026,
   links: {

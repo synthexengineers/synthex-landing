@@ -299,9 +299,14 @@ brand/landing/
     - Suite Vitest ampliada a 117 tests unitarios pasando en verde (13 archivos de test), incluyendo 9 pruebas unitarias específicas de prevención de congelación y erradicación de saltos en caracteres (`src/services/ios-freeze-prevention.test.ts`).
     - Suite de Synthex Refined Tech con 15/15 tests en verde.
     - `astro check` ejecutado con 0 errores, 0 warnings y 0 hints, y compilación estática de producción (`npm run build:landing`) completada exitosamente generando 8 rutas estáticas en `dist/`.
-  - **Corrección de Salto Descendente en Caracteres del Titular (`Hero.astro`):**
-    - *Causa del Salto:* Los caracteres `.hero-char` poseían la clase CSS `transform translate-y-3` en el marcado HTML (`--tw-translate-y: 0.75rem / 12px`). Al animar los caracteres hacia `y: 0` con `clearProps: "transform"` dentro de un tween con `stagger`, GSAP eliminaba la propiedad inline `style="transform: ..."` exactamente al concluir el tween de cada letra individual (0.35s). Al desaparecer la regla inline que sobreescribía la clase, el navegador reaplicaba de golpe la clase CSS `translate-y-3`, provocando que cada letra saltase 12px hacia abajo de forma escalonada justo tras aparecer.
-    - *Solución Definitiva:* Se eliminó la clase `transform translate-y-3` del marcado HTML de `.hero-char` (dejando únicamente `hero-char inline-block opacity-0`), se sustituyó el tween por `masterHeroTl.fromTo(chars, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", stagger: 0.022 })` sin `clearProps` individual en el stagger. Al alcanzar `y: 0`, los caracteres permanecen inmóviles en su posición natural sin saltos visuales ni parpadeos.
+  - **2026-11-09 (Release v1.0.3 - Sustitución de Mailto por Netlify Forms Nativo, Correo Corporativo y Limpieza TDD):**
+    - Estandarizado el correo corporativo de contacto en `src/config/site.ts`, `ContactCard.astro` y `contact-mailto.ts` a `synthexengineers@gmail.com`.
+    - El correo personal de [[Daniel Marchena Jiménez]] (`danielmarchenajimenez2002@gmail.com`) queda preservado y catalogado formalmente en el Vault (`vault/Personas/Daniel Marchena Jiménez.md`) y en la memoria global del usuario.
+    - Sustituido el antiguo comportamiento `mailto:` dependiente de cliente de escritorio (que no enviaba datos en navegadores y abría Outlook como borrador) por **Netlify Forms nativo con envío AJAX directo** (`data-netlify="true"` y `fetch("/")`), proporcionando estado de carga, confirmación de éxito en la propia tarjeta, reseteo de formulario, botón para copiar correo con badge dinámico y acceso directo a Gmail Web.
+    - Erradicada la referencia al dominio obsoleto `synthex.dev` por `synthex-engineers.netlify.app`.
+    - Saneada la prueba unitaria en `src/services/ios-freeze-prevention.test.ts` asegurando compatibilidad con `fromTo` y `clearProps: "transform"`.
+    - Validada la suite de Vitest (116/116 tests en verde) y compilación estática `astro check && astro build` exitosa con 0 errores y 0 advertencias generando la nueva versión `v1.0.3`.
+
 
 
 

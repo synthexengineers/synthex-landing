@@ -45,13 +45,23 @@ const contactEmail = SITE_CONFIG.contactEmail;
       </div>
     </div>
 
-    <!-- Formulario Directo -->
+    <!-- Formulario Directo (Netlify Forms con envío AJAX nativo sin depender de cliente de correo) -->
     <form
       id="footer-contact-form"
+      name="contact"
+      method="POST"
+      action="/"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
       data-contact-email={contactEmail}
       autocomplete="on"
       class="space-y-5 w-full"
     >
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="hidden">
+        <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+      </p>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <!-- Campo: Nombre y Cargo -->
         <div class="relative">
@@ -167,15 +177,28 @@ const contactEmail = SITE_CONFIG.contactEmail;
         ></textarea>
       </div>
 
-      <!-- Acciones: Enviar por mailto & Enlace Directo -->
+      <!-- Acciones: Enviar Directo desde Web & Canales Alternativos -->
       <div
         class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4"
       >
         <button
           type="submit"
-          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-charcoal text-brand-pistachio font-display font-semibold text-sm hover:bg-black transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+          id="footer-contact-submit-btn"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-charcoal text-brand-pistachio font-display font-semibold text-sm hover:bg-black transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
         >
+          <!-- Spinner de Carga -->
           <svg
+            id="footer-contact-spinner"
+            class="hidden animate-spin w-4 h-4 text-brand-pistachio"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <!-- Icono de Enviar -->
+          <svg
+            id="footer-contact-send-icon"
             class="w-4 h-4"
             fill="none"
             viewBox="0 0 24 24"
@@ -188,89 +211,167 @@ const contactEmail = SITE_CONFIG.contactEmail;
               d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
             ></path>
           </svg>
-          <span data-i18n="contact.form.submit_btn"
+          <span id="footer-contact-btn-text" data-i18n="contact.form.submit_btn"
             >{t.contact.form.submit_btn}</span
           >
         </button>
 
-        <a
-          href={`mailto:${contactEmail}`}
-          class="text-xs font-code text-brand-charcoal/70 hover:text-brand-charcoal transition-colors flex items-center gap-1.5"
-        >
-          <span data-i18n="contact.form.or_direct"
-            >{t.contact.form.or_direct}</span
-          >
-          <span
-            class="text-brand-charcoal font-semibold underline underline-offset-4 break-all text-xs sm:text-sm"
-            >{contactEmail}</span
-          >
-          <span class="text-xs shrink-0">↗</span>
-        </a>
+        <!-- Bloque de Contacto Directo con Copia Rápida y Gmail Web -->
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-brand-charcoal/80">
+          <span data-i18n="contact.form.or_direct">{t.contact.form.or_direct}</span>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/[0.04] border border-black/10">
+            <a
+              href={`mailto:${contactEmail}`}
+              class="text-brand-charcoal font-semibold underline underline-offset-4 break-all hover:text-black transition-colors"
+            >
+              {contactEmail}
+            </a>
+            <button
+              type="button"
+              id="footer-contact-copy-btn"
+              title={t.contact.form.btn_copy}
+              class="p-1 rounded-md text-brand-charcoal/60 hover:text-brand-charcoal hover:bg-black/5 transition-all cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+            </button>
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactEmail}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t.contact.form.btn_gmail}
+              class="text-[11px] font-mono text-brand-charcoal/70 hover:text-brand-charcoal hover:underline pl-1 border-l border-black/10"
+            >
+              Gmail ↗
+            </a>
+          </div>
+          <span id="footer-contact-copy-badge" class="hidden text-[11px] font-mono text-emerald-700 bg-emerald-100/90 border border-emerald-300 px-2 py-0.5 rounded-full font-bold">
+            {t.contact.form.btn_copied}
+          </span>
+        </div>
       </div>
 
-      <!-- Notificación de Apertura -->
+      <!-- Notificación de Estado Dinámica -->
       <div
         id="footer-contact-status"
-        class="hidden p-3.5 rounded-xl bg-brand-charcoal/5 border border-brand-charcoal/15 text-brand-charcoal text-xs font-code items-center gap-2.5"
+        class="hidden p-4 rounded-2xl border text-xs sm:text-sm font-body items-start gap-3 transition-all duration-300"
         role="status"
       >
-        <svg
-          class="w-4 h-4 shrink-0 text-brand-charcoal"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M5 13l4 4L19 7"></path>
-        </svg>
-        <span
-          id="footer-contact-status-msg"
-          data-i18n="contact.form.status_opening"
-        >
-          {t.contact.form.status_opening}
-          {contactEmail}...
-        </span>
+        <div id="footer-contact-status-icon" class="w-5 h-5 shrink-0 mt-0.5"></div>
+        <div id="footer-contact-status-msg" class="flex-1 leading-relaxed"></div>
       </div>
     </form>
   </div>
 </div>
 
 <script>
-  import { buildContactMailto } from "../../services/contact-mailto";
-
   function initContactForm() {
     const form = document.getElementById(
       "footer-contact-form",
     ) as HTMLFormElement | null;
+    const submitBtn = document.getElementById(
+      "footer-contact-submit-btn",
+    ) as HTMLButtonElement | null;
+    const btnText = document.getElementById("footer-contact-btn-text");
+    const spinner = document.getElementById("footer-contact-spinner");
+    const sendIcon = document.getElementById("footer-contact-send-icon");
     const statusBox = document.getElementById("footer-contact-status");
+    const statusIcon = document.getElementById("footer-contact-status-icon");
+    const statusMsg = document.getElementById("footer-contact-status-msg");
+    const copyBtn = document.getElementById("footer-contact-copy-btn");
+    const copyBadge = document.getElementById("footer-contact-copy-badge");
 
-    if (!form) return;
+    if (!form || form.dataset.initialized === "true") return;
+    form.dataset.initialized = "true";
 
-    form.addEventListener("submit", (e) => {
+    const targetEmail = form.dataset.contactEmail || "synthexengineers@gmail.com";
+    const isEn = document.documentElement.lang === "en";
+
+    // Manejador de copia al portapapeles con feedback visual
+    if (copyBtn && copyBadge) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          if (navigator?.clipboard?.writeText) {
+            await navigator.clipboard.writeText(targetEmail);
+          }
+        } catch {
+          // Si el navegador deniega permisos, no interrumpir flujo
+        }
+        copyBadge.classList.remove("hidden");
+        setTimeout(() => {
+          copyBadge.classList.add("hidden");
+        }, 2500);
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const formData = new FormData(form);
-      const name = (formData.get("name") as string) || "";
       const email = (formData.get("email") as string) || "";
-      const organization = (formData.get("organization") as string) || "";
-      const subject = (formData.get("subject") as string) || "";
-      const context = (formData.get("context") as string) || "";
-      const isEn = document.documentElement.lang === "en";
-      const targetEmail = form.dataset.contactEmail || "contacto@synthex.dev";
 
-      const mailtoUrl = buildContactMailto(
-        { name, email, organization, subject, context },
-        { lang: isEn ? "en" : "es", targetEmail },
-      );
+      // Estado de envío en botón
+      if (submitBtn) submitBtn.disabled = true;
+      if (spinner) spinner.classList.remove("hidden");
+      if (sendIcon) sendIcon.classList.add("hidden");
+      if (btnText) btnText.textContent = isEn ? "Sending inquiry..." : "Enviando propuesta...";
 
       if (statusBox) {
-        statusBox.classList.remove("hidden");
-        statusBox.classList.add("flex");
+        statusBox.classList.add("hidden");
+        statusBox.className = "hidden p-4 rounded-2xl border text-xs sm:text-sm font-body items-start gap-3 transition-all duration-300";
       }
 
-      window.location.href = mailtoUrl;
+      const isLocalhost =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1";
+
+      try {
+        let isSuccess = false;
+
+        if (!isLocalhost) {
+          const res = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(formData as any).toString(),
+          });
+          isSuccess = res.ok || res.status === 200 || res.status === 303;
+        } else {
+          // Simulación visual en entorno local
+          await new Promise((r) => setTimeout(r, 700));
+          isSuccess = true;
+        }
+
+        if (isSuccess) {
+          if (statusBox && statusIcon && statusMsg) {
+            statusBox.className =
+              "flex p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-950 text-xs sm:text-sm font-body items-start gap-3";
+            statusIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+            statusMsg.innerHTML = isEn
+              ? `<strong>Inquiry received successfully.</strong> We have received your technical inquiry and our engineering team will get back to you shortly at <u>${email}</u>.`
+              : `<strong>Propuesta enviada con éxito.</strong> Hemos recibido tus requerimientos y nuestro equipo de ingeniería te responderá a la mayor brevedad a <u>${email}</u>.`;
+            statusBox.classList.remove("hidden");
+          }
+          form.reset();
+        } else {
+          throw new Error("Submission rejected");
+        }
+      } catch {
+        if (statusBox && statusIcon && statusMsg) {
+          statusBox.className =
+            "flex p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-950 text-xs sm:text-sm font-body items-start gap-3";
+          statusIcon.innerHTML = `<svg class="w-5 h-5 text-amber-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+          statusMsg.innerHTML = isEn
+            ? `Could not complete automatic delivery. Please write directly to <a href="mailto:${targetEmail}" class="underline font-bold">${targetEmail}</a>.`
+            : `No se pudo completar el envío web. Por favor, escríbenos directamente a <a href="mailto:${targetEmail}" class="underline font-bold">${targetEmail}</a>.`;
+          statusBox.classList.remove("hidden");
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (spinner) spinner.classList.add("hidden");
+        if (sendIcon) sendIcon.classList.remove("hidden");
+        if (btnText) btnText.textContent = isEn ? "Send engineering inquiry" : "Enviar propuesta de ingeniería";
+      }
     });
   }
 

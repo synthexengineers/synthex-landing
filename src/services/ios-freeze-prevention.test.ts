@@ -16,7 +16,7 @@ describe('Blindaje y Prevención de Congelamiento en iOS Safari (iOS Freeze Prev
 
     it('debe limpiar los estilos de transform (clearProps) tras completar la animación de caracteres', () => {
       const heroContent = fs.readFileSync(heroPath, 'utf-8');
-      expect(heroContent).toMatch(/masterHeroTl\.to\(\s*chars[\s\S]*?clearProps:\s*["']transform["']/);
+      expect(heroContent).toMatch(/masterHeroTl\.(?:to|fromTo)\(\s*chars[\s\S]*?clearProps:\s*["']transform["']/);
     });
 
     it('debe contener protección try/catch o fallback seguro para getTotalLength() en SVG', () => {

@@ -22,7 +22,7 @@ describe('buildContactMailto', () => {
     expect(body).toContain('Correo corporativo: elena@empresa.com');
     expect(body).toContain('Organización: TechCorp');
     expect(body).toContain('Detalle de la Consulta:\nNecesitamos revisar la arquitectura para certificación.');
-    expect(body).toContain('Enviado desde synthex.dev');
+    expect(body).toContain('Enviado desde synthex-engineers.netlify.app');
   });
 
   it('genera enlace mailto en inglés con etiquetas correspondientes y asunto por defecto', () => {
@@ -43,7 +43,7 @@ describe('buildContactMailto', () => {
     expect(body).toContain('Work email: john@acme.com');
     expect(body).toContain('Organization: Acme Inc');
     expect(body).toContain('Inquiry details:\nLooking for high-precision software engineering.');
-    expect(body).toContain('Sent from synthex.dev');
+    expect(body).toContain('Sent from synthex-engineers.netlify.app');
   });
 
   it('hace trim adecuado de los espacios en blanco', () => {
