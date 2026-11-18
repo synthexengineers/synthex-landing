@@ -27,10 +27,10 @@ function resolveText(key: string, fallback: string): string {
 }
 ---
 
-<!-- Modal de Command Palette -->
+<!-- Modal de Command Palette (Spotlight macOS) -->
 <div
   id="cmd-palette-backdrop"
-  class="fixed inset-0 z-[9990] bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 transition-all duration-200"
+  class="fixed inset-0 z-[9990] bg-black/75 backdrop-blur-md hidden items-start justify-center pt-20 sm:pt-28 p-4 transition-all duration-200"
   role="dialog"
   aria-modal="true"
   aria-label={t.a11y.command_palette_label}
@@ -38,11 +38,11 @@ function resolveText(key: string, fallback: string): string {
   <div
     id="cmd-palette-modal"
     data-lenis-prevent="true"
-    class="w-full max-w-xl bg-brand-charcoal border border-white/10 rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-all duration-200"
+    class="w-full max-w-xl bg-brand-charcoal/95 border border-white/15 rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-all duration-200"
   >
-    <!-- Barra de Búsqueda Input -->
-    <div class="relative flex items-center px-4 py-3.5 border-b border-white/10 bg-brand-slate-dark/50">
-      <svg class="w-5 h-5 text-brand-pistachio mr-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <!-- Barra de Búsqueda Spotlight -->
+    <div class="px-5 py-4 flex items-center gap-3">
+      <svg class="w-5 h-5 text-brand-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
       <input
@@ -50,23 +50,23 @@ function resolveText(key: string, fallback: string): string {
         id="cmd-palette-input"
         placeholder={t.command_palette.placeholder}
         data-i18n-placeholder="command_palette.placeholder"
-        class="w-full bg-transparent text-sm text-white placeholder-white/40 focus:outline-none font-body"
+        class="w-full bg-transparent text-base text-white placeholder-white/50 focus:outline-none font-body"
         autocomplete="off"
         spellcheck="false"
       />
-      <kbd class="hidden sm:inline-block px-2 py-0.5 text-xs font-code text-white/50 bg-white/5 border border-white/10 rounded">ESC</kbd>
+      <kbd class="hidden sm:inline-block px-2 py-0.5 text-xs font-code text-white/60 bg-white/5 border border-white/10 rounded shrink-0">ESC</kbd>
     </div>
 
     <!-- Contenedor para Spotlight Calculator Dinámico -->
     <PaletteSpotlight lang={lang} />
 
-    <!-- Lista de Acciones y Resultados (Renderizado dinámico desde PALETTE_CATEGORIES) -->
-    <div id="cmd-palette-results" data-lenis-prevent="true" class="max-h-80 overflow-y-auto p-2 space-y-1 overscroll-contain">
+    <!-- Lista de Acciones y Resultados (Oculta por defecto hasta que el usuario escriba) -->
+    <div id="cmd-palette-results" data-lenis-prevent="true" class="hidden max-h-80 overflow-y-auto p-2 space-y-1 overscroll-contain border-t border-white/10">
       {PALETTE_CATEGORIES.map((category) => (
         <div class="palette-category-group">
           <!-- Cabecera de Categoría -->
           <div
-            class="cmd-category px-3 pt-2.5 pb-1 text-xs font-code font-semibold tracking-wider text-white/40 uppercase"
+            class="cmd-category px-3 pt-2.5 pb-1 text-xs font-code font-semibold tracking-wider text-white/60 uppercase"
             data-i18n={category.titleKey}
           >
             {resolveText(category.titleKey, category.defaultTitle)}
@@ -81,17 +81,18 @@ function resolveText(key: string, fallback: string): string {
               if (linkHref.startsWith('/servicios/')) {
                 const subPath = linkHref.replace('/servicios/', '');
                 linkHref = lang === 'es' ? `/es/servicios/${subPath}` : `/en/services/${subPath}`;
+              } else if (linkHref === '/legal/' || linkHref.startsWith('/legal/')) {
+                const subPath = linkHref.replace('/legal/', '');
+                linkHref = lang === 'es' ? `/es/legal/${subPath}` : `/en/legal/${subPath}`;
               }
 
               return (
                 <a
                   href={linkHref}
-                  class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group cursor-pointer"
+                  class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors group cursor-pointer"
                 >
                   <span data-i18n={item.titleKey}>{itemLabel}</span>
-                  {item.badge && (
-                    <span class="text-xs font-code text-white/30 group-hover:text-white/60">{item.badge}</span>
-                  )}
+                  <span class="text-xs text-white/60 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
                 </a>
               );
             }
@@ -100,7 +101,7 @@ function resolveText(key: string, fallback: string): string {
               return (
                 <a
                   href={item.href}
-                  class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group cursor-pointer"
+                  class="cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors group cursor-pointer"
                 >
                   <div class="flex items-center gap-3">
                     <svg class="w-4 h-4 text-brand-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -109,7 +110,7 @@ function resolveText(key: string, fallback: string): string {
                     <span data-i18n={item.titleKey}>{itemLabel}</span>
                   </div>
                   {item.badge && (
-                    <span class={`text-xs font-code ${item.textClass || 'text-brand-pistachio'}`}>{item.badge}</span>
+                    <span class="text-xs font-code text-white/60 group-hover:text-white/80 transition-colors">{item.badge}</span>
                   )}
                 </a>
               );
@@ -120,7 +121,7 @@ function resolveText(key: string, fallback: string): string {
                 <button
                   type="button"
                   data-custom-action={item.customAction}
-                  class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left cursor-pointer"
+                  class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors group text-left cursor-pointer"
                 >
                   <div class="flex items-center gap-3">
                     <svg class="w-4 h-4 text-brand-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -128,9 +129,7 @@ function resolveText(key: string, fallback: string): string {
                     </svg>
                     <span data-i18n={item.titleKey}>{itemLabel}</span>
                   </div>
-                  {item.badge && (
-                    <span class="text-xs font-code text-white/40 group-hover:text-brand-pistachio">{item.badge}</span>
-                  )}
+                  <span class="text-xs text-white/60 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
                 </button>
               );
             }
@@ -140,21 +139,14 @@ function resolveText(key: string, fallback: string): string {
                 <button
                   type="button"
                   data-copy-text={item.copyValue}
-                  class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left cursor-pointer"
+                  class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors group text-left cursor-pointer"
                 >
                   <div class="flex items-center gap-3">
-                    {item.colorSwatch ? (
-                      <span class="w-3.5 h-3.5 rounded border border-white/20 shrink-0" style={`background-color: ${item.colorSwatch};`}></span>
-                    ) : (
-                      <svg class="w-4 h-4 text-brand-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                      </svg>
-                    )}
+                    <svg class="w-4 h-4 text-brand-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
                     <span data-i18n={item.titleKey}>{itemLabel}</span>
                   </div>
-                  {item.badge && (
-                    <span class={`text-xs font-code ${item.textClass || 'text-white/40 group-hover:text-brand-pistachio'}`}>{item.badge}</span>
-                  )}
                 </button>
               );
             }
@@ -165,7 +157,7 @@ function resolveText(key: string, fallback: string): string {
                   type="button"
                   id="cmd-switch-lang-btn"
                   data-target-lang={otherLang}
-                  class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors group text-left cursor-pointer"
+                  class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors group text-left cursor-pointer"
                 >
                   <div class="flex items-center gap-3">
                     <svg class="w-4 h-4 text-brand-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -173,7 +165,7 @@ function resolveText(key: string, fallback: string): string {
                     </svg>
                     <span id="cmd-switch-lang-text" data-i18n={item.titleKey}>{itemLabel}</span>
                   </div>
-                  <span id="cmd-switch-lang-badge" class="text-xs font-code text-white/40">{otherLangName}</span>
+                  <span id="cmd-switch-lang-badge" class="text-xs font-code text-white/60">{otherLangName}</span>
                 </button>
               );
             }
@@ -184,21 +176,35 @@ function resolveText(key: string, fallback: string): string {
       ))}
 
       <!-- Estado Vacío cuando no hay coincidencias -->
-      <div id="cmd-empty-state" class="hidden py-8 px-4 text-center text-xs md:text-sm text-white/40 font-code">
+      <div id="cmd-empty-state" class="hidden py-8 px-4 text-center text-xs md:text-sm text-white/60 font-code">
         <span data-i18n="command_palette.empty_state">{t.command_palette.empty_state}</span> "<span id="cmd-empty-query" class="text-brand-pistachio font-semibold"></span>"
       </div>
     </div>
-
-    <!-- Pie del Modal con atajos -->
-    <div class="px-4 py-2.5 bg-black/40 border-t border-white/5 flex items-center justify-between text-xs font-code text-white/40">
-      <div class="flex items-center gap-3">
-        <span data-i18n="command_palette.footer_nav">{t.command_palette.footer_nav}</span>
-        <span data-i18n="command_palette.footer_select">{t.command_palette.footer_select}</span>
-        <span data-i18n="command_palette.footer_calc">{t.command_palette.footer_calc}</span>
-      </div>
-      <span>Synthex Command</span>
-    </div>
   </div>
+</div>
+
+<!-- Toast Flotante Global de Confirmación de Copia (Home y /servicios/) -->
+<div
+  id="copy-toast"
+  class="hidden fixed bottom-6 right-6 z-[9995] px-4 py-2.5 rounded-full bg-brand-pistachio text-brand-charcoal text-xs md:text-sm font-code font-bold shadow-lg items-center gap-2"
+  role="status"
+  aria-live="polite"
+>
+  <svg
+    class="w-4 h-4 text-brand-charcoal"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M5 13l4 4L19 7"></path>
+  </svg>
+  <span id="copy-toast-msg" data-i18n="command_palette.toast_copied"
+    >{t.command_palette.toast_copied}</span
+  >
 </div>
 
 <script>

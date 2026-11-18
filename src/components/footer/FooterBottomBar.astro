@@ -14,34 +14,24 @@ const currentYear = new Date().getFullYear();
 <!-- BARRA INFERIOR BIEN DIFERENCIADA A TODO EL ANCHO -->
 <!-- pb-16 compensa el badge flotante "Powered by Netlify" que se superpone al contenido -->
 <div class="relative z-30 w-full px-6 sm:px-12 md:px-16 py-4 sm:py-5 pb-16 sm:pb-14 md:pb-5 border-t border-brand-charcoal/10 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 md:gap-6 text-xs font-mono text-brand-charcoal/70 select-none">
-  <!-- RRSS -->
+  <!-- Enlaces Corporativos y Legales -->
   <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-6">
     <a
-      href={SITE_CONFIG.links.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hover:text-brand-charcoal transition-colors font-medium"
-    >
-      GitHub
-    </a>
-    <span class="text-brand-charcoal/25 hidden sm:inline">•</span>
-    <a
-      href={SITE_CONFIG.links.portfolio}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hover:text-brand-charcoal transition-colors font-medium"
-      data-i18n="footer.portfolio"
-    >
-      {t.footer.portfolio}
-    </a>
-    <span class="text-brand-charcoal/25 hidden sm:inline">•</span>
-    <a
-      href={SITE_CONFIG.links.linkedin}
+      href={SITE_CONFIG.links.linkedinCompany}
       target="_blank"
       rel="noopener noreferrer"
       class="hover:text-brand-charcoal transition-colors font-medium"
     >
       LinkedIn
+    </a>
+    <span class="text-brand-charcoal/25 hidden sm:inline">•</span>
+    <a
+      id="footer-legal-link"
+      href={`/${lang}/legal/`}
+      class="hover:text-brand-charcoal transition-colors font-medium"
+      data-i18n="footer.legal_link"
+    >
+      {(t.footer as any).legal_link ?? (lang === 'en' ? 'Privacy & Legal' : 'Privacidad y Legal')}
     </a>
   </div>
 
@@ -51,7 +41,7 @@ const currentYear = new Date().getFullYear();
     <span class="text-brand-charcoal/25">•</span>
     <span class="flex items-center gap-1.5 text-brand-charcoal font-bold font-mono">
       <span id="footer-live-clock">00:00:00</span>
-      <span class="text-xs text-brand-charcoal/50 font-normal">CET</span>
+      <span class="text-xs text-brand-charcoal/75 font-normal">CET</span>
     </span>
   </div>
 
@@ -84,6 +74,26 @@ const currentYear = new Date().getFullYear();
     clockEl.textContent = timeStr;
   }
 
-  updateClock();
-  setInterval(updateClock, 1000);
+  function setupFooterBottomBar() {
+    updateClock();
+
+    if (!(window as any).__synthexClockInterval) {
+      (window as any).__synthexClockInterval = window.setInterval(updateClock, 1000);
+    }
+
+    if (!(window as any).__synthexFooterLangBound) {
+      (window as any).__synthexFooterLangBound = true;
+      window.addEventListener('synthex:lang-changed', (ev: Event) => {
+        const newLang = (ev as CustomEvent<{ lang?: string }>)?.detail?.lang;
+        if (newLang !== 'es' && newLang !== 'en') return;
+        const legalLink = document.getElementById('footer-legal-link');
+        if (legalLink) {
+          legalLink.setAttribute('href', `/${newLang}/legal/`);
+        }
+      });
+    }
+  }
+
+  setupFooterBottomBar();
+  document.addEventListener('astro:page-load', setupFooterBottomBar);
 </script>

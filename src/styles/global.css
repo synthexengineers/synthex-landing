@@ -33,6 +33,11 @@
     min-height: 100vh;
   }
 
+  html.lenis,
+  html.lenis body {
+    scroll-behavior: auto;
+  }
+
   /* Contención horizontal estricta para prevenir scroll lateral en móvil */
   #main-content,
   footer,
@@ -71,6 +76,13 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Elevar z-index de tarjetas padre cuando se abre un HelpTooltip táctil (.is-open) */
+article:has(.is-open),
+.frosted-card:has(.is-open),
+div.rounded-3xl:has(.is-open) {
+  z-index: 40 !important;
 }
 
 /* Micro-grano Analógico (Noise Pattern) */
@@ -122,6 +134,12 @@ html.synthex-preloaded #preloader-curtain {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     background: rgba(17, 17, 17, 0.90);
+  }
+
+  .frosted-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(26, 26, 26, 0.94);
   }
 
   .noise-overlay::after {

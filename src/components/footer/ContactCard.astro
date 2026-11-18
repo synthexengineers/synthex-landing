@@ -13,19 +13,14 @@ const contactEmail = SITE_CONFIG.contactEmail;
 
 <!-- ZONA DE CONTACTO: Gran Tarjeta Blanca Unificada Vertical Centrada -->
 <div
-  class="relative z-30 flex flex-col items-center justify-center px-4 sm:px-8 pt-16 pb-10 sm:pt-20 sm:pb-14 md:pt-24 md:pb-16 w-full"
+  class="relative z-30 flex flex-col items-center justify-center px-4 sm:px-8 pt-24 sm:pt-28 md:pt-32 pb-10 sm:pb-14 md:pb-16 w-full"
 >
   <div
-    class="bg-white/85 backdrop-blur-md rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 border border-black/10 shadow-xl max-w-4xl mx-auto w-full space-y-5 sm:space-y-6"
+    id="footer-contact-card"
+    class="bg-white/95 rounded-3xl p-6 sm:p-8 md:p-10 border border-black/10 shadow-xl max-w-4xl mx-auto w-full space-y-5 sm:space-y-6"
   >
     <!-- Header de Contacto Centrado -->
     <div class="text-center max-w-2xl mx-auto space-y-2.5">
-      <span
-        class="text-sm font-mono font-semibold tracking-wider text-brand-charcoal/70 inline-block uppercase"
-        data-i18n="contact.section_kicker"
-      >
-        {t.contact.section_kicker}
-      </span>
       <h2
         class="text-2xl sm:text-3xl md:text-4xl font-display font-black text-brand-charcoal tracking-tight leading-tight"
         data-i18n="contact.title"
@@ -38,11 +33,6 @@ const contactEmail = SITE_CONFIG.contactEmail;
       >
         {t.contact.desc}
       </p>
-      <div
-        class="inline-flex items-center gap-2.5 text-sm font-mono text-brand-charcoal bg-black/[0.04] px-3.5 py-1.5 rounded-full border border-black/10"
-      >
-        <span data-i18n="contact.guarantees">{t.contact.guarantees}</span>
-      </div>
     </div>
 
     <!-- Formulario Directo (Netlify Forms con envío AJAX nativo sin depender de cliente de correo) -->
@@ -58,6 +48,19 @@ const contactEmail = SITE_CONFIG.contactEmail;
       class="space-y-5 w-full"
     >
       <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" id="footer-contact-subject" name="subject" value="Consulta web Synthex" />
+      <div
+        id="footer-contact-topic-badge"
+        class="hidden items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-brand-charcoal/5 border border-brand-charcoal/15 text-xs font-mono text-brand-charcoal"
+      >
+        <span id="footer-contact-topic-text" class="truncate font-semibold"></span>
+        <button
+          type="button"
+          id="footer-contact-topic-clear"
+          class="text-brand-charcoal/60 hover:text-brand-charcoal px-1 cursor-pointer font-bold"
+          aria-label="Clear selected service"
+        >×</button>
+      </div>
       <p class="hidden">
         <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
       </p>
@@ -81,7 +84,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="name"
             placeholder={t.contact.form.name_placeholder}
             data-i18n-placeholder="contact.form.name_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
+            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body"
           />
         </div>
 
@@ -103,58 +106,34 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="email"
             placeholder={t.contact.form.email_placeholder}
             data-i18n-placeholder="contact.form.email_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
+            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body"
           />
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <!-- Campo: Organización -->
-        <div class="relative">
-          <label
-            for="footer-contact-org"
-            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
-          >
-            <span data-i18n="contact.form.org_label"
-              >{t.contact.form.org_label}</span
-            > *
-          </label>
-          <input
-            type="text"
-            id="footer-contact-org"
-            name="organization"
-            required
-            autocomplete="organization"
-            placeholder={t.contact.form.org_placeholder}
-            data-i18n-placeholder="contact.form.org_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
-          />
-        </div>
-
-        <!-- Campo: Asunto -->
-        <div class="relative">
-          <label
-            for="footer-contact-subject"
-            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
-          >
-            <span data-i18n="contact.form.subject_label"
-              >{t.contact.form.subject_label}</span
-            > *
-          </label>
-          <input
-            type="text"
-            id="footer-contact-subject"
-            name="subject"
-            required
-            autocomplete="off"
-            placeholder={t.contact.form.subject_placeholder}
-            data-i18n-placeholder="contact.form.subject_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body"
-          />
-        </div>
+      <!-- Campo: Empresa -->
+      <div class="relative">
+        <label
+          for="footer-contact-org"
+          class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+        >
+          <span data-i18n="contact.form.org_label"
+            >{t.contact.form.org_label}</span
+          > *
+        </label>
+        <input
+          type="text"
+          id="footer-contact-org"
+          name="organization"
+          required
+          autocomplete="organization"
+          placeholder={t.contact.form.org_placeholder}
+          data-i18n-placeholder="contact.form.org_placeholder"
+          class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body"
+        />
       </div>
 
-      <!-- Campo: Contexto -->
+      <!-- Campo: Mensaje -->
       <div class="relative">
         <label
           for="footer-contact-context"
@@ -173,14 +152,12 @@ const contactEmail = SITE_CONFIG.contactEmail;
           spellcheck="true"
           placeholder={t.contact.form.context_placeholder}
           data-i18n-placeholder="contact.form.context_placeholder"
-          class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none transition-colors font-body resize-none"
+          class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body resize-none"
         ></textarea>
       </div>
 
-      <!-- Acciones: Enviar Directo desde Web & Canales Alternativos -->
-      <div
-        class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4"
-      >
+      <!-- Acción: Enviar Propuesta -->
+      <div class="flex justify-center pt-2">
         <button
           type="submit"
           id="footer-contact-submit-btn"
@@ -215,43 +192,19 @@ const contactEmail = SITE_CONFIG.contactEmail;
             >{t.contact.form.submit_btn}</span
           >
         </button>
-
-        <!-- Bloque de Contacto Directo con Copia Rápida y Gmail Web -->
-        <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-brand-charcoal/80">
-          <span data-i18n="contact.form.or_direct">{t.contact.form.or_direct}</span>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/[0.04] border border-black/10">
-            <a
-              href={`mailto:${contactEmail}`}
-              class="text-brand-charcoal font-semibold underline underline-offset-4 break-all hover:text-black transition-colors"
-            >
-              {contactEmail}
-            </a>
-            <button
-              type="button"
-              id="footer-contact-copy-btn"
-              title={t.contact.form.btn_copy}
-              class="p-1 rounded-md text-brand-charcoal/60 hover:text-brand-charcoal hover:bg-black/5 transition-all cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-            <a
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactEmail}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={t.contact.form.btn_gmail}
-              class="text-[11px] font-mono text-brand-charcoal/70 hover:text-brand-charcoal hover:underline pl-1 border-l border-black/10"
-            >
-              Gmail ↗
-            </a>
-          </div>
-          <span id="footer-contact-copy-badge" class="hidden text-[11px] font-mono text-emerald-700 bg-emerald-100/90 border border-emerald-300 px-2 py-0.5 rounded-full font-bold">
-            {t.contact.form.btn_copied}
-          </span>
-        </div>
       </div>
+
+      <p class="text-center text-xs text-brand-charcoal/70 font-body pt-1">
+        <span data-i18n="contact.form.privacy_notice_prefix">{(t.contact.form as any).privacy_notice_prefix ?? (lang === 'en' ? 'By sending you accept our' : 'Al enviar aceptas nuestra')}</span>{" "}
+        <a
+          id="footer-contact-privacy-link"
+          href={`/${lang}/legal/#privacidad`}
+          class="underline underline-offset-2 font-semibold text-brand-charcoal hover:text-black transition-colors"
+          data-i18n="contact.form.privacy_notice_link"
+        >
+          {(t.contact.form as any).privacy_notice_link ?? (lang === 'en' ? 'Privacy Policy (zero spam or third-party data sharing)' : 'Política de Privacidad (cero spam ni cesión a terceros)')}
+        </a>.
+      </p>
 
       <!-- Notificación de Estado Dinámica -->
       <div
@@ -280,34 +233,50 @@ const contactEmail = SITE_CONFIG.contactEmail;
     const statusBox = document.getElementById("footer-contact-status");
     const statusIcon = document.getElementById("footer-contact-status-icon");
     const statusMsg = document.getElementById("footer-contact-status-msg");
-    const copyBtn = document.getElementById("footer-contact-copy-btn");
-    const copyBadge = document.getElementById("footer-contact-copy-badge");
+    const topicBadge = document.getElementById("footer-contact-topic-badge");
+    const topicText = document.getElementById("footer-contact-topic-text");
+    const topicClear = document.getElementById("footer-contact-topic-clear");
+    const subjectHidden = document.getElementById("footer-contact-subject") as HTMLInputElement | null;
+
+    if (!(window as any).__synthexContactLangBound) {
+      (window as any).__synthexContactLangBound = true;
+      window.addEventListener("synthex:lang-changed", (ev: Event) => {
+        const newLang = (ev as CustomEvent<{ lang?: string }>)?.detail?.lang;
+        if (newLang !== "es" && newLang !== "en") return;
+        const privacyLink = document.getElementById("footer-contact-privacy-link");
+        if (privacyLink) {
+          privacyLink.setAttribute("href", `/${newLang}/legal/#privacidad`);
+        }
+      });
+    }
 
     if (!form || form.dataset.initialized === "true") return;
     form.dataset.initialized = "true";
 
-    const targetEmail = form.dataset.contactEmail || "synthexengineers@gmail.com";
-    const isEn = document.documentElement.lang === "en";
+    window.addEventListener("synthex:service-selected", (ev: any) => {
+      const topic = ev?.detail?.topic;
+      if (topic && topicBadge && topicText) {
+        topicText.textContent = topic;
+        topicBadge.classList.remove("hidden");
+        topicBadge.classList.add("flex");
+      }
+    });
 
-    // Manejador de copia al portapapeles con feedback visual
-    if (copyBtn && copyBadge) {
-      copyBtn.addEventListener("click", async () => {
-        try {
-          if (navigator?.clipboard?.writeText) {
-            await navigator.clipboard.writeText(targetEmail);
-          }
-        } catch {
-          // Si el navegador deniega permisos, no interrumpir flujo
-        }
-        copyBadge.classList.remove("hidden");
-        setTimeout(() => {
-          copyBadge.classList.add("hidden");
-        }, 2500);
-      });
-    }
+    topicClear?.addEventListener("click", () => {
+      if (topicBadge) {
+        topicBadge.classList.add("hidden");
+        topicBadge.classList.remove("flex");
+      }
+      if (subjectHidden) {
+        subjectHidden.value = document.documentElement.lang === "en" ? "Synthex web inquiry" : "Consulta web Synthex";
+      }
+    });
+
+    const targetEmail = form.dataset.contactEmail || "synthexengineers@gmail.com";
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const isEn = document.documentElement.lang === "en";
       const formData = new FormData(form);
       const email = (formData.get("email") as string) || "";
 
@@ -347,12 +316,34 @@ const contactEmail = SITE_CONFIG.contactEmail;
             statusBox.className =
               "flex p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-950 text-xs sm:text-sm font-body items-start gap-3";
             statusIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
-            statusMsg.innerHTML = isEn
-              ? `<strong>Inquiry received successfully.</strong> We have received your technical inquiry and our engineering team will get back to you shortly at <u>${email}</u>.`
-              : `<strong>Propuesta enviada con éxito.</strong> Hemos recibido tus requerimientos y nuestro equipo de ingeniería te responderá a la mayor brevedad a <u>${email}</u>.`;
+
+            const strong = document.createElement("strong");
+            strong.textContent = isEn
+              ? "Inquiry received successfully."
+              : "Propuesta enviada con éxito.";
+            const underlinedEmail = document.createElement("u");
+            underlinedEmail.textContent = email;
+
+            statusMsg.replaceChildren(
+              strong,
+              document.createTextNode(
+                isEn
+                  ? " We have received your technical inquiry and our engineering team will get back to you shortly at "
+                  : " Hemos recibido tus requerimientos y nuestro equipo de ingeniería te responderá a la mayor brevedad a ",
+              ),
+              underlinedEmail,
+              document.createTextNode("."),
+            );
             statusBox.classList.remove("hidden");
           }
           form.reset();
+          if (topicBadge) {
+            topicBadge.classList.add("hidden");
+            topicBadge.classList.remove("flex");
+          }
+          if (subjectHidden) {
+            subjectHidden.value = isEn ? "Synthex web inquiry" : "Consulta web Synthex";
+          }
         } else {
           throw new Error("Submission rejected");
         }
@@ -361,16 +352,28 @@ const contactEmail = SITE_CONFIG.contactEmail;
           statusBox.className =
             "flex p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-950 text-xs sm:text-sm font-body items-start gap-3";
           statusIcon.innerHTML = `<svg class="w-5 h-5 text-amber-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
-          statusMsg.innerHTML = isEn
-            ? `Could not complete automatic delivery. Please write directly to <a href="mailto:${targetEmail}" class="underline font-bold">${targetEmail}</a>.`
-            : `No se pudo completar el envío web. Por favor, escríbenos directamente a <a href="mailto:${targetEmail}" class="underline font-bold">${targetEmail}</a>.`;
+
+          const mailLink = document.createElement("a");
+          mailLink.href = `mailto:${targetEmail}`;
+          mailLink.className = "underline font-bold";
+          mailLink.textContent = targetEmail;
+
+          statusMsg.replaceChildren(
+            document.createTextNode(
+              isEn
+                ? "Could not complete automatic delivery. Please write directly to "
+                : "No se pudo completar el envío web. Por favor, escríbenos directamente a ",
+            ),
+            mailLink,
+            document.createTextNode("."),
+          );
           statusBox.classList.remove("hidden");
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (spinner) spinner.classList.add("hidden");
         if (sendIcon) sendIcon.classList.remove("hidden");
-        if (btnText) btnText.textContent = isEn ? "Send engineering inquiry" : "Enviar propuesta de ingeniería";
+        if (btnText) btnText.textContent = isEn ? "Send message" : "Enviar mensaje";
       }
     });
   }

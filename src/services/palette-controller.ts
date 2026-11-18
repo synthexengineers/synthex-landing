@@ -17,34 +17,59 @@ export function initPaletteController(): void {
   const emptyQuery = document.getElementById('cmd-empty-query');
 
   if (!backdrop || !modal) return;
+  if ((backdrop as any).__synthexPaletteBound) return;
+  (backdrop as any).__synthexPaletteBound = true;
+
+  if (spotlightContainer) {
+    spotlightContainer.classList.add('border-t', 'border-white/10', 'pb-2');
+  }
 
   let activeIndex = -1;
   let currentCalcResult: string | null = null;
+
+  function showCopyToast(copiedText: string) {
+    const toast = document.getElementById('copy-toast');
+    const toastMsg = document.getElementById('copy-toast-msg');
+    if (toast && toastMsg) {
+      const isEn = document.documentElement.lang === 'en';
+      const dict = isEn ? dictionaries.en : dictionaries.es;
+      const toastCopied = dict.command_palette?.toast_copied || (isEn ? 'copied to clipboard' : 'copiado al portapapeles');
+      toastMsg.textContent = `${copiedText} — ${toastCopied}`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.remove('flex');
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+  }
 
   function getVisibleItems(): HTMLElement[] {
     const list: HTMLElement[] = [];
     if (spotlightContainer && !spotlightContainer.classList.contains('hidden') && spotlightCard) {
       list.push(spotlightCard);
     }
-    const regularItems = document.querySelectorAll('.cmd-item:not(#cmd-spotlight-card)');
-    regularItems.forEach((item) => {
-      const el = item as HTMLElement;
-      if (el.style.display !== 'none') {
-        list.push(el);
-      }
-    });
+    if (resultsContainer && !resultsContainer.classList.contains('hidden')) {
+      const regularItems = resultsContainer.querySelectorAll('.cmd-item:not(#cmd-spotlight-card)');
+      regularItems.forEach((item) => {
+        const el = item as HTMLElement;
+        if (el.style.display !== 'none') {
+          list.push(el);
+        }
+      });
+    }
     return list;
   }
 
   function updateActiveHighlight(items: HTMLElement[]) {
-    items.forEach((item, idx) => {
-      if (idx === activeIndex) {
-        item.classList.add('bg-white/[0.12]', 'ring-1', 'ring-brand-pistachio/50', 'text-white');
-        item.scrollIntoView({ block: 'nearest' });
-      } else {
-        item.classList.remove('bg-white/[0.12]', 'ring-1', 'ring-brand-pistachio/50');
-      }
+    document.querySelectorAll('.cmd-item').forEach((item) => {
+      item.classList.remove('bg-white/10', 'ring-1', 'ring-brand-pistachio/50', 'text-white');
     });
+    if (activeIndex >= 0 && activeIndex < items.length) {
+      const activeItem = items[activeIndex];
+      activeItem.classList.add('bg-white/10', 'ring-1', 'ring-brand-pistachio/50', 'text-white');
+      activeItem.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   function openPalette() {
@@ -58,17 +83,19 @@ export function initPaletteController(): void {
 
     if (input) {
       input.value = '';
-      applyMathFilter('');
-      filterItems('');
     }
+    applyMathFilter('');
+    filterItems('');
+    input?.focus();
+
+    const visible = getVisibleItems();
+    activeIndex = visible.length > 0 ? 0 : -1;
+    updateActiveHighlight(visible);
 
     requestAnimationFrame(() => {
       modal.classList.remove('scale-95');
       modal.classList.add('scale-100');
       input?.focus();
-      const visible = getVisibleItems();
-      activeIndex = visible.length > 0 ? 0 : -1;
-      updateActiveHighlight(visible);
     });
   }
 
@@ -189,18 +216,22 @@ export function initPaletteController(): void {
         // Si ya estamos en servicios y el enlace apunta a servicios
         if (isServicesPage && (targetPath.includes('/servicios') || targetPath.includes('/services'))) {
           closePalette(true);
-          const targetEl = document.querySelector(hashWithPrefix);
-          if (targetEl) {
-            const lenis = (window as any).__lenis;
-            if (lenis && typeof lenis.scrollTo === 'function') {
-              lenis.scrollTo(targetEl, { offset: -90 });
-            } else {
-              targetEl.scrollIntoView({ behavior: 'smooth' });
-            }
-          }
           if (window.location.hash !== hashWithPrefix) {
             window.location.hash = hashWithPrefix;
+          } else {
+            window.dispatchEvent(new HashChangeEvent('hashchange'));
           }
+          requestAnimationFrame(() => {
+            const targetEl = document.querySelector(hashWithPrefix);
+            if (targetEl) {
+              const lenis = (window as any).__lenis;
+              if (lenis && typeof lenis.scrollTo === 'function') {
+                lenis.scrollTo(targetEl, { offset: -90 });
+              } else {
+                targetEl.scrollIntoView({ behavior: 'smooth' });
+              }
+            }
+          });
           return;
         }
       }
@@ -240,22 +271,7 @@ export function initPaletteController(): void {
       if (text && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
         closePalette();
-
-        // Feedback toast
-        const toast = document.getElementById('copy-toast');
-        const toastMsg = document.getElementById('copy-toast-msg');
-        if (toast && toastMsg) {
-          const isEn = document.documentElement.lang === 'en';
-          const dict = isEn ? dictionaries.en : dictionaries.es;
-          const toastCopied = dict.command_palette?.toast_copied || (isEn ? 'copied to clipboard' : 'copiado al portapapeles');
-          toastMsg.textContent = `${text} — ${toastCopied}`;
-          toast.classList.remove('hidden');
-          toast.classList.add('flex');
-          setTimeout(() => {
-            toast.classList.remove('flex');
-            toast.classList.add('hidden');
-          }, 2200);
-        }
+        showCopyToast(text);
       }
     });
   });
@@ -265,21 +281,7 @@ export function initPaletteController(): void {
     if (currentCalcResult !== null && navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(currentCalcResult);
       closePalette();
-
-      const toast = document.getElementById('copy-toast');
-      const toastMsg = document.getElementById('copy-toast-msg');
-      if (toast && toastMsg) {
-        const isEn = document.documentElement.lang === 'en';
-        const dict = isEn ? dictionaries.en : dictionaries.es;
-        const toastCopied = dict.command_palette?.toast_copied || (isEn ? 'copied to clipboard' : 'copiado al portapapeles');
-        toastMsg.textContent = `${currentCalcResult} — ${toastCopied}`;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        setTimeout(() => {
-          toast.classList.remove('flex');
-          toast.classList.add('hidden');
-        }, 2200);
-      }
+      showCopyToast(currentCalcResult);
     }
   });
 
@@ -295,7 +297,8 @@ export function initPaletteController(): void {
   });
 
   window.addEventListener('synthex:lang-changed', (e: any) => {
-    const newLang = e.detail?.lang;
+    const newLang: Language =
+      (e.detail?.lang || document.documentElement.lang) === 'en' ? 'en' : 'es';
     const badge = document.getElementById('cmd-switch-lang-badge');
     const btn = document.getElementById('cmd-switch-lang-btn');
     if (badge && btn) {
@@ -303,6 +306,25 @@ export function initPaletteController(): void {
       badge.textContent = nextLang === 'es' ? 'Español' : 'English';
       btn.setAttribute('data-target-lang', nextLang);
     }
+
+    document.querySelectorAll<HTMLAnchorElement>('.cmd-item[href]').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+
+      if (href.startsWith('/es/servicios/') || href.startsWith('/en/services/')) {
+        const subPath = href.replace(/^\/(?:es\/servicios|en\/services)\//, '');
+        link.setAttribute(
+          'href',
+          newLang === 'es' ? `/es/servicios/${subPath}` : `/en/services/${subPath}`
+        );
+      } else if (href.startsWith('/es/legal/') || href.startsWith('/en/legal/')) {
+        const subPath = href.replace(/^\/(?:es\/legal|en\/legal)\//, '');
+        link.setAttribute(
+          'href',
+          newLang === 'es' ? `/es/legal/${subPath}` : `/en/legal/${subPath}`
+        );
+      }
+    });
   });
 
   function applyMathFilter(raw: string) {
@@ -320,6 +342,20 @@ export function initPaletteController(): void {
   function filterItems(query: string) {
     const filter = query.toLowerCase().trim();
     const categoryGroups = document.querySelectorAll('.palette-category-group');
+
+    if (!filter) {
+      resultsContainer?.classList.add('hidden');
+      emptyState?.classList.add('hidden');
+      categoryGroups.forEach((group) => {
+        const categoryHeader = group.querySelector('.cmd-category') as HTMLElement | null;
+        if (categoryHeader) categoryHeader.style.display = 'none';
+        group.querySelectorAll('.cmd-item').forEach((item) => {
+          (item as HTMLElement).style.display = 'none';
+        });
+      });
+      return;
+    }
+
     let totalVisible = 0;
 
     categoryGroups.forEach((group) => {
@@ -328,7 +364,7 @@ export function initPaletteController(): void {
 
       items.forEach((item) => {
         const text = item.textContent?.toLowerCase() || '';
-        const matches = !filter || text.includes(filter);
+        const matches = text.includes(filter);
         (item as HTMLElement).style.display = matches ? 'flex' : 'none';
         if (matches) {
           categoryHasVisible = true;
@@ -342,14 +378,22 @@ export function initPaletteController(): void {
       }
     });
 
-    if (emptyState) {
-      const isSpotlightVisible = spotlightContainer && !spotlightContainer.classList.contains('hidden');
-      if (totalVisible === 0 && !isSpotlightVisible && filter) {
+    const isSpotlightVisible = Boolean(
+      spotlightContainer && !spotlightContainer.classList.contains('hidden')
+    );
+
+    if (totalVisible > 0) {
+      resultsContainer?.classList.remove('hidden');
+      emptyState?.classList.add('hidden');
+    } else if (!isSpotlightVisible) {
+      resultsContainer?.classList.remove('hidden');
+      if (emptyState) {
         emptyState.classList.remove('hidden');
         if (emptyQuery) emptyQuery.textContent = filter;
-      } else {
-        emptyState.classList.add('hidden');
       }
+    } else {
+      resultsContainer?.classList.add('hidden');
+      emptyState?.classList.add('hidden');
     }
   }
 
@@ -387,8 +431,9 @@ export function initPaletteController(): void {
         currentCalcResult &&
         navigator.clipboard?.writeText
       ) {
-        navigator.clipboard.writeText(currentCalcResult);
+        navigator.clipboard.writeText(currentCalcResult).catch(() => {});
         closePalette();
+        showCopyToast(currentCalcResult);
         return;
       }
 

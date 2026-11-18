@@ -10,9 +10,11 @@ interface Props {
 const { lang, currentPath = `/${lang}/` } = Astro.props;
 const t = useTranslations(lang);
 const isServicesPage = currentPath.includes('/servicios') || currentPath.includes('/services');
+const isLegalPage = currentPath.includes('/legal');
+const isSubPage = isServicesPage || isLegalPage;
 const servicesUrl = lang === 'es' ? '/es/servicios/' : '/en/services/';
-const solutionsUrl = isServicesPage ? `/${lang}/#soluciones` : '#soluciones';
-const howWeWorkUrl = isServicesPage ? `/${lang}/#como-trabajamos` : '#como-trabajamos';
+const solutionsUrl = isSubPage ? `/${lang}/#soluciones` : '#soluciones';
+const howWeWorkUrl = isSubPage ? `/${lang}/#como-trabajamos` : '#como-trabajamos';
 const contactUrl = '#contacto';
 ---
 
@@ -26,6 +28,7 @@ const contactUrl = '#contacto';
   >
     <!-- Logo Oficial Horizontal Light -->
     <a
+      id="navbar-brand-link"
       href={`/${lang}/`}
       class="flex items-center gap-2 focus-visible:outline-none group shrink-0"
     >
@@ -83,7 +86,7 @@ const contactUrl = '#contacto';
       <button
         type="button"
         data-open-cmd
-        class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-code text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all cursor-pointer shadow-sm shrink-0 group active:scale-95"
+        class="inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-code leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border"
         aria-label={`${t.nav.cmd_k} ⌘K - ${t.a11y.command_palette_label}`}
         data-i18n-aria="a11y.command_palette_label"
       >
@@ -101,7 +104,7 @@ const contactUrl = '#contacto';
         </svg>
         <span class="hidden sm:inline text-white/80 group-hover:text-white transition-colors" data-i18n="nav.cmd_k">{t.nav.cmd_k}</span>
         <kbd
-          class="hidden lg:inline-block text-xs font-mono px-1.5 py-0.5 bg-charcoal border border-slateBorder rounded text-white/70 shadow-inner"
+          class="hidden lg:inline-flex items-center justify-center h-5 px-1.5 text-xs font-mono leading-none bg-charcoal border border-slateBorder rounded text-white/70 shadow-inner"
           >⌘K</kbd>
       </button>
 
@@ -112,7 +115,7 @@ const contactUrl = '#contacto';
       <button
         type="button"
         id="mobile-menu-btn"
-        class="md:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-white transition-colors focus-visible:outline-none shrink-0"
+        class="md:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-colors focus-visible:outline-none shrink-0"
         aria-label={t.a11y.mobile_menu_open}
         data-i18n-aria="a11y.mobile_menu_open"
         data-label-open={t.a11y.mobile_menu_open}
@@ -154,7 +157,7 @@ const contactUrl = '#contacto';
     <div class="flex flex-col gap-1 text-sm font-medium">
       <a
         href={solutionsUrl}
-        class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
+        class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/5 transition-colors"
         data-nav-section="soluciones"
         data-i18n="nav.solutions"
       >
@@ -162,7 +165,7 @@ const contactUrl = '#contacto';
       </a>
       <a
         href={howWeWorkUrl}
-        class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
+        class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/5 transition-colors"
         data-nav-section="como-trabajamos"
         data-i18n="nav.how_we_work"
       >
@@ -172,8 +175,8 @@ const contactUrl = '#contacto';
         href={servicesUrl}
         class={`mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors ${
           isServicesPage
-            ? 'text-brand-pistachio font-bold bg-white/[0.06]'
-            : 'text-white/80 hover:text-white hover:bg-white/[0.06]'
+            ? 'text-brand-pistachio font-bold bg-white/10'
+            : 'text-white/80 hover:text-white hover:bg-white/5'
         }`}
         data-nav-section="servicios"
         data-i18n="nav.services"
@@ -186,7 +189,7 @@ const contactUrl = '#contacto';
       </a>
       <a
         href={contactUrl}
-        class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors"
+        class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/5 transition-colors"
         data-nav-section="contacto"
         data-i18n="nav.contact"
       >
@@ -289,9 +292,8 @@ const contactUrl = '#contacto';
   }
 
   function setupScrollSpy() {
-    const isServicesPage =
-      window.location.pathname.includes("/servicios") ||
-      window.location.pathname.includes("/services");
+    if ((window as any).__synthexScrollSpyBound) return;
+    (window as any).__synthexScrollSpyBound = true;
 
     function setActiveSection(activeId: string | null) {
       // Desktop
@@ -317,34 +319,18 @@ const contactUrl = '#contacto';
             link.classList.add(
               "text-brand-pistachio",
               "font-bold",
-              "bg-white/[0.06]",
+              "bg-white/10",
             );
             link.classList.remove("text-white/80");
           } else {
             link.classList.remove(
               "text-brand-pistachio",
               "font-bold",
-              "bg-white/[0.06]",
+              "bg-white/10",
             );
             link.classList.add("text-white/80");
           }
         });
-    }
-
-    if (isServicesPage) {
-      const onServicesScroll = () => {
-        const scrollY = window.scrollY;
-        const windowHeight = window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
-        if (scrollY + windowHeight >= docHeight - 80) {
-          setActiveSection("contacto");
-        } else {
-          setActiveSection("servicios");
-        }
-      };
-      window.addEventListener("scroll", onServicesScroll, { passive: true });
-      onServicesScroll();
-      return;
     }
 
     const sectionIds = ["contacto", "como-trabajamos", "soluciones"];
@@ -359,6 +345,15 @@ const contactUrl = '#contacto';
       // Si está en el final de página (footer)
       if (scrollY + windowHeight >= docHeight - 80) {
         setActiveSection("contacto");
+        return;
+      }
+
+      const isServicesPage =
+        window.location.pathname.includes("/servicios") ||
+        window.location.pathname.includes("/services");
+
+      if (isServicesPage) {
+        setActiveSection("servicios");
         return;
       }
 
@@ -391,13 +386,40 @@ const contactUrl = '#contacto';
     window.addEventListener("resize", onScroll, { passive: true });
     evaluateScroll();
 
-    if ((window as any).__lenis) {
+    if ((window as any).__lenis && !(window as any).__synthexLenisScrollSpyBound) {
+      (window as any).__synthexLenisScrollSpyBound = true;
       (window as any).__lenis.on("scroll", onScroll);
     }
     window.addEventListener("synthex:page-ready", () => {
       evaluateScroll();
-      if ((window as any).__lenis) {
+      if ((window as any).__lenis && !(window as any).__synthexLenisScrollSpyBound) {
+        (window as any).__synthexLenisScrollSpyBound = true;
         (window as any).__lenis.on("scroll", onScroll);
+      }
+    });
+
+    window.addEventListener("synthex:lang-changed", (ev: Event) => {
+      const newLang = (ev as CustomEvent<{ lang?: string }>)?.detail?.lang;
+      if (newLang !== "es" && newLang !== "en") return;
+
+      const brandLink = document.getElementById("navbar-brand-link");
+      if (brandLink) {
+        brandLink.setAttribute("href", `/${newLang}/`);
+      }
+
+      const pathname = window.location.pathname;
+      const isSubPage =
+        pathname.includes("/servicios") ||
+        pathname.includes("/services") ||
+        pathname.includes("/legal");
+
+      if (isSubPage) {
+        document
+          .querySelectorAll<HTMLAnchorElement>('[data-nav-section="soluciones"]')
+          .forEach((el) => el.setAttribute("href", `/${newLang}/#soluciones`));
+        document
+          .querySelectorAll<HTMLAnchorElement>('[data-nav-section="como-trabajamos"]')
+          .forEach((el) => el.setAttribute("href", `/${newLang}/#como-trabajamos`));
       }
     });
   }
