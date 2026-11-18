@@ -1,0 +1,346 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Preloader from '../Preloader.astro';
+import Navbar from '../Navbar.astro';
+import CommandPalette from '../CommandPalette.astro';
+import Footer from '../Footer.astro';
+import { useTranslations, type Language } from '../../i18n/ui';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const isEn = lang === 'en';
+const currentPath = `/${lang}/legal/`;
+const legal = ((t as any).legal ?? {}) as Record<string, string | undefined>;
+
+const metaTitle =
+  legal.meta_title ??
+  (isEn
+    ? 'Legal Notice, Privacy Policy & Terms • Synthex'
+    : 'Aviso Legal, Privacidad y Condiciones • Synthex');
+
+const metaDescription =
+  legal.meta_description ??
+  (isEn
+    ? 'Legal notice, GDPR privacy policy, zero-tracking commitment, and terms of technical engagement for Synthex.'
+    : 'Aviso legal, política de privacidad RGPD, compromiso de cero rastreo y condiciones de contratación técnica de Synthex.');
+
+const fallbacks = {
+  kicker: isEn
+    ? 'Legal documentation • Total transparency'
+    : 'Documentación legal • Transparencia total',
+  title: isEn ? 'Privacy & Legal Notice' : 'Privacidad y Aviso Legal',
+  subtitle: isEn
+    ? 'Clear legal framework, zero advertising trackers, and absolute respect for your personal and corporate data.'
+    : 'Marco jurídico claro, cero rastreadores publicitarios y respeto absoluto por tus datos personales y corporativos.',
+  back_home: isEn ? '← Back to home' : '← Volver al inicio',
+  nav_imprint: isEn ? 'Legal Notice' : 'Aviso Legal',
+  nav_privacy: isEn ? 'Privacy Policy' : 'Privacidad',
+  nav_terms: isEn ? 'Terms of Use' : 'Condiciones',
+  imprint_title: isEn ? '1. Legal Notice & Imprint' : '1. Aviso Legal e Identificación',
+  imprint_p1: isEn
+    ? 'Synthex (institutional trade identity: Synthex Engineers) is an independent software engineering and cybersecurity studio operating from Huelva, Spain, currently in pre-incorporation stage prior to formal entity registration. Institutional inquiries are handled directly by the engineering team through the contact channel on this website.'
+    : 'Synthex (identidad institucional: Synthex Engineers) es un estudio independiente de ingeniería de software y ciberseguridad con sede operativa en Huelva, España, actualmente en fase operativa previa a la formalización societaria. Toda consulta institucional se atiende directamente por el equipo de ingeniería a través del canal de contacto de este sitio web.',
+  imprint_p2: isEn
+    ? 'This website (synthex-engineers.netlify.app, with planned corporate domain synthex.es) provides transparent information regarding custom software engineering, offensive cybersecurity audits, DevSecOps retainers, and white-label technical partnerships. No automated contracting occurs online without prior technical scoping.'
+    : 'Este sitio web (synthex-engineers.netlify.app, con dominio corporativo planificado synthex.es) ofrece información transparente sobre servicios de ingeniería de software a medida, auditorías de ciberseguridad ofensiva, retainers DevSecOps y alianzas técnicas en marca blanca. No se formaliza contratación automática sin definición previa de alcance técnico.',
+  imprint_p3: isEn
+    ? 'All source code, visual assets, and texts belong to Synthex. Pursuant to Regulation (EC) 765/2008 and Spanish Industry Law 21/1992, Synthex issues independent forensic assessments and diagnostic reports; official accredited certifications (ISO/IEC 27001 or ENS) are legally reserved for ENAC-accredited bodies under ISO/IEC 17021.'
+    : 'El código fuente, los activos visuales y los textos pertenecen a Synthex. Conforme al Reglamento (CE) 765/2008 y la Ley 21/1992 de Industria, Synthex emite memorias periciales técnicas y diagnósticos independientes; la emisión de certificaciones oficiales acreditadas (ISO/IEC 27001 o ENS) corresponde en exclusiva a entidades acreditadas por ENAC bajo la norma ISO/IEC 17021.',
+  privacy_title: isEn ? '2. Privacy Policy & GDPR' : '2. Política de Privacidad y RGPD',
+  privacy_p1: isEn
+    ? 'In compliance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD), personal and business contact details provided via the contact form (name, corporate email, organization, and inquiry message) are processed solely to evaluate your technical request, prepare tailored proposals, and manage B2B communications.'
+    : 'En cumplimiento del Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), los datos facilitados mediante el formulario de contacto (nombre, correo corporativo, empresa y mensaje) se tratan exclusivamente para atender tu consulta técnica, preparar propuestas y gestionar comunicaciones profesionales B2B.',
+  privacy_p2: isEn
+    ? 'Zero tracking cookies and zero ad-tech scripts: this website does not deploy advertising cookies, third-party analytics trackers, or cross-site profiling pixels. Browser storage (localStorage / sessionStorage) is used strictly for essential interface functionality such as language preference and preloader session state.'
+    : 'Cero cookies de seguimiento ni scripts publicitarios: este sitio web no utiliza cookies publicitarias, analíticas invasivas de terceros ni píxeles de perfilado. El almacenamiento del navegador (localStorage / sessionStorage) se emplea únicamente para preferencias esenciales de interfaz como el idioma elegido y el estado de sesión del preloader.',
+  privacy_p3: isEn
+    ? 'Form submissions are transmitted over encrypted HTTPS and routed through Netlify Forms solely to deliver your inquiry to our engineering mailbox. We enforce a strict zero-spam policy: your data is never sold, rented, or shared with third parties, and is retained only for the duration required to resolve your inquiry or satisfy legal obligations.'
+    : 'Los envíos del formulario viajan cifrados mediante HTTPS a través de Netlify Forms únicamente para hacer llegar tu solicitud a nuestro buzón de ingeniería. Aplicamos tolerancia cero al spam: tus datos jamás se venden, ceden ni comparten con terceros, y se conservan solo durante el tiempo necesario para responder a tu solicitud o cumplir obligaciones legales.',
+  privacy_p4: isEn
+    ? 'You may exercise your rights of access, rectification, erasure, restriction, portability, and objection at any time through our institutional contact channel below, and you also have the right to file a complaint with the Spanish Data Protection Agency (AEPD).'
+    : 'Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición a través de nuestro canal de contacto institucional en el pie de página, así como presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).',
+  terms_title: isEn ? '3. Terms of Use & Technical Engagement' : '3. Condiciones de Uso y Contratación Técnica',
+  terms_p1: isEn
+    ? 'The public rates, fixed-scope audits, Flex Packs, and monthly retainers published on this site represent transparent reference conditions. Every technical engagement requires formal written scoping, mutual non-disclosure agreement (NDA), and signed Rules of Engagement (RoE) before any engineering or security testing begins.'
+    : 'Las tarifas públicas, auditorías a precio cerrado, bolsas de horas (Flex Packs) y retainers mensuales publicados en esta web constituyen condiciones transparentes de referencia. Toda colaboración técnica requiere la validación escrita del alcance, la firma de acuerdo de confidencialidad (NDA) y las Reglas de Compromiso (RoE) antes de iniciar cualquier intervención.',
+  terms_p2: isEn
+    ? 'On-demand support is subject to prior technical triage and team availability verification to guarantee response quality. In custom software development projects, clients receive full ownership of source code, documentation, and deliverables without proprietary lock-in.'
+    : 'El soporte bajo demanda queda sujeto a triaje técnico previo y validación de disponibilidad para garantizar la máxima calidad de respuesta. En los proyectos de desarrollo de software a medida, el cliente recibe la titularidad íntegra del código fuente, documentación y entregables sin ataduras propietarias.',
+  terms_p3: isEn
+    ? 'This website and its legal terms are governed by Spanish and European Union law. Any dispute arising from access to this site or technical collaboration shall be submitted to the competent courts in Spain.'
+    : 'El acceso a este sitio web y las presentes condiciones se rigen por la legislación española y de la Unión Europea. Para cualquier controversia derivada del uso del sitio web o de la relación técnica, las partes se someterán a los juzgados y tribunales competentes en España.',
+};
+---
+
+<Layout
+  lang={lang}
+  title={metaTitle}
+  description={metaDescription}
+  canonicalPath={currentPath}
+>
+  <Preloader />
+
+  <Navbar lang={lang} currentPath={currentPath} />
+
+  <CommandPalette lang={lang} />
+
+  <main id="main-content" class="relative z-10">
+    <!-- Cabecera Limpia con Navegación Rápida -->
+    <section id="hero" class="pt-32 pb-10 sm:pt-40 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div class="mb-8">
+        <a
+          id="legal-back-home"
+          href={`/${lang}/`}
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-pistachio/40 text-sm font-mono text-white/80 hover:text-brand-pistachio transition-colors"
+          data-i18n="legal.back_home"
+        >
+          {legal.back_home ?? fallbacks.back_home}
+        </a>
+      </div>
+
+      <div class="space-y-4">
+        <span
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm font-mono font-semibold tracking-wide text-brand-pistachio"
+          data-i18n="legal.kicker"
+        >
+          {legal.kicker ?? fallbacks.kicker}
+        </span>
+
+        <h1
+          class="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight"
+          data-i18n="legal.title"
+        >
+          {legal.title ?? fallbacks.title}
+        </h1>
+
+        <p
+          class="text-base sm:text-lg text-white/70 font-body leading-relaxed max-w-2xl"
+          data-i18n="legal.subtitle"
+        >
+          {legal.subtitle ?? fallbacks.subtitle}
+        </p>
+      </div>
+
+      <!-- Enlaces Ancla Rápidos -->
+      <nav
+        aria-label={isEn ? 'Legal sections' : 'Secciones legales'}
+        class="flex flex-wrap items-center gap-3 pt-8"
+      >
+        <a
+          href="#aviso-legal"
+          class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-pistachio/40 text-sm font-mono text-white/85 hover:text-brand-pistachio transition-colors"
+          data-i18n="legal.nav_imprint"
+        >
+          {legal.nav_imprint ?? fallbacks.nav_imprint}
+        </a>
+        <a
+          href="#privacidad"
+          class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-pistachio/40 text-sm font-mono text-white/85 hover:text-brand-pistachio transition-colors"
+          data-i18n="legal.nav_privacy"
+        >
+          {legal.nav_privacy ?? fallbacks.nav_privacy}
+        </a>
+        <a
+          href="#terminos"
+          class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-pistachio/40 text-sm font-mono text-white/85 hover:text-brand-pistachio transition-colors"
+          data-i18n="legal.nav_terms"
+        >
+          {legal.nav_terms ?? fallbacks.nav_terms}
+        </a>
+      </nav>
+    </section>
+
+    <!-- Bloques Jurídicos Modulares (Estilo Synthex Refined Tech) -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28 space-y-8">
+      <!-- 1. Aviso Legal e Identificación -->
+      <section
+        id="aviso-legal"
+        class="scroll-mt-28 bg-brand-slate-dark/60 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4"
+      >
+        <div class="flex items-center gap-3.5 pb-1">
+          <div class="w-10 h-10 rounded-2xl bg-brand-pistachio/10 border border-brand-pistachio/25 text-brand-pistachio flex items-center justify-center shrink-0">
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+            </svg>
+          </div>
+          <h2
+            class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight"
+            data-i18n="legal.imprint_title"
+          >
+            {legal.imprint_title ?? fallbacks.imprint_title}
+          </h2>
+        </div>
+
+        <p
+          class="text-base text-white/80 font-body leading-relaxed"
+          data-i18n="legal.imprint_p1"
+        >
+          {legal.imprint_p1 ?? fallbacks.imprint_p1}
+        </p>
+        <p
+          class="text-base text-white/75 font-body leading-relaxed"
+          data-i18n="legal.imprint_p2"
+        >
+          {legal.imprint_p2 ?? fallbacks.imprint_p2}
+        </p>
+        <p
+          class="text-base text-white/75 font-body leading-relaxed"
+          data-i18n="legal.imprint_p3"
+        >
+          {legal.imprint_p3 ?? fallbacks.imprint_p3}
+        </p>
+      </section>
+
+      <!-- 2. Política de Privacidad y Protección de Datos -->
+      <section
+        id="privacidad"
+        class="scroll-mt-28 bg-brand-slate-dark/60 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4"
+      >
+        <div class="flex items-center gap-3.5 pb-1">
+          <div class="w-10 h-10 rounded-2xl bg-brand-pistachio/10 border border-brand-pistachio/25 text-brand-pistachio flex items-center justify-center shrink-0">
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h2
+            class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight"
+            data-i18n="legal.privacy_title"
+          >
+            {legal.privacy_title ?? fallbacks.privacy_title}
+          </h2>
+        </div>
+
+        <p
+          class="text-base text-white/80 font-body leading-relaxed"
+          data-i18n="legal.privacy_p1"
+        >
+          {legal.privacy_p1 ?? fallbacks.privacy_p1}
+        </p>
+        <p
+          class="text-base text-white/75 font-body leading-relaxed"
+          data-i18n="legal.privacy_p2"
+        >
+          {legal.privacy_p2 ?? fallbacks.privacy_p2}
+        </p>
+        <p
+          class="text-base text-white/75 font-body leading-relaxed"
+          data-i18n="legal.privacy_p3"
+        >
+          {legal.privacy_p3 ?? fallbacks.privacy_p3}
+        </p>
+        <p
+          class="text-base text-white/75 font-body leading-relaxed"
+          data-i18n="legal.privacy_p4"
+        >
+          {legal.privacy_p4 ?? fallbacks.privacy_p4}
+        </p>
+      </section>
+
+      <!-- 3. Condiciones de Uso y Contratación Técnica -->
+      <section
+        id="terminos"
+        class="scroll-mt-28 bg-brand-slate-dark/60 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4"
+      >
+        <div class="flex items-center gap-3.5 pb-1">
+          <div class="w-10 h-10 rounded-2xl bg-brand-pistachio/10 border border-brand-pistachio/25 text-brand-pistachio flex items-center justify-center shrink-0">
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h2
+            class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight"
+            data-i18n="legal.terms_title"
+          >
+            {legal.terms_title ?? fallbacks.terms_title}
+          </h2>
+        </div>
+
+        <p
+          class="text-base text-white/80 font-body leading-relaxed"
+          data-i18n="legal.terms_p1"
+        >
+          {legal.terms_p1 ?? fallbacks.terms_p1}
+        </p>
+        <p
+          class="text-base text-white/75 font-body leading-relaxed"
+          data-i18n="legal.terms_p2"
+        >
+          {legal.terms_p2 ?? fallbacks.terms_p2}
+        </p>
+        <p
+          class="text-base text-white/75 font-body leading-relaxed"
+          data-i18n="legal.terms_p3"
+        >
+          {legal.terms_p3 ?? fallbacks.terms_p3}
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</Layout>
+
+<script>
+  import { dictionaries } from '../../i18n/client';
+
+  function initLegalPageSync() {
+    if ((window as any).__synthexLegalLangBound) return;
+    (window as any).__synthexLegalLangBound = true;
+
+    window.addEventListener('synthex:lang-changed', (ev: Event) => {
+      const newLang = (ev as CustomEvent<{ lang?: string }>)?.detail?.lang;
+      if (newLang !== 'es' && newLang !== 'en') return;
+
+      const backLink = document.getElementById('legal-back-home');
+      if (backLink) {
+        backLink.setAttribute('href', `/${newLang}/`);
+      }
+
+      if (window.location.pathname.includes('/legal')) {
+        const legalDict = (dictionaries[newLang] as any)?.legal;
+        document.title =
+          legalDict?.meta_title ??
+          (newLang === 'en'
+            ? 'Legal Notice, Privacy Policy & Terms • Synthex'
+            : 'Aviso Legal, Privacidad y Condiciones • Synthex');
+
+        const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+        if (metaDesc) {
+          metaDesc.content =
+            legalDict?.meta_description ??
+            (newLang === 'en'
+              ? 'Legal notice, GDPR privacy policy, zero-tracking commitment, and terms of technical engagement for Synthex.'
+              : 'Aviso legal, política de privacidad RGPD, compromiso de cero rastreo y condiciones de contratación técnica de Synthex.');
+        }
+      }
+    });
+  }
+
+  initLegalPageSync();
+  document.addEventListener('astro:page-load', initLegalPageSync);
+</script>
