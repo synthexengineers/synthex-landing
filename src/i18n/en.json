@@ -35,7 +35,7 @@
     "kicker": "Software engineering studio • Sovereign systems",
     "title_line_1": "Software engineering and cybersecurity",
     "title_line_2": "with total transparency.",
-    "subtitle": "We build critical applications and conduct security audits with clear pricing, auditable code, and direct engineer-to-engineer communication. No fine print, no inflated estimates, and no lock-in.",
+    "subtitle": "We build and modernize critical applications and execute security audits with clear pricing, auditable code, and direct engineer-to-engineer communication. No fine print, for businesses and white-label partner agencies.",
     "commitments": {
       "transparency_title": "Absolute transparency",
       "transparency_desc": "Public rates and fixed budgets from day one.",
@@ -54,16 +54,23 @@
     "cta_how_we_work": "How we work"
   },
   "client_trust": {
-    "kicker": "Institutional Trust",
-    "title": "Companies that trust Synthex",
+    "kicker": "Production case study",
+    "title": "Audited engineering and cybersecurity in European financial environments",
+    "sector": "ESG Financial Standards (SD-KPI®)",
     "client_name": "SD-M GmbH",
-    "client_location": "Germany",
-    "visit_site": "Visit official website"
+    "client_location": "Darmstadt, Germany",
+    "visit_site": "Visit official website",
+    "cta_label": "View client (sd-kpi.com)",
+    "headline": "Cloud Architecture Modernization, Financial APIs & OIDC Security Audit",
+    "case_summary": "Engineering, architectural evolution, and hardening of cloud services (.NET and PostgreSQL) and OpenID Connect (OIDC) cryptographic identity verification for ESG data infrastructure used by institutional investors.",
+    "tag_1": ".NET & PostgreSQL Cloud",
+    "tag_2": "OIDC Audit & Hardening",
+    "tag_3": "ESG Financial Infrastructure"
   },
   "solutions": {
     "section_kicker": "Our technical pillars",
     "section_title": "Engineering and security solutions",
-    "section_desc": "We build on two complementary disciplines with the same standard of rigor and transparency.",
+    "section_desc": "We don't just flag vulnerabilities in a report: we have the software engineering to build and harden the fix directly in your code.",
     "software": {
       "badge": "Pillar 1",
       "title": "Software Engineering & Development",
@@ -71,7 +78,7 @@
       "item_1": "Custom high-performance web and mobile development",
       "item_2": "Legacy systems modernization and cloud migration",
       "item_3": "Robust APIs and automated data pipelines",
-      "cta": "Explore flex packs and projects"
+      "cta": "Explore custom projects and flex packs"
     },
     "security": {
       "badge": "Pillar 2",
@@ -93,8 +100,8 @@
     "step_1_badge": "Fixed scope & budget",
     "step_2_num": "02",
     "step_2_title": "Rigorous engineering and testing",
-    "step_2_desc": "Secure development with strict typing, clean algorithms, and continuous automated testing before every milestone.",
-    "step_2_badge": "Strict typing & TDD",
+    "step_2_desc": "Secure development with hardened code, continuous automated testing before every milestone, and zero technical debt.",
+    "step_2_badge": "Automated tests & hardened code",
     "step_3_num": "03",
     "step_3_title": "Deployment and complete handover",
     "step_3_desc": "Tested, fully documented code 100% in your hands, with no hidden vendor lock-in or proprietary traps.",
@@ -107,10 +114,10 @@
     "card_focal": {
       "badge": "The Synthex Paradigm",
       "craftsmanship_label": "High-precision software craftsmanship",
-      "title": "Precision software built with deterministic engineering.",
-      "desc": "At Synthex, we avoid intermediaries and superfluous libraries. We build direct, fast, and auditable architectures designed for instantaneous response.",
-      "feature_1_title": "Direct engineering",
-      "feature_1_desc": "Clean and optimized code without intermediate tools that slow down systems.",
+      "title": "Engineering that solves problems at the root, not with patches.",
+      "desc": "We unite software development and offensive cybersecurity under one roof: we audit your system, fix vulnerabilities directly in the code, and deliver fast, tested, and documented architectures.",
+      "feature_1_title": "Engineering + Security",
+      "feature_1_desc": "We find the flaw in the audit and build the fix directly in your codebase without middlemen.",
       "feature_2_title": "Instant speed",
       "feature_2_desc": "Smooth response and near-zero latency from the very first millisecond of runtime.",
       "feature_3_title": "Total sovereignty",
@@ -119,9 +126,16 @@
       "bare_metal_btn": "Interactive terminal"
     },
     "card_palette": {
-      "badge": "Corporate palette",
-      "title": "Corporate colors",
-      "desc": "Optimal contrast and natural readability designed for day-long visual comfort.",
+      "badge": "White-Label Partners",
+      "title": "Technical partner for agencies & studios",
+      "desc": "We cover cybersecurity and complex engineering for your clients without expanding your fixed payroll.",
+      "p1_title": "NDA & 0% commercial conflict",
+      "p1_desc": "We operate under your brand or as your technical team; we never poach your clients.",
+      "p2_title": "15%–20% direct partner margin",
+      "p2_desc": "Partner rates on web/API security audits, NIS2 compliance, and custom development.",
+      "p3_title": "Any web or mobile stack",
+      "p3_desc": "From e-commerce and corporate portals to Go/.NET APIs and Flutter mobile apps.",
+      "cta": "Inquire about partnership →",
       "swatch_charcoal": "Charcoal",
       "swatch_pistachio": "Pistachio",
       "swatch_snow": "Snow",
@@ -142,7 +156,7 @@
     },
     "card_standards": {
       "badge": "Professional rigor",
-      "certification_badge": "Technical certification",
+      "certification_badge": "Aligned standards",
       "title": "Standards we follow",
       "desc": "We enforce established international standards to guarantee enterprise reliability:",
       "s1_code": "ISO/IEC 25010",
@@ -194,21 +208,21 @@
   },
   "contact": {
     "section_kicker": "Institutional channel",
-    "title": "Initiate an engineering dialogue.",
-    "desc": "We evaluate engagements and partnerships where technical reliability is mission-critical. We do not take volume; we accept rigor.",
+    "title": "Let's discuss your project or partnership.",
+    "desc": "Tell us what system you need to build, modernize, or audit (or if you seek a white-label technical partner). We reply directly within 24h.",
     "guarantees": "Direct email response • Engineering team based in Huelva, Spain",
     "form": {
-      "name_label": "Full name and role",
-      "name_placeholder": "Daniel Marchena — Systems Architect",
-      "org_label": "Organization / Enterprise",
-      "org_placeholder": "Enterprise / Studio / Agency",
+      "name_label": "Name",
+      "name_placeholder": "Laura Garcia — CTO / Managing Director",
+      "org_label": "Company",
+      "org_placeholder": "Company, Agency, or Startup",
       "subject_label": "Inquiry subject",
       "subject_placeholder": "E.g.: Critical architecture development / High-availability systems",
-      "email_label": "Work email",
+      "email_label": "Corporate email",
       "email_placeholder": "contact@enterprise.com",
-      "context_label": "Technical challenge context",
-      "context_placeholder": "Briefly describe your architectural requirements...",
-      "submit_btn": "Send engineering inquiry",
+      "context_label": "Message",
+      "context_placeholder": "Briefly describe the project, audit, or partnership you need...",
+      "submit_btn": "Send message",
       "or_direct": "Or write directly to",
       "status_opening": "Opening your email client to compose to",
       "status_sending": "Sending inquiry...",
@@ -222,7 +236,9 @@
       "mail_body_org": "Organization",
       "mail_body_context": "Inquiry Details",
       "mail_body_sent_from": "Sent from synthex-engineers.netlify.app",
-      "subject_request_prefix": "[Synthex] Inquiry: "
+      "subject_request_prefix": "[Synthex] Inquiry: ",
+      "privacy_notice_prefix": "By sending you accept our",
+      "privacy_notice_link": "Privacy Policy (zero spam or third-party data sharing)"
     }
   },
   "footer": {
@@ -230,11 +246,12 @@
     "location": "Operational headquarters: Huelva, Spain",
     "based_in": "Based in Spain",
     "portfolio": "Portfolio",
+    "legal_link": "Privacy & Legal",
     "rights": "All rights reserved.",
     "back_to_top": "Back to top"
   },
   "command_palette": {
-    "placeholder": "Search section, run action or calculate...",
+    "placeholder": "Search Synthex or calculate...",
     "empty_state": "No results found for",
     "quick_nav": "Quick Navigation",
     "home_sections": "Home Page",
@@ -253,7 +270,7 @@
     "theme_tokens": "Design Tokens",
     "system_actions": "System Actions",
     "open_terminal": "Open Interactive Terminal",
-    "open_mail": "Open Engineering Email",
+    "open_mail": "Go to contact form",
     "copy_mail": "Copy Email Address",
     "action_lang": "Switch language to",
     "swatch_pistachio": "Pistachio Green (#E0F9B5)",
@@ -331,13 +348,15 @@
       "section_desc_retest": "30-day retesting included.",
       "vat_note": "Fixed pricing (+ VAT where applicable). Reverse-charge VAT exempt for EU business customers with VIES.",
       "cta": "Request audit",
+      "sample_report_cta": "Request anonymized Forensic Report & RoE sample →",
+      "sample_report_topic": "Anonymized Forensic Report & RoE Sample",
       "badge_retest": "30-day retesting included",
       "use_cases_heading": "When to contract a turnkey project?",
       "items": {
         "web_api": {
           "title": "Web & API Audit",
           "subtitle": "Standard penetration testing for web apps and mission-critical APIs",
-          "scope": "1 Web Application + associated API (up to 20 endpoints or critical business flows). Grey-box or black-box methodology.",
+          "scope": "1 Web Application + associated API (up to 20 endpoints or critical business flows; more than 20 endpoints? Modular expansion scoped in 24h). Grey-box or black-box methodology. Expert report delivered in 7–10 business days.",
           "deliverables": [
             "Formally defined Rules of Engagement (RoE)",
             "Technical Forensic Report with reproducible PoCs",
@@ -348,7 +367,7 @@
         "full_stack": {
           "title": "Full-Stack Audit",
           "subtitle": "Web, full API, and native/hybrid mobile app (iOS and Android)",
-          "scope": "1 Web Application + associated API (up to 20 endpoints or critical flows) + Mobile App (iOS & Android with binary reverse engineering of APK/IPA, SSL pinning, and secure storage).",
+          "scope": "1 Web Application + associated API (up to 20 endpoints or critical flows; modular expansion scoped in 24h for larger APIs) + Mobile App (iOS & Android with binary reverse engineering of APK/IPA, SSL pinning, and secure storage). Expert report delivered in 7–10 business days.",
           "deliverables": [
             "Everything included in Web & API Audit (Web + 20 endpoints)",
             "Mobile-specific forensic report (OWASP Mobile Top 10)",
@@ -358,13 +377,13 @@
         },
         "nis2_ens": {
           "title": "NIS2 / ENS Audit",
-          "subtitle": "Technical gap analysis and hardening for European directives",
-          "scope": "Technical Gap Analysis of cloud/on-premise infrastructure, host hardening, encryption policies, and IAM access controls.",
+          "subtitle": "Protection against operational downtime and ransomware, verified backups, and NIS2 / ENS readiness for SMEs and industry.",
+          "scope": "Business continuity audit, 3-2-1 backup verification, server/network hardening, access policies, and a clear executive NIS2 compliance roadmap (delivered in 7–10 business days).",
           "deliverables": [
             "NIS2 / ENS compliance gap matrix",
             "Risk-prioritized Technical Remediation Master Plan",
             "Server and container hardening implementation guide",
-            "Technical verification of implemented security controls"
+            "Technical verification and 30-day retesting included"
           ]
         }
       },
@@ -388,7 +407,7 @@
       "section_title": "Prepaid hour packs (Flex Packs)",
       "section_desc": "Technical software engineering and security hours without recurring monthly fees. Flexible consumption on-demand for development, automation, or hardening.",
       "turnkey_title": "Custom development and legacy modernization",
-      "turnkey_desc": "We engineer critical systems from first principles or modernize legacy architectures under a fixed-price proposal with exact deliverables.",
+      "turnkey_desc": "We design and build platforms from scratch, modernize legacy systems without halting daily operations, and collaborate as a white-label engineering partner for agencies and consultancies.",
       "turnkey_cta": "Request custom project scoping",
       "selector_label": "Select hour tier:",
       "badge_savings": "Save",
@@ -495,8 +514,8 @@
       "emergency_title": "Emergency Rate (<4h or weekend)",
       "emergency_rate": "€75.00 / hour",
       "emergency_desc": "For critical outages or security breach containment requiring immediate response in <4h or weekends.",
-      "warning_title": "Mandatory Prior Triage & Admission Condition",
-      "warning_desc": "This mode does not guarantee automatic acceptance. Every request requires prior evaluation of technical feasibility and operational bandwidth. We reserve the right to decline engagements that do not align with our engineering standards or availability.",
+      "warning_title": "Prior technical assessment to guarantee immediate response",
+      "warning_desc": "To guarantee sub-4-hour emergency response times and top quality for our active clients and partner agencies, we validate technical scope and availability before starting any intervention.",
       "cta": "Check feasibility",
       "use_cases_heading": "When does this support mode apply?",
       "use_cases": {
@@ -507,6 +526,16 @@
         "diagnosis_title": "Surgical Single-Issue Diagnosis",
         "diagnosis_desc": "Express forensic breakdown of an elusive bug or critical bottleneck that does not warrant a 20-hour pack."
       }
+    },
+    "partner_banner": {
+      "badge": "White-Label Partners • 15%–20% Direct Margin",
+      "title": "Do you run a marketing agency, web studio, or IT consultancy?",
+      "desc": "All software engineering services and cybersecurity audits in this catalog are available white-label with a 15%–20% direct margin for your agency, under strict NDA and non-solicitation of your clients.",
+      "pill_1": "NDA & 0% commercial conflict",
+      "pill_2": "Deliverables under your brand",
+      "pill_3": "Multi-stack support (Web, E-commerce, APIs, Apps)",
+      "cta": "Request Partner agreement",
+      "cta_topic": "White-Label Partner Program (Agencies & Studios)"
     },
     "faq": {
       "section_kicker": "Frequently asked questions",
@@ -536,6 +565,10 @@
         {
           "question": "How are invoicing and taxes handled (VAT / VIES)?",
           "answer": "All stated rates are net (+ applicable statutory VAT). For EU businesses registered under the VIES VAT validation system outside Spain, invoices are issued zero-rated for VAT under the cross-border reverse charge mechanism."
+        },
+        {
+          "question": "How does the White-Label Partner program work for agencies?",
+          "answer": "Digital marketing agencies, web/e-commerce studios, and software consultancies without an in-house cybersecurity or critical systems team receive a 15% to 20% direct margin on our public fixed rates. We sign a strict NDA and non-solicitation agreement (0% risk with your client), delivering forensic reports under your agency's branding or integrating seamlessly as your technical arm."
         }
       ]
     },
@@ -544,6 +577,30 @@
       "title": "Forensic Delimitation & Legal Framework",
       "text": "Synthex issues independent technical forensic diagnostic reports, remediation master plans, and adequacy audits. Under applicable EU and national legislation (Regulation EC 765/2008 and Spanish Industry Law 21/1992), official accredited certificates under standards such as ISO 27001 or ENS are legally reserved for accredited Certification Bodies under ISO/IEC 17021. Our deliverables constitute forensic engineering assessments and high-fidelity diagnostic audits, not regulated certifications."
     }
+  },
+  "legal": {
+    "meta_title": "Legal Notice, Privacy & Terms • Synthex Engineers",
+    "meta_description": "Corporate legal information, GDPR/LOPDGDD privacy policy with zero tracking cookies, and general terms of service of Synthex Engineers.",
+    "kicker": "Legal transparency & GDPR",
+    "title": "Legal Notice, Privacy & Terms",
+    "subtitle": "Information framework aligned with Spanish LSSI-CE, EU GDPR (2016/679), and LOPDGDD, written with full clarity for clients and partner agencies.",
+    "back_home": "← Back to home",
+    "nav_imprint": "1. Legal Notice",
+    "nav_privacy": "2. Privacy & GDPR",
+    "nav_terms": "3. Terms & Delimitation",
+    "imprint_title": "1. Legal Notice & Corporate Information (LSSI-CE)",
+    "imprint_p1": "This institutional portal operates under the Synthex brand (corporate name Synthex Engineers), technically led by Daniel Marchena Jiménez (Computer Engineer and Master in Cybersecurity Management, Ethical Hacking & Offensive Security), operationally based in Huelva, Andalusia, Spain.",
+    "imprint_p2": "This website is strictly informational and serves as a public catalog of fixed-price software engineering services and cybersecurity audits, with no automated payment gateways or unassisted direct sales.",
+    "imprint_p3": "For service agreements, Non-Disclosure Agreements (NDAs), Rules of Engagement (RoE), or prior vendor verification, full tax and identification details are formally provided directly to the counterparty upon initial contact validation.",
+    "privacy_title": "2. Privacy Policy & Data Protection (GDPR)",
+    "privacy_p1": "Purpose and legal basis: Data entered in the contact form (name, corporate email, company, and message) is processed solely to evaluate your technical inquiry, prepare fixed-price proposals, or formalize collaboration agreements under pre-contractual measures (Art. 6.1.b GDPR) and explicit consent (Art. 6.1.a GDPR).",
+    "privacy_p2": "Zero spam and zero commercial sharing: Synthex does not sell, transfer, or use your data for advertising purposes or external AI model training. Messages submitted through the form are transmitted encrypted (TLS 1.3) via Netlify infrastructure exclusively for technical intake.",
+    "privacy_p3": "Retention and rights: We retain data only for as long as necessary to address your request or maintain the active professional relationship. You may exercise your rights of access, rectification, erasure, objection, restriction, and portability at any time by writing through our contact form specifying your request in the message.",
+    "privacy_p4": "Zero tracking cookies: This website does not set advertising, analytics, or third-party tracking cookies. It only uses strictly necessary technical session storage (sessionStorage) to remember your selected language and avoid replaying the intro animation during the same visit, exempt from consent under AEPD guidelines.",
+    "terms_title": "3. Terms of Service & Forensic Delimitation",
+    "terms_p1": "Every software engineering or offensive cybersecurity engagement requires a written, accepted fixed-price proposal, a signed NDA, and—for penetration tests—a formal Rules of Engagement (RoE) document defining authorized domains, IPs, and testing windows.",
+    "terms_p2": "In custom development, the client receives 100% of intellectual property and source code upon settlement of the corresponding milestone, with zero vendor lock-in or proprietary licensing traps. Intra-EU B2B invoicing is issued VAT-exempt under VIES registration (reverse charge mechanism).",
+    "terms_p3": "Legal delimitation (Regulation EC 765/2008): Synthex audits constitute independent technical forensic reports and adequacy gap assessments (OWASP, NIS2, ENS), not accredited certifications issued by ENAC under ISO/IEC 17021."
   },
   "not_found": {
     "meta_title": "404 — Page Not Found • Synthex",

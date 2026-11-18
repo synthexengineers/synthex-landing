@@ -38,7 +38,9 @@ const jsonLd = {
         addressLocality: "Huelva",
         addressCountry: "ES",
       },
-      sameAs: ["https://github.com/mininh1206", "https://mininh.es/"],
+      sameAs: [
+        SITE_CONFIG.links.linkedinCompany,
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: lang === "es" ? "Servicios de Ingeniería y Ciberseguridad" : "Engineering & Cybersecurity Services",
@@ -96,6 +98,12 @@ const jsonLd = {
         <link rel="alternate" hreflang="es" href={`${baseUrl}/es/`} />
         <link rel="alternate" hreflang="en" href={`${baseUrl}/en/`} />
         <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/`} />
+      </>
+    ) : canonicalPath.includes('/legal') ? (
+      <>
+        <link rel="alternate" hreflang="es" href={`${baseUrl}/es/legal/`} />
+        <link rel="alternate" hreflang="en" href={`${baseUrl}/en/legal/`} />
+        <link rel="alternate" hreflang="x-default" href={`${baseUrl}/es/legal/`} />
       </>
     ) : (
       <>

@@ -35,7 +35,7 @@
     "kicker": "Estudio de ingeniería de software • Sistemas soberanos",
     "title_line_1": "Ingeniería de software y ciberseguridad",
     "title_line_2": "con total transparencia.",
-    "subtitle": "Construimos aplicaciones críticas y realizamos auditorías de seguridad con precios claros, código auditable y trato directo de ingeniero a ingeniero. Sin letra pequeña, sin estimaciones infladas y sin ataduras.",
+    "subtitle": "Desarrollamos y modernizamos aplicaciones críticas y realizamos auditorías de seguridad con precios claros, código auditable y trato directo de ingeniero a ingeniero. Sin letra pequeña, para empresas y agencias partner en marca blanca.",
     "commitments": {
       "transparency_title": "Transparencia absoluta",
       "transparency_desc": "Tarifas públicas y presupuestos cerrados desde el primer día.",
@@ -54,16 +54,23 @@
     "cta_how_we_work": "Cómo trabajamos"
   },
   "client_trust": {
-    "kicker": "Confianza institucional",
-    "title": "Empresas que confían en Synthex",
+    "kicker": "Caso en producción",
+    "title": "Ingeniería y ciberseguridad auditada en entornos financieros europeos",
+    "sector": "Estándares Financieros ESG (SD-KPI®)",
     "client_name": "SD-M GmbH",
-    "client_location": "Alemania",
-    "visit_site": "Visitar sitio web oficial"
+    "client_location": "Darmstadt, Alemania",
+    "visit_site": "Visitar sitio web oficial",
+    "cta_label": "Ver cliente (sd-kpi.com)",
+    "headline": "Modernización de Arquitectura Cloud, APIs Financieras & Auditoría OIDC",
+    "case_summary": "Ingeniería, evolución arquitectónica y bastionado de servicios cloud (.NET y PostgreSQL) y verificación criptográfica de identidad OpenID Connect (OIDC) para infraestructura de datos ESG utilizada por inversores institucionales.",
+    "tag_1": ".NET & PostgreSQL Cloud",
+    "tag_2": "Auditoría OIDC & Hardening",
+    "tag_3": "Infraestructura Financiera ESG"
   },
   "solutions": {
     "section_kicker": "Nuestros pilares técnicos",
     "section_title": "Soluciones de ingeniería y seguridad",
-    "section_desc": "Construimos sobre dos disciplinas complementarias con el mismo estándar de rigor y transparencia.",
+    "section_desc": "No solo detectamos vulnerabilidades en un informe: tenemos la ingeniería de software para construir y blindar la solución directamente en el código.",
     "software": {
       "badge": "Pilar 1",
       "title": "Ingeniería y Desarrollo de Software",
@@ -71,7 +78,7 @@
       "item_1": "Desarrollo a medida web y móvil de alto rendimiento",
       "item_2": "Modernización de sistemas legacy y migración cloud",
       "item_3": "APIs robustas y automatización de procesos de datos",
-      "cta": "Explorar bolsas de horas y proyectos"
+      "cta": "Explorar proyectos a medida y bolsas de horas"
     },
     "security": {
       "badge": "Pilar 2",
@@ -93,8 +100,8 @@
     "step_1_badge": "Presupuesto cerrado",
     "step_2_num": "02",
     "step_2_title": "Ingeniería y pruebas rigurosas",
-    "step_2_desc": "Desarrollo seguro con tipado estricto, algoritmos limpios y pruebas automatizadas continuas antes de cada entrega.",
-    "step_2_badge": "TDD y tipado estricto",
+    "step_2_desc": "Desarrollo seguro con código blindado, pruebas automatizadas continuas antes de cada entrega y cero deuda técnica.",
+    "step_2_badge": "Pruebas automáticas y código blindado",
     "step_3_num": "03",
     "step_3_title": "Puesta en marcha y entrega completa",
     "step_3_desc": "Código probado, documentado y 100% en tus manos, sin dependencias ocultas ni ataduras a Synthex.",
@@ -107,10 +114,10 @@
     "card_focal": {
       "badge": "El Paradigma Synthex",
       "craftsmanship_label": "Desarrollo artesanal de precisión",
-      "title": "Software de precisión creado directamente sobre el hardware.",
-      "desc": "En Synthex prescindimos de capas intermedias y librerías innecesarias. Construimos arquitecturas directas, rápidas y transparentes para que el software responda al instante.",
-      "feature_1_title": "Desarrollo directo",
-      "feature_1_desc": "Código limpio y optimizado sin herramientas intermedias que ralenticen el sistema.",
+      "title": "Ingeniería que resuelve el problema desde la raíz, no con parches.",
+      "desc": "Unimos desarrollo de software y ciberseguridad ofensiva bajo un mismo techo: auditamos tu sistema, corregimos las brechas directamente en el código y entregamos arquitecturas rápidas, probadas y documentadas.",
+      "feature_1_title": "Ingeniería + Seguridad",
+      "feature_1_desc": "Detectamos el fallo en la auditoría y construimos la solución en tu código sin intermediarios.",
       "feature_2_title": "Velocidad inmediata",
       "feature_2_desc": "Respuesta fluida y latencia mínima desde el primer milisegundo de ejecución.",
       "feature_3_title": "Soberanía total",
@@ -119,9 +126,16 @@
       "bare_metal_btn": "Terminal interactiva"
     },
     "card_palette": {
-      "badge": "Paleta corporativa",
-      "title": "Colores corporativos",
-      "desc": "Contraste óptimo y legibilidad natural diseñados para trabajar sin fatiga visual.",
+      "badge": "Partners & Marca Blanca",
+      "title": "Tu brazo técnico para agencias y estudios",
+      "desc": "Cubrimos la ciberseguridad y la ingeniería compleja de tus clientes sin ampliar tu plantilla fija.",
+      "p1_title": "NDA y 0% conflicto comercial",
+      "p1_desc": "Actuamos bajo tu marca o como tu equipo técnico; nunca captamos a tus clientes.",
+      "p2_title": "15%–20% de margen directo",
+      "p2_desc": "Tarifas preferentes en auditorías web/API, adecuación NIS2 y desarrollo a medida.",
+      "p3_title": "Cualquier stack web o móvil",
+      "p3_desc": "Desde e-commerce y portales corporativos hasta APIs en Go/.NET y apps en Flutter.",
+      "cta": "Consultar acuerdo de partner →",
       "swatch_charcoal": "Carbón",
       "swatch_pistachio": "Pistacho",
       "swatch_snow": "Nieve",
@@ -142,7 +156,7 @@
     },
     "card_standards": {
       "badge": "Rigor profesional",
-      "certification_badge": "Certificación técnica",
+      "certification_badge": "Estándares aplicados",
       "title": "Estándares que seguimos",
       "desc": "Aplicamos normas internacionales reconocidas para garantizar la fiabilidad del software:",
       "s1_code": "ISO/IEC 25010",
@@ -194,21 +208,21 @@
   },
   "contact": {
     "section_kicker": "Canal institucional",
-    "title": "Iniciar un diálogo de ingeniería.",
-    "desc": "Evaluamos colaboraciones y proyectos donde la fiabilidad técnica sea un factor crítico. No aceptamos volumen; aceptamos rigor.",
+    "title": "Hablemos de tu proyecto o alianza.",
+    "desc": "Cuéntanos qué sistema necesitas construir, modernizar o auditar (o si buscas un partner técnico en marca blanca). Te respondemos directamente en menos de 24h.",
     "guarantees": "Atención directa por correo • Respuesta del equipo de ingeniería en Huelva",
     "form": {
-      "name_label": "Nombre y cargo",
-      "name_placeholder": "Daniel Marchena — Ingeniero de Sistemas",
-      "org_label": "Organización o entidad",
-      "org_placeholder": "Organización / Estudio / Entidad",
+      "name_label": "Nombre",
+      "name_placeholder": "Laura García — CTO / Dirección",
+      "org_label": "Empresa",
+      "org_placeholder": "Empresa, Agencia o Startup",
       "subject_label": "Asunto de la consulta",
       "subject_placeholder": "Ej: Desarrollo de arquitectura crítica / Sistemas de alta disponibilidad",
       "email_label": "Correo corporativo",
       "email_placeholder": "contacto@entidad.com",
-      "context_label": "Contexto del desafío técnico",
-      "context_placeholder": "Describe brevemente los requerimientos arquitectónicos...",
-      "submit_btn": "Enviar propuesta de ingeniería",
+      "context_label": "Mensaje",
+      "context_placeholder": "Describe brevemente el proyecto, auditoría o colaboración que necesitas...",
+      "submit_btn": "Enviar mensaje",
       "or_direct": "O escribe directamente a",
       "status_opening": "Abriendo tu cliente de correo para enviar a",
       "status_sending": "Enviando propuesta...",
@@ -222,7 +236,9 @@
       "mail_body_org": "Organización",
       "mail_body_context": "Detalle de la consulta",
       "mail_body_sent_from": "Enviado desde synthex-engineers.netlify.app",
-      "subject_request_prefix": "[Synthex] Solicitud: "
+      "subject_request_prefix": "[Synthex] Solicitud: ",
+      "privacy_notice_prefix": "Al enviar aceptas nuestra",
+      "privacy_notice_link": "Política de Privacidad (cero spam ni cesión a terceros)"
     }
   },
   "footer": {
@@ -230,11 +246,12 @@
     "location": "Sede operativa: Huelva, España",
     "based_in": "Ubicación: España",
     "portfolio": "Portafolio",
+    "legal_link": "Privacidad y Legal",
     "rights": "Todos los derechos reservados.",
     "back_to_top": "Volver arriba"
   },
   "command_palette": {
-    "placeholder": "Buscar sección, ejecutar acción o calcular...",
+    "placeholder": "Buscar en Synthex o calcular...",
     "empty_state": "No se encontraron resultados para",
     "quick_nav": "Navegación Rápida",
     "home_sections": "Página Principal",
@@ -253,7 +270,7 @@
     "theme_tokens": "Tokens de Diseño",
     "system_actions": "Acciones del Sistema",
     "open_terminal": "Abrir Terminal Interactiva",
-    "open_mail": "Abrir Correo de Ingeniería",
+    "open_mail": "Ir al formulario de contacto",
     "copy_mail": "Copiar Dirección de Correo",
     "action_lang": "Cambiar idioma a",
     "swatch_pistachio": "Verde Pistacho (#E0F9B5)",
@@ -331,13 +348,15 @@
       "section_desc_retest": "retesting a 30 días incluido.",
       "vat_note": "PVP cerrado (+ IVA si aplica). Facturación intracomunitaria exenta con VIES.",
       "cta": "Solicitar auditoría",
+      "sample_report_cta": "Solicitar muestra anonimizada de Informe Pericial y RoE →",
+      "sample_report_topic": "Muestra anonimizada de Informe Pericial y RoE",
       "badge_retest": "Retesting a 30 días incluido",
       "use_cases_heading": "¿Cuándo contratar un proyecto cerrado?",
       "items": {
         "web_api": {
           "title": "Auditoría Web & API",
           "subtitle": "Pentesting estándar para aplicaciones web y APIs críticas",
-          "scope": "1 Aplicación Web + API asociada (hasta 20 endpoints o flujos de negocio críticos). Modalidad caja gris o negra.",
+          "scope": "1 Aplicación Web + API asociada (hasta 20 endpoints o flujos de negocio críticos; ¿más de 20 endpoints? Ampliación modular por tramos en 24h). Modalidad caja gris o negra. Entrega del informe pericial en 7–10 días laborables.",
           "deliverables": [
             "Reglas de Compromiso (RoE) delimitadas",
             "Memoria Pericial Técnica con PoCs reproducibles",
@@ -348,7 +367,7 @@
         "full_stack": {
           "title": "Auditoría Full-Stack",
           "subtitle": "Web, API completa y aplicación móvil nativa/híbrida (iOS y Android)",
-          "scope": "1 Aplicación Web + API asociada (hasta 20 endpoints o flujos críticos) + Aplicación Móvil (iOS & Android con ingeniería inversa de binarios APK/IPA, SSL pinning y almacenamiento seguro).",
+          "scope": "1 Aplicación Web + API asociada (hasta 20 endpoints o flujos críticos; ampliación modular en 24h si tu API es mayor) + Aplicación Móvil (iOS & Android con ingeniería inversa de binarios APK/IPA, SSL pinning y almacenamiento seguro). Entrega del informe pericial en 7–10 días laborables.",
           "deliverables": [
             "Todo lo incluido en la Auditoría Web & API (Web + 20 endpoints)",
             "Informe pericial específico de vector móvil (OWASP Mobile)",
@@ -358,13 +377,13 @@
         },
         "nis2_ens": {
           "title": "Auditoría NIS2 / ENS",
-          "subtitle": "Diagnóstico y adecuación técnica para directivas europeas",
-          "scope": "Gap Analysis técnico de arquitectura cloud/on-premise, bastionado de servidores, políticas de cifrado y controles IAM.",
+          "subtitle": "Protección frente a paradas operativas y ransomware, copias verificadas y adecuación NIS2 / ENS para pymes e industria.",
+          "scope": "Auditoría de continuidad de negocio, copias de seguridad 3-2-1, bastionado de servidores/redes, políticas de acceso y hoja de ruta de cumplimiento NIS2 comprensible para dirección (entrega en 7–10 días laborables).",
           "deliverables": [
             "Matriz de brechas normativas NIS2 / ENS",
             "Plan Director de Adecuación Técnica priorizado por riesgo",
             "Guía de hardening de servidores y contenedores",
-            "Verificación técnica de controles aplicados"
+            "Verificación técnica y retesting a 30 días incluido"
           ]
         }
       },
@@ -388,7 +407,7 @@
       "section_title": "Bolsas de horas prepagadas (Flex Packs)",
       "section_desc": "Saldo de horas técnicas de software y seguridad sin cuotas fijas mensuales. Consumo flexible a tu ritmo para desarrollo, automatización o bastionado.",
       "turnkey_title": "Proyectos de desarrollo a medida y modernización",
-      "turnkey_desc": "Desarrollamos aplicaciones web y móviles de alta disponibilidad o modernizamos sistemas legacy bajo presupuesto cerrado y alcance técnico exacto.",
+      "turnkey_desc": "Diseñamos y construimos plataformas desde cero, modernizamos sistemas legacy sin parar tu operativa diaria y colaboramos en marca blanca como brazo de ingeniería para agencias y consultoras.",
       "turnkey_cta": "Solicitar estudio de proyecto a medida",
       "selector_label": "Seleccionar volumen de horas:",
       "badge_savings": "Ahorro del",
@@ -495,8 +514,8 @@
       "emergency_title": "Tarifa de Urgencia (<4h o fin de semana)",
       "emergency_rate": "75,00 € / hora",
       "emergency_desc": "Para caídas críticas o contención de brechas de seguridad que exijan respuesta inmediata en <4h o fin de semana.",
-      "warning_title": "Condición Obligatoria de Admisión y Triaje Previo",
-      "warning_desc": "Esta modalidad no garantiza aceptación automática. Toda solicitud requiere un estudio previo de viabilidad técnica y disponibilidad operativa. Nos reservamos el derecho de rechazar peticiones que no encajen con nuestros estándares de excelencia o capacidad de servicio.",
+      "warning_title": "Evaluación técnica previa para garantizar respuesta inmediata",
+      "warning_desc": "Para garantizar tiempos de respuesta inferiores a 4 horas en urgencias y la máxima calidad con nuestros clientes y agencias partner, validamos el alcance técnico y disponibilidad antes de iniciar cada intervención.",
       "cta": "Consultar viabilidad",
       "use_cases_heading": "¿En qué casos aplica este soporte?",
       "use_cases": {
@@ -507,6 +526,16 @@
         "diagnosis_title": "Diagnóstico Quirúrgico Puntual",
         "diagnosis_desc": "Análisis express de un error complejo o bug esquivo que no justifica adquirir una bolsa de horas completa."
       }
+    },
+    "partner_banner": {
+      "badge": "Partners & Marca Blanca • 15%–20% Margen Directo",
+      "title": "¿Diriges una agencia de marketing, estudio web o consultora IT?",
+      "desc": "Todos los servicios de ingeniería y auditorías de ciberseguridad de este catálogo están disponibles en marca blanca con un 15%–20% de margen directo para tu agencia, bajo NDA y pacto estricto de no captación de tus clientes.",
+      "pill_1": "NDA y 0% conflicto comercial",
+      "pill_2": "Entregables bajo tu marca",
+      "pill_3": "Soporte multi-stack (Web, E-commerce, APIs, Apps)",
+      "cta": "Solicitar acuerdo de Partner",
+      "cta_topic": "Programa Partner Marca Blanca (Agencias y Estudios)"
     },
     "faq": {
       "section_kicker": "Preguntas frecuentes",
@@ -536,6 +565,10 @@
         {
           "question": "¿Cómo se emiten las facturas e impuestos (IVA / VIES)?",
           "answer": "Todos los importes indicados son netos (+ IVA legal aplicable). Para empresas y profesionales con sede en la Unión Europea fuera de España debidamente inscritos en el Registro de Operadores Intracomunitarios (ROI / VIES), la facturación se emite exenta de IVA mediante el mecanismo de inversión del sujeto pasivo (reverse charge)."
+        },
+        {
+          "question": "¿Cómo funciona el acuerdo de Partner y Marca Blanca para agencias?",
+          "answer": "Las agencias de marketing digital, estudios de diseño web/e-commerce y consultoras de software sin departamento interno de ciberseguridad o sistemas críticos cuentan con un margen directo del 15% al 20% sobre nuestras tarifas públicas cerradas. Firmamos un acuerdo de confidencialidad (NDA) y no captación comercial (0% riesgo con tu cliente), pudiendo entregar los informes periciales con la identidad visual de tu agencia o integrarnos como tu brazo técnico."
         }
       ]
     },
@@ -544,6 +577,30 @@
       "title": "Delimitación Pericial y Marco Legal",
       "text": "Synthex emite memorias periciales técnicas de diagnóstico, planes directores de remediación y auditorías de adecuación independiente. Conforme a la legislación vigente (Reglamento CE 765/2008 y Ley 21/1992 de Industria), la emisión de sellos y certificados oficiales acreditados en normas como ISO 27001 o ENS corresponde en exclusiva a Entidades de Certificación Acreditadas por ENAC bajo la norma ISO/IEC 17021. Nuestros informes constituyen pruebas periciales de ingeniería y diagnósticos previos de alta fidelidad, no certificaciones regladas."
     }
+  },
+  "legal": {
+    "meta_title": "Aviso Legal, Privacidad y Términos • Synthex Engineers",
+    "meta_description": "Información legal corporativa, política de privacidad RGPD/LOPDGDD sin cookies de rastreo y términos generales de servicio de Synthex Engineers.",
+    "kicker": "Transparencia jurídica y RGPD",
+    "title": "Aviso Legal, Privacidad y Términos",
+    "subtitle": "Marco informativo conforme a la LSSI-CE, RGPD (UE 2016/679) y LOPDGDD, adaptado con total claridad para clientes y agencias partner.",
+    "back_home": "← Volver al inicio",
+    "nav_imprint": "1. Aviso Legal",
+    "nav_privacy": "2. Privacidad y RGPD",
+    "nav_terms": "3. Términos y Delimitación",
+    "imprint_title": "1. Aviso Legal e Información Corporativa (LSSI-CE)",
+    "imprint_p1": "El presente portal institucional opera bajo la marca Synthex (denominación corporativa Synthex Engineers), dirigida técnicamente por Daniel Marchena Jiménez (Ingeniero Informático y Máster en Dirección de Ciberseguridad, Hacking Ético y Seguridad Ofensiva), con sede operativa en Huelva, Andalucía, España.",
+    "imprint_p2": "El sitio web tiene carácter estrictamente informativo y de exposición de catálogo público de servicios de ingeniería de software y auditorías de ciberseguridad a precio cerrado, sin pasarelas de pago automatizadas ni venta directa no asistida.",
+    "imprint_p3": "Para la formalización de contratos de servicio, acuerdos de confidencialidad (NDA), Reglas de Compromiso (RoE) o verificación documental previa, los datos fiscales y de identificación completos se facilitan formalmente de manera directa con la contraparte tras la validación inicial de contacto.",
+    "privacy_title": "2. Política de Privacidad y Protección de Datos (RGPD)",
+    "privacy_p1": "Finalidad y base jurídica: Los datos introducidos en el formulario de contacto (nombre, correo corporativo, empresa y mensaje) se tratan únicamente para evaluar tu consulta técnica, preparar propuestas cerradas o formalizar acuerdos de colaboración bajo medidas precontractuales (Art. 6.1.b RGPD) y consentimiento expreso (Art. 6.1.a RGPD).",
+    "privacy_p2": "Cero spam y cero cesión comercial: Synthex no vende, cede ni utiliza tus datos para fines publicitarios ni para entrenamiento de modelos externos de IA. Los mensajes enviados a través del formulario se procesan de forma cifrada (TLS 1.3) sobre la infraestructura de Netlify exclusivamente para su recepción técnica.",
+    "privacy_p3": "Conservación y derechos: Conservamos los datos únicamente durante el tiempo necesario para atender la solicitud o mantener la relación profesional vigente. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad en cualquier momento escribiendo mediante nuestro formulario indicando en el mensaje tu solicitud.",
+    "privacy_p4": "Cero cookies de rastreo: Este sitio web no instala cookies publicitarias, analíticas ni de seguimiento de terceros. Únicamente emplea almacenamiento técnico local de sesión (sessionStorage) estrictamente necesario para recordar el idioma seleccionado y evitar repetir la animación de entrada en la misma visita, exento de consentimiento conforme a la guía AEPD.",
+    "terms_title": "3. Términos de Servicio y Delimitación Pericial",
+    "terms_p1": "Todo servicio de ingeniería de software o ciberseguridad ofensiva requiere presupuesto cerrado aceptado por escrito, firma previa de NDA y —en pruebas de intrusión— documento de Reglas de Compromiso (RoE) delimitando dominios, IPs y ventanas autorizadas.",
+    "terms_p2": "En desarrollos a medida, el cliente recibe el 100% de la propiedad intelectual y código fuente tras la liquidación del hito correspondiente, sin ataduras tecnológicas ni licencias cautivas. La facturación intracomunitaria UE se emite exenta de IVA bajo registro VIES (inversión del sujeto pasivo).",
+    "terms_p3": "Delimitación legal (Reglamento CE 765/2008): Las auditorías de Synthex constituyen memorias periciales técnicas e informes independientes de adecuación (OWASP, NIS2, ENS), no certificaciones acreditadas por ENAC bajo ISO/IEC 17021."
   },
   "not_found": {
     "meta_title": "404 — Ruta No Encontrada • Synthex",

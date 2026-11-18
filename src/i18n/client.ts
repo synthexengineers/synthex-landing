@@ -120,9 +120,9 @@ export function applyLanguage(targetLang: Language): void {
     toggleBtn.blur();
   }
 
-  // Sincronizar URL limpia en historial del navegador preservando subrutas
-  const newPath = getLocalizedServicesRoute(window.location.pathname, targetLang);
-  if (window.location.pathname !== newPath) {
+  // Sincronizar URL limpia en historial del navegador preservando subrutas y hash activo
+  const newPath = getLocalizedServicesRoute(window.location.pathname, targetLang) + window.location.hash;
+  if (window.location.pathname + window.location.hash !== newPath) {
     window.history.pushState({ lang: targetLang }, '', newPath);
   }
 

@@ -1,9 +1,6 @@
-import { SITE_CONFIG } from './site';
-import { colors } from '@synthex-engineers/refined-tech/tokens';
-
 /**
  * FUENTE ÚNICA DE VERDAD (Single Source of Truth - SSOT)
- * Toda la configuración de comandos, acciones, secciones y tokens de diseño
+ * Toda la configuración de comandos, acciones y secciones
  * para el Command Palette (Ctrl+K / Cmd+K) reside exclusivamente en este archivo.
  * Para añadir, editar o reorganizar cualquier elemento, modifícalo únicamente aquí.
  */
@@ -172,67 +169,11 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
     items: [
       {
         id: 'contact-mail-open',
-        type: 'mailto',
-        href: `mailto:${SITE_CONFIG.contactEmail}?subject=Consulta%20de%20Ingenier%C3%ADa`,
-        badge: SITE_CONFIG.contactEmail,
+        type: 'link',
+        href: '#contacto',
         titleKey: 'command_palette.open_mail',
-        defaultTitle: 'Abrir Correo de Ingeniería',
+        defaultTitle: 'Ir al formulario de contacto',
         textClass: 'text-brand-pistachio',
-      },
-      {
-        id: 'contact-mail-copy',
-        type: 'copy',
-        copyValue: SITE_CONFIG.contactEmail,
-        badge: 'Copiar',
-        titleKey: 'command_palette.copy_mail',
-        defaultTitle: 'Copiar Dirección de Correo',
-      },
-    ],
-  },
-  {
-    id: 'theme_tokens',
-    titleKey: 'command_palette.theme_tokens',
-    defaultTitle: 'Tokens de Diseño',
-    items: [
-      {
-        id: 'token-pistachio',
-        type: 'copy',
-        copyValue: colors.pistachio,
-        colorSwatch: colors.pistachio,
-        badge: colors.pistachio,
-        titleKey: 'command_palette.swatch_pistachio',
-        defaultTitle: 'Verde Pistacho',
-        textClass: 'text-brand-pistachio',
-      },
-      {
-        id: 'token-snow',
-        type: 'copy',
-        copyValue: colors.snow,
-        colorSwatch: colors.snow,
-        badge: colors.snow,
-        titleKey: 'command_palette.swatch_snow',
-        defaultTitle: 'Blanco Nieve',
-        textClass: 'text-brand-snow',
-      },
-      {
-        id: 'token-slate',
-        type: 'copy',
-        copyValue: colors.slateBorder,
-        colorSwatch: colors.slateBorder,
-        badge: colors.slateBorder,
-        titleKey: 'command_palette.swatch_slate',
-        defaultTitle: 'Gris Pizarra',
-        textClass: 'text-white/60',
-      },
-      {
-        id: 'token-charcoal',
-        type: 'copy',
-        copyValue: colors.charcoal,
-        colorSwatch: colors.charcoal,
-        badge: colors.charcoal,
-        titleKey: 'command_palette.swatch_charcoal',
-        defaultTitle: 'Negro Carbón',
-        textClass: 'text-white/50',
       },
     ],
   },
@@ -241,6 +182,13 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
     titleKey: 'command_palette.system_actions',
     defaultTitle: 'Acciones del Sistema',
     items: [
+      {
+        id: 'nav-legal',
+        type: 'link',
+        href: '/legal/',
+        titleKey: 'footer.legal_link',
+        defaultTitle: 'Privacidad y Legal',
+      },
       {
         id: 'action-lang',
         type: 'language-toggle',

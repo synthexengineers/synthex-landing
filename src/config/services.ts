@@ -270,5 +270,9 @@ export function getLocalizedServicesRoute(currentPath: string, targetLang: Langu
     return targetLang === 'es' ? '/es/servicios/' : '/en/services/';
   }
 
+  if (normalized.startsWith('/es/legal/') || normalized.startsWith('/en/legal/')) {
+    return targetLang === 'en' ? '/en/legal/' : '/es/legal/';
+  }
+
   return `/${targetLang}/`;
 }
