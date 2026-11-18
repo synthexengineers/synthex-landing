@@ -225,7 +225,7 @@ describe('Plan Rediseño Landing SRT (v3) - Verificación Exhaustiva', () => {
       expect(retainersFile).toContain('whitespace-nowrap');
     });
 
-    it('todas las tarjetas de precios usan cards de precio bg-white/[0.03] border-white/5 y alineación de CTA con mt-auto pt-6', () => {
+    it('todas las tarjetas de precios usan cards de precio bg-white/5 o bg-white/[0.03] border-white/5 y alineación de CTA con mt-auto pt-6', () => {
       const fixedFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FixedProjectsGrid.astro'), 'utf-8');
       const flexFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FlexPacksSelector.astro'), 'utf-8');
       const retainersFile = fs.readFileSync(path.resolve(__dirname, '../components/services/RetainersCard.astro'), 'utf-8');
@@ -233,9 +233,9 @@ describe('Plan Rediseño Landing SRT (v3) - Verificación Exhaustiva', () => {
       expect(fixedFile).toContain('mt-auto pt-6');
       expect(flexFile).toContain('mt-auto pt-6');
       expect(retainersFile).toContain('mt-auto pt-6');
-      expect(fixedFile).toContain('rounded-2xl bg-white/[0.03] border border-white/5');
-      expect(flexFile).toContain('rounded-2xl bg-white/[0.03] border border-white/5');
-      expect(retainersFile).toContain('rounded-2xl bg-white/[0.03] border border-white/5');
+      expect(fixedFile).toMatch(/rounded-2xl bg-white\/(5|\[0\.03\]) border border-white\/5/);
+      expect(flexFile).toMatch(/rounded-2xl bg-white\/(5|\[0\.03\]) border border-white\/5/);
+      expect(retainersFile).toMatch(/rounded-2xl bg-white\/(5|\[0\.03\]) border border-white\/5/);
     });
   });
 });

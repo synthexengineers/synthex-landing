@@ -39,18 +39,25 @@ describe('Plan Rediseño Landing SRT (v2) - Verificación Exhaustiva', () => {
   });
 
   describe('2. Client Trust (SD-M GmbH)', () => {
-    it('cuenta con la sección client_trust en español e inglés sin inventos', () => {
+    it('cuenta con la sección client_trust en español e inglés con textos sénior', () => {
       expect(es.client_trust).toBeDefined();
       expect(en.client_trust).toBeDefined();
 
       expect(es.client_trust.client_name).toBe('SD-M GmbH');
       expect(en.client_trust.client_name).toBe('SD-M GmbH');
 
-      expect(es.client_trust.client_location).toBe('Alemania');
-      expect(en.client_trust.client_location).toBe('Germany');
+      expect(es.client_trust.client_location).toBe('Darmstadt, Alemania');
+      expect(en.client_trust.client_location).toBe('Darmstadt, Germany');
 
-      expect(es.client_trust.title).toBe('Empresas que confían en Synthex');
-      expect(en.client_trust.title).toBe('Companies that trust Synthex');
+      expect(es.client_trust.title).toBe(
+        'Ingeniería y ciberseguridad auditada en entornos financieros europeos'
+      );
+      expect(es.client_trust.title).not.toContain('Empresas que confían en Synthex');
+
+      expect(en.client_trust.title).toBe(
+        'Audited engineering and cybersecurity in European financial environments'
+      );
+      expect(en.client_trust.title).not.toContain('Companies that trust Synthex');
     });
   });
 
@@ -94,8 +101,10 @@ describe('Plan Rediseño Landing SRT (v2) - Verificación Exhaustiva', () => {
 
       expect(hww.step_2_num).toBe('02');
       expect(hww.step_2_title).toBe('Ingeniería y pruebas rigurosas');
+      expect(hww.step_2_desc).toContain('código blindado');
       expect(hww.step_2_desc).toContain('pruebas automatizadas continuas');
-      expect(hww.step_2_badge).toBe('TDD y tipado estricto');
+      expect(hww.step_2_desc).toContain('cero deuda técnica');
+      expect(hww.step_2_badge).toBe('Pruebas automáticas y código blindado');
 
       expect(hww.step_3_num).toBe('03');
       expect(hww.step_3_title).toBe('Puesta en marcha y entrega completa');
@@ -113,7 +122,10 @@ describe('Plan Rediseño Landing SRT (v2) - Verificación Exhaustiva', () => {
 
       expect(hwwEn.step_2_num).toBe('02');
       expect(hwwEn.step_2_title).toBe('Rigorous engineering and testing');
-      expect(hwwEn.step_2_badge).toBe('Strict typing & TDD');
+      expect(hwwEn.step_2_desc).toContain('hardened code');
+      expect(hwwEn.step_2_desc).toContain('continuous automated testing');
+      expect(hwwEn.step_2_desc).toContain('zero technical debt');
+      expect(hwwEn.step_2_badge).toBe('Automated tests & hardened code');
 
       expect(hwwEn.step_3_num).toBe('03');
       expect(hwwEn.step_3_title).toBe('Deployment and complete handover');

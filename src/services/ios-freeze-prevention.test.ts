@@ -29,6 +29,12 @@ describe('Blindaje y Prevención de Congelamiento en iOS Safari (iOS Freeze Prev
       const heroContent = fs.readFileSync(heroPath, 'utf-8');
       expect(heroContent).toContain('autoRound: false');
     });
+
+    it('debe acelerar el reveal de caracteres (duration: 0.24, stagger: 0.012) y del subrayado (duration: 0.35) para exponer los CTAs rápidamente', () => {
+      const heroContent = fs.readFileSync(heroPath, 'utf-8');
+      expect(heroContent).toMatch(/masterHeroTl\.fromTo\(\s*chars[\s\S]*?duration:\s*0\.24[\s\S]*?stagger:\s*0\.012/);
+      expect(heroContent).toMatch(/\.to\(\s*underlinePath,\s*\{[\s\S]*?duration:\s*0\.35[\s\S]*?autoRound:\s*false/);
+    });
   });
 
   describe('2. global.css: Conformidad SSOT sin max-width: 100vw', () => {
@@ -36,6 +42,15 @@ describe('Blindaje y Prevención de Congelamiento en iOS Safari (iOS Freeze Prev
       const cssContent = fs.readFileSync(globalCssPath, 'utf-8');
       expect(cssContent).not.toContain('max-width: 100vw');
       expect(cssContent).toContain('max-width: 100%');
+    });
+
+    it('debe desactivar backdrop-filter en .frosted-card dentro de @media (pointer: coarse), (hover: none) para evitar stalls en WebKit iOS', () => {
+      const cssContent = fs.readFileSync(globalCssPath, 'utf-8');
+      const mobileMediaMatch = cssContent.match(/@media\s*\(pointer:\s*coarse\)\s*,\s*\(hover:\s*none\)\s*\{[\s\S]*?\n\}/);
+      expect(mobileMediaMatch).not.toBeNull();
+      const mobileMediaBlock = mobileMediaMatch![0];
+      expect(mobileMediaBlock).toMatch(/\.frosted-card\s*\{[\s\S]*?backdrop-filter:\s*none\s*!important/);
+      expect(mobileMediaBlock).toMatch(/\.frosted-card\s*\{[\s\S]*?-webkit-backdrop-filter:\s*none\s*!important/);
     });
   });
 
@@ -45,12 +60,54 @@ describe('Blindaje y Prevención de Congelamiento en iOS Safari (iOS Freeze Prev
       expect(preloaderContent).toContain('try {');
       expect(preloaderContent).toContain('sessionStorage.setItem');
     });
+
+    it('debe desacoplar notifyPageReady() de onStart usando gsap.delayedCall(0.35, notifyPageReady) en la salida del telón', () => {
+      const preloaderContent = fs.readFileSync(srtPreloaderPath, 'utf-8');
+      expect(preloaderContent).toContain('gsap.delayedCall(0.35, notifyPageReady)');
+      expect(preloaderContent).toMatch(/gsap\.to\(\s*curtain,\s*\{[\s\S]*?duration:\s*0\.65[\s\S]*?ease:\s*['"]power3\.inOut['"]/);
+      expect(preloaderContent).not.toMatch(/onStart:\s*\(\)\s*=>\s*\{[\s\S]*?notifyPageReady\(\)/);
+    });
   });
 
-  describe('4. FooterBounceCurve SRT: Prevención de bucles infinitos de ResizeObserver', () => {
+  describe('4. FooterBounceCurve SRT: Prevención de bucles infinitos de ResizeObserver y optimización iOS WebKit', () => {
     it('debe condicionar el disparo de scheduleRefresh a una variación de altura significativa (umbral > 0)', () => {
       const footerBounceContent = fs.readFileSync(srtFooterBouncePath, 'utf-8');
       expect(footerBounceContent).toMatch(/Math\.abs\([^)]*lastBodyHeight[^)]*\)\s*>\s*\d+/);
+    });
+
+    it('el trazado #bouncy-path NO debe llevar acoplado filter="url(#footer-bounce-grain)" para evitar recálculo Perlin en CPU por frame', () => {
+      const footerBounceContent = fs.readFileSync(srtFooterBouncePath, 'utf-8');
+      const pathMatch = footerBounceContent.match(/<path[\s\S]*?id=["']bouncy-path["'][\s\S]*?\/>/);
+      expect(pathMatch).not.toBeNull();
+      expect(pathMatch![0]).not.toContain('filter="url(#footer-bounce-grain)"');
+      expect(pathMatch![0]).not.toContain("filter='url(#footer-bounce-grain)'");
+    });
+
+    it('debe configurar ScrollTrigger.config({ ignoreMobileResize: true }) y filtrar window resize solo por cambios reales de window.innerWidth', () => {
+      const footerBounceContent = fs.readFileSync(srtFooterBouncePath, 'utf-8');
+      expect(footerBounceContent).toMatch(/ScrollTrigger\.config\(\s*\{\s*ignoreMobileResize:\s*true\s*\}\s*\)/);
+      expect(footerBounceContent).toContain('lastWindowWidth');
+      expect(footerBounceContent).toMatch(/window\.addEventListener\(\s*["']resize["']\s*,/);
+      expect(footerBounceContent).not.toMatch(/window\.addEventListener\(\s*["']resize["']\s*,\s*scheduleRefresh\s*\)/);
+      expect(footerBounceContent).toMatch(/Math\.abs\([^)]*lastWindowWidth[^)]*\)\s*>\s*2/);
+    });
+
+    it('debe unificar las actualizaciones de scroll mediante requestAnimationFrame (rafPending) y cancelar rafId en activeCleanup', () => {
+      const footerBounceContent = fs.readFileSync(srtFooterBouncePath, 'utf-8');
+      expect(footerBounceContent).toMatch(/let\s+rafPending\s*=\s*false/);
+      expect(footerBounceContent).toContain('requestAnimationFrame');
+      expect(footerBounceContent).toMatch(/activeCleanup\s*=\s*\(\)\s*=>\s*\{[\s\S]*?cancelAnimationFrame/);
+    });
+
+    it('debe calibrar la física elástica de despegue anticipado acotada contra footer-contact-card', () => {
+      const footerBounceContent = fs.readFileSync(srtFooterBouncePath, 'utf-8');
+      expect(footerBounceContent).toMatch(/const\s+STRETCH_PIXELS\s*=\s*isMobile\s*\?\s*48\s*:\s*68/);
+      expect(footerBounceContent).toMatch(/const\s+MAX_SAG_PIXELS\s*=\s*isMobile\s*\?\s*38\s*:\s*52/);
+      expect(footerBounceContent).toContain('footer-contact-card');
+      expect(footerBounceContent).toMatch(/cardTopOffset\s*-\s*36/);
+      expect(footerBounceContent).toMatch(/Math\.min\(\s*maxC\s*,\s*\(?\s*1\.5\s*\*\s*S\s*\*\s*1000\s*\)?\s*\/\s*H\s*\)/);
+      expect(footerBounceContent).toMatch(/duration:\s*1\.45[\s\S]*?ease:\s*["']elastic\.out\(1\.25,\s*0\.32\)["']/);
+      expect(footerBounceContent).toMatch(/if\s*\(\s*S\s*<=\s*10\s*\)/);
     });
   });
 
