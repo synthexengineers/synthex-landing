@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<!-- 2. Tarjeta Colores Corporativos (4 Columnas) -->
+<!-- 2. Tarjeta Partners & Marca Blanca para Agencias y Estudios (4 Columnas) -->
 <div
   class="lg:col-span-4 p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/5 flex flex-col justify-between frosted-card"
 >
@@ -29,153 +29,108 @@ const t = useTranslations(lang);
       {t.bento.card_palette.title}
     </h3>
     <p
-      class="text-sm md:text-base text-white/70 font-body mb-6"
+      class="text-sm md:text-base text-white/70 font-body"
       data-i18n="bento.card_palette.desc"
     >
       {t.bento.card_palette.desc}
     </p>
   </div>
 
-  <!-- Muestrario de Swatches Click-to-copy -->
-  <div class="space-y-2.5">
-    <button
-      type="button"
-      data-copy-swatch="#111111"
-      class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
-    >
-      <div class="flex items-center gap-3">
-        <span
-          class="w-6 h-6 rounded-md border border-white/20"
-          style="background-color: #111111;"></span>
-        <span
-          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
-          data-i18n="bento.card_palette.swatch_charcoal"
-          >{t.bento.card_palette.swatch_charcoal}</span
-        >
-      </div>
-      <span
-        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio"
-        >#111111</span
+  <!-- Garantías B2B2B para Agencias y Estudios -->
+  <div class="space-y-3 my-6">
+    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5 space-y-1">
+      <h4
+        class="text-sm font-display font-bold text-brand-pistachio"
+        data-i18n="bento.card_palette.p1_title"
       >
-    </button>
+        {(t.bento.card_palette as any).p1_title ?? "NDA y 0% conflicto comercial"}
+      </h4>
+      <p
+        class="text-xs sm:text-sm text-white/75 font-body leading-relaxed"
+        data-i18n="bento.card_palette.p1_desc"
+      >
+        {(t.bento.card_palette as any).p1_desc ?? ""}
+      </p>
+    </div>
 
-    <button
-      type="button"
-      data-copy-swatch="#E0F9B5"
-      class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
-    >
-      <div class="flex items-center gap-3">
-        <span
-          class="w-6 h-6 rounded-md border border-black/20"
-          style="background-color: #E0F9B5;"></span>
-        <span
-          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
-          data-i18n="bento.card_palette.swatch_pistachio"
-          >{t.bento.card_palette.swatch_pistachio}</span
-        >
-      </div>
-      <span
-        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio"
-        >#E0F9B5</span
+    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5 space-y-1">
+      <h4
+        class="text-sm font-display font-bold text-brand-pistachio"
+        data-i18n="bento.card_palette.p2_title"
       >
-    </button>
+        {(t.bento.card_palette as any).p2_title ?? "15%–20% de margen directo"}
+      </h4>
+      <p
+        class="text-xs sm:text-sm text-white/75 font-body leading-relaxed"
+        data-i18n="bento.card_palette.p2_desc"
+      >
+        {(t.bento.card_palette as any).p2_desc ?? ""}
+      </p>
+    </div>
 
-    <button
-      type="button"
-      data-copy-swatch="#F4FDE4"
-      class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
-    >
-      <div class="flex items-center gap-3">
-        <span
-          class="w-6 h-6 rounded-md border border-black/20"
-          style="background-color: #F4FDE4;"></span>
-        <span
-          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
-          data-i18n="bento.card_palette.swatch_snow"
-          >{t.bento.card_palette.swatch_snow}</span
-        >
-      </div>
-      <span
-        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-snow"
-        >#F4FDE4</span
+    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5 space-y-1">
+      <h4
+        class="text-sm font-display font-bold text-brand-pistachio"
+        data-i18n="bento.card_palette.p3_title"
       >
-    </button>
-
-    <button
-      type="button"
-      data-copy-swatch="#2A2A2A"
-      class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all text-left group cursor-pointer"
-    >
-      <div class="flex items-center gap-3">
-        <span
-          class="w-6 h-6 rounded-md border border-white/10"
-          style="background-color: #2A2A2A;"></span>
-        <span
-          class="text-sm md:text-base font-medium text-white/90 group-hover:text-white"
-          data-i18n="bento.card_palette.swatch_slate"
-          >{t.bento.card_palette.swatch_slate}</span
-        >
-      </div>
-      <span
-        class="text-xs md:text-sm font-code text-white/50 group-hover:text-brand-pistachio"
-        >#2A2A2A</span
+        {(t.bento.card_palette as any).p3_title ?? "Cualquier stack web o móvil"}
+      </h4>
+      <p
+        class="text-xs sm:text-sm text-white/75 font-body leading-relaxed"
+        data-i18n="bento.card_palette.p3_desc"
       >
-    </button>
+        {(t.bento.card_palette as any).p3_desc ?? ""}
+      </p>
+    </div>
   </div>
 
-  <!-- Toast Flotante de Confirmación de Copia -->
-  <div
-    id="copy-toast"
-    class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-brand-pistachio text-brand-charcoal text-xs md:text-sm font-code font-bold shadow-lg items-center gap-2"
-    role="status"
-    aria-live="polite"
+  <!-- Enlace CTA Inferior hacia #contacto con preselección de Partner Marca Blanca -->
+  <a
+    href="#contacto"
+    data-partner-cta
+    class="inline-flex items-center gap-2 text-sm font-display font-semibold text-brand-pistachio hover:text-white transition-colors pt-4 border-t border-white/10"
   >
-    <svg
-      class="w-4 h-4 text-brand-charcoal"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M5 13l4 4L19 7"></path>
-    </svg>
-    <span id="copy-toast-msg" data-i18n="bento.card_palette.copied"
-      >{t.bento.card_palette.copied}</span
-    >
-  </div>
+    <span data-i18n="bento.card_palette.cta">
+      {(t.bento.card_palette as any).cta ?? "Consultar acuerdo de partner →"}
+    </span>
+  </a>
 </div>
 
 <script>
-  import { dictionaries, type Language } from "../../i18n/client";
+  function setupPartnerCta() {
+    document.querySelectorAll<HTMLAnchorElement>('[data-partner-cta]').forEach((link) => {
+      if ((link as any).__synthexPartnerBound) return;
+      (link as any).__synthexPartnerBound = true;
 
-  function initPaletteSwatches() {
-    const copyButtons = document.querySelectorAll("[data-copy-swatch]");
-    const toast = document.getElementById("copy-toast");
-    const toastMsg = document.getElementById("copy-toast-msg");
+      link.addEventListener('click', (e) => {
+        const isEn = document.documentElement.lang === 'en';
+        const topic = isEn
+          ? '[Synthex] White-Label Partner Inquiry'
+          : '[Synthex] Solicitud Acuerdo Partner Marca Blanca';
+        const subjectInput = document.getElementById('footer-contact-subject') as HTMLInputElement | null;
+        if (subjectInput) {
+          subjectInput.value = topic;
+        }
+        window.dispatchEvent(new CustomEvent('synthex:service-selected', { detail: { topic } }));
 
-    copyButtons.forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const color = btn.getAttribute("data-copy-swatch");
-        if (color && toast) {
-          await navigator.clipboard.writeText(color);
-          const lang = (document.documentElement.lang === 'en' ? 'en' : 'es') as Language;
-          const dict = dictionaries[lang] || dictionaries.es;
-          const copiedText = dict.bento.card_palette.copied;
-          if (toastMsg) toastMsg.textContent = `${color} — ${copiedText}`;
-          toast.classList.remove("hidden");
-          toast.classList.add("flex");
-          setTimeout(() => {
-            toast.classList.remove("flex");
-            toast.classList.add("hidden");
-          }, 2200);
+        const targetSection = document.getElementById('contacto');
+        if (targetSection) {
+          e.preventDefault();
+          const lenis = (window as any).__lenis;
+          if (lenis) {
+            lenis.scrollTo(targetSection, { offset: -80 });
+          } else {
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          const nameInput = document.getElementById('footer-contact-name') as HTMLInputElement | null;
+          if (nameInput) {
+            setTimeout(() => nameInput.focus(), 550);
+          }
         }
       });
     });
   }
 
-  initPaletteSwatches();
-  document.addEventListener("astro:page-load", initPaletteSwatches);
+  setupPartnerCta();
+  document.addEventListener('astro:page-load', setupPartnerCta);
 </script>

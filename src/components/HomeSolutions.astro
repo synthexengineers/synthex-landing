@@ -52,7 +52,7 @@ const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
         t.solutions.software.item_3,
       ]}
       ctaText={t.solutions.software.cta}
-      ctaHref={servicesUrl}
+      ctaHref={`${servicesUrl}#panel-turnkey`}
       badgeI18nKey="solutions.software.badge"
       titleI18nKey="solutions.software.title"
       descI18nKey="solutions.software.desc"
@@ -79,7 +79,7 @@ const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
         t.solutions.security.item_3,
       ]}
       ctaText={t.solutions.security.cta}
-      ctaHref={servicesUrl}
+      ctaHref={`${servicesUrl}#panel-cybersecurity`}
       badgeI18nKey="solutions.security.badge"
       titleI18nKey="solutions.security.title"
       descI18nKey="solutions.security.desc"
@@ -135,6 +135,27 @@ const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
       if (header) observer.observe(header);
       cards.forEach((card) => observer.observe(card));
     }
+  }
+
+  function syncSolutionsLinks(lang: string) {
+    const baseUrl = lang === 'en' ? '/en/services/' : '/es/servicios/';
+    const section = document.getElementById('soluciones');
+    if (!section) return;
+    section.querySelectorAll<HTMLAnchorElement>('a[href*="#panel-"]').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      const hash = href.split('#')[1];
+      if (hash) {
+        link.setAttribute('href', `${baseUrl}#${hash}`);
+      }
+    });
+  }
+
+  if (!(window as any).__synthexSolutionsLangBound) {
+    (window as any).__synthexSolutionsLangBound = true;
+    window.addEventListener('synthex:lang-changed', (e: Event) => {
+      const lang = (e as CustomEvent<{ lang?: string }>).detail?.lang || document.documentElement.lang;
+      syncSolutionsLinks(lang);
+    });
   }
 
   function start() {
