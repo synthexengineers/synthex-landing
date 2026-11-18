@@ -13,10 +13,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const partnerBanner = (t.services as any).partner_banner ?? {};
+const partnerCtaTopic =
+  partnerBanner.cta_topic ??
+  (lang === "en"
+    ? "White-Label Partner Program (Agencies & Studios)"
+    : "Programa Partner Marca Blanca (Agencias y Estudios)");
 ---
 
 <div
-  class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-36 sm:pb-44 md:pb-52"
+  class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-24 sm:pb-28 md:pb-32"
 >
   <!-- Contenedor de Paneles de Servicios con Transición GSAP Fluida y Altura Estable (Cero Saltos) -->
   <div id="services-panels-container" class="relative">
@@ -27,10 +33,6 @@ const t = useTranslations(lang);
       aria-labelledby="tab-btn-engineering"
       class="service-tab-panel space-y-12 sm:space-y-16"
     >
-      <span
-        id="panel-packs"
-        class="absolute -top-24 pointer-events-none"
-        aria-hidden="true"></span>
       <span
         id="panel-turnkey"
         class="absolute -top-24 pointer-events-none"
@@ -59,6 +61,7 @@ const t = useTranslations(lang);
         <button
           type="button"
           data-service-cta={t.services.packs.turnkey_title}
+          data-i18n-cta="services.packs.turnkey_title"
           class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm transition-all duration-200 shrink-0 whitespace-nowrap cursor-pointer"
         >
           <span data-i18n="services.packs.turnkey_cta"
@@ -81,7 +84,13 @@ const t = useTranslations(lang);
       </div>
 
       <!-- Bolsas de Horas Flex Packs -->
-      <FlexPacksSelector lang={lang} />
+      <div class="relative">
+        <span
+          id="panel-packs"
+          class="absolute -top-24 pointer-events-none"
+          aria-hidden="true"></span>
+        <FlexPacksSelector lang={lang} />
+      </div>
     </div>
 
     <!-- Panel 2: Ciberseguridad & Auditorías -->
@@ -95,12 +104,14 @@ const t = useTranslations(lang);
         id="panel-fixed"
         class="absolute -top-24 pointer-events-none"
         aria-hidden="true"></span>
-      <span
-        id="panel-retainers"
-        class="absolute -top-24 pointer-events-none"
-        aria-hidden="true"></span>
       <FixedProjectsGrid lang={lang} />
-      <RetainersCard lang={lang} />
+      <div class="relative">
+        <span
+          id="panel-retainers"
+          class="absolute -top-24 pointer-events-none"
+          aria-hidden="true"></span>
+        <RetainersCard lang={lang} />
+      </div>
     </div>
 
     <!-- Panel 3: Soporte Bajo Demanda -->
@@ -113,6 +124,120 @@ const t = useTranslations(lang);
       <OnDemandCard lang={lang} />
     </div>
   </div>
+
+  <!-- Banner Horizontal Transversal de Partners & Marca Blanca -->
+  <aside
+    id="partner-program-banner"
+    aria-labelledby="partner-banner-title"
+    class="max-w-5xl mx-auto p-6 sm:p-8 md:p-10 rounded-3xl bg-brand-slate-dark/80 border border-brand-pistachio/30 frosted-card relative overflow-hidden"
+  >
+    <div
+      class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-brand-pistachio/5 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="space-y-4 text-left max-w-2xl">
+        <span
+          class="inline-flex items-center px-3.5 py-1 rounded-full bg-brand-pistachio/15 border border-brand-pistachio/30 text-brand-pistachio text-xs sm:text-sm font-mono font-semibold tracking-wider"
+          data-i18n="services.partner_banner.badge"
+        >
+          {partnerBanner.badge ?? (lang === "en" ? "White-Label Partners" : "Partners & Marca Blanca")}
+        </span>
+
+        <h3
+          id="partner-banner-title"
+          class="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white tracking-tight"
+          data-i18n="services.partner_banner.title"
+        >
+          {partnerBanner.title ??
+            (lang === "en"
+              ? "Technical partner & white-label engineering for agencies"
+              : "Brazo técnico de ingeniería y ciberseguridad en marca blanca")}
+        </h3>
+
+        <p
+          class="text-sm sm:text-base text-white/75 font-body leading-relaxed"
+          data-i18n="services.partner_banner.desc"
+        >
+          {partnerBanner.desc ??
+            (lang === "en"
+              ? "We cover offensive security audits and complex software engineering for your clients under strict NDA, without expanding your fixed payroll."
+              : "Cubrimos las auditorías de ciberseguridad ofensiva y la ingeniería compleja de tus clientes bajo NDA estricto, sin ampliar tu plantilla fija.")}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          {[
+            {
+              key: "pill_1",
+              es: "NDA y 0% conflicto comercial",
+              en: "NDA & 0% commercial conflict",
+            },
+            {
+              key: "pill_2",
+              es: "15%–20% de margen directo",
+              en: "15%–20% direct partner margin",
+            },
+            {
+              key: "pill_3",
+              es: "Cualquier stack web, API o móvil",
+              en: "Any web, API or mobile stack",
+            },
+          ].map((pill) => (
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-mono text-white/85">
+              <svg
+                class="w-4 h-4 text-brand-pistachio shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span data-i18n={`services.partner_banner.${pill.key}`}>
+                {partnerBanner[pill.key] ?? (lang === "en" ? pill.en : pill.es)}
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div class="shrink-0">
+        <button
+          type="button"
+          data-service-cta={partnerCtaTopic}
+          data-i18n-cta="services.partner_banner.cta_topic"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-sm sm:text-base transition-all duration-200 shadow-md hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer"
+        >
+          <span data-i18n="services.partner_banner.cta">
+            {partnerBanner.cta ??
+              (lang === "en"
+                ? "Inquire about partnership"
+                : "Consultar acuerdo de partner")}
+          </span>
+          <svg
+            class="w-4 h-4 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M14 5l7 7m0 0l-7 7m7-7H3"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <!-- Sección Formal de Preguntas Frecuentes (FAQ) -->
   <ServicesFAQ lang={lang} />
@@ -136,6 +261,8 @@ const t = useTranslations(lang);
     const container = document.getElementById("services-panels-container");
 
     if (!nav || !pill || !tabButtons.length || !container) return;
+    if ((nav as any).__synthexTabsBound) return;
+    (nav as any).__synthexTabsBound = true;
 
     let activeTab =
       document.querySelector<HTMLButtonElement>(
@@ -377,6 +504,18 @@ const t = useTranslations(lang);
     });
   }
 
+  function resolvePath(obj: Record<string, any>, path: string): string | undefined {
+    if (!path) return undefined;
+    let current: any = obj;
+    for (const part of path.split(".")) {
+      if (current === null || current === undefined || typeof current !== "object") {
+        return undefined;
+      }
+      current = current[part];
+    }
+    return typeof current === "string" ? current : undefined;
+  }
+
   // Manejo de botones CTA de servicios hacia el formulario de contacto
   function setupServiceCTAs() {
     document
@@ -387,7 +526,22 @@ const t = useTranslations(lang);
 
         btn.addEventListener("click", (e) => {
           e.preventDefault();
-          const serviceName = btn.getAttribute("data-service-cta") || "";
+          const currentLang = document.documentElement.lang === "en" ? "en" : "es";
+          const isEn = currentLang === "en";
+          const dict = dictionaries[currentLang];
+          const i18nCtaKey = btn.getAttribute("data-i18n-cta");
+          const fallbackAttr = btn.getAttribute("data-service-cta") || "";
+
+          let serviceName = "";
+          if (i18nCtaKey) {
+            serviceName = resolvePath(dict, i18nCtaKey) || fallbackAttr;
+          } else {
+            const translatedTitle =
+              btn.closest("article")?.querySelector("h3")?.textContent?.trim() ||
+              btn.parentElement?.previousElementSibling?.querySelector("h3")?.textContent?.trim();
+            serviceName = translatedTitle || fallbackAttr;
+          }
+
           const subjectInput = document.getElementById(
             "footer-contact-subject",
           ) as HTMLInputElement | null;
@@ -395,28 +549,14 @@ const t = useTranslations(lang);
 
           if (!targetSection) return;
 
-          // Prellenar asunto en el formulario
+          // Prellenar asunto en el formulario y notificar badge visual
           if (subjectInput && serviceName) {
-            const isEn = document.documentElement.lang === "en";
-            const dict = isEn ? dictionaries.en : dictionaries.es;
             const subjectPrefix =
               dict.contact?.form?.subject_request_prefix ||
               (isEn ? "[Synthex] Inquiry: " : "[Synthex] Solicitud: ");
-            subjectInput.value = `${subjectPrefix}${serviceName}`;
-
-            // Micro-animación de destello temporal en el input
-            subjectInput.classList.add(
-              "ring-2",
-              "ring-brand-pistachio",
-              "bg-brand-pistachio/10",
-            );
-            setTimeout(() => {
-              subjectInput.classList.remove(
-                "ring-2",
-                "ring-brand-pistachio",
-                "bg-brand-pistachio/10",
-              );
-            }, 2000);
+            const topic = `${subjectPrefix}${serviceName}`;
+            subjectInput.value = topic;
+            window.dispatchEvent(new CustomEvent("synthex:service-selected", { detail: { topic } }));
           }
 
           // Scroll asistido suave
@@ -431,9 +571,10 @@ const t = useTranslations(lang);
             window.scrollTo({ top: targetY, behavior: "smooth" });
           }
 
-          if (subjectInput) {
+          const nameInput = document.getElementById("footer-contact-name") as HTMLInputElement | null;
+          if (nameInput) {
             setTimeout(() => {
-              subjectInput.focus();
+              nameInput.focus();
             }, 600);
           }
         });

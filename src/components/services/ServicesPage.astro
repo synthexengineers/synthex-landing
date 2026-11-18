@@ -119,3 +119,26 @@ const servicesJsonLd = {
   <!-- Pie de Página Institucional y Terminal de Contacto con Prellenado -->
   <Footer lang={lang} />
 </Layout>
+
+<script>
+  import { dictionaries, type Language } from '../../i18n/client';
+
+  function syncServicesMeta(lang: Language) {
+    const dict = dictionaries[lang] || dictionaries.es;
+    if (dict.services?.meta?.title) {
+      document.title = dict.services.meta.title;
+    }
+    const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (metaDesc && dict.services?.meta?.description) {
+      metaDesc.content = dict.services.meta.description;
+    }
+  }
+
+  if (!(window as any).__synthexServicesMetaBound) {
+    (window as any).__synthexServicesMetaBound = true;
+    window.addEventListener('synthex:lang-changed', (e: Event) => {
+      const lang = ((e as CustomEvent<{ lang?: string }>).detail?.lang === 'en' ? 'en' : 'es') as Language;
+      syncServicesMeta(lang);
+    });
+  }
+</script>
