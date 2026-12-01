@@ -85,4 +85,30 @@ describe('Synthex Refined Tech Integration in Landing', () => {
       expect(bounceContent).toContain('w-full min-w-full');
     }
   });
+
+  it('package.json declara @synthex-engineers/refined-tech ^1.2.0 y ClientTrust preserva IDs y atributos i18n', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const pkgJson = JSON.parse(
+      fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'),
+    );
+    expect(pkgJson.dependencies['@synthex-engineers/refined-tech']).toBe('^1.2.0');
+
+    const clientTrustContent = fs.readFileSync(
+      path.resolve(__dirname, 'components/ClientTrust.astro'),
+      'utf8',
+    );
+    expect(clientTrustContent).toContain('id="confianza"');
+    expect(clientTrustContent).toContain('id="client-trust-name"');
+    expect(clientTrustContent).toContain('data-i18n="client_trust.kicker"');
+    expect(clientTrustContent).toContain('data-i18n="client_trust.client_name"');
+    expect(clientTrustContent).toContain('data-i18n="client_trust.case_summary"');
+
+    const i18nClientContent = fs.readFileSync(
+      path.resolve(__dirname, 'i18n/client.ts'),
+      'utf8',
+    );
+    expect(i18nClientContent).toContain("'text-slate-400'");
+    expect(i18nClientContent).not.toContain("'text-white/40'");
+  });
 });

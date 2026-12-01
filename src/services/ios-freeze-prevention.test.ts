@@ -1,10 +1,18 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
+import { switchLanguageWithRipple } from '../i18n/client';
 
 describe('Blindaje y Prevención de Congelamiento en iOS Safari (iOS Freeze Prevention)', () => {
   const heroPath = path.resolve(__dirname, '../components/Hero.astro');
   const globalCssPath = path.resolve(__dirname, '../styles/global.css');
+  const layoutPath = path.resolve(__dirname, '../layouts/Layout.astro');
+  const clientTrustPath = path.resolve(__dirname, '../components/ClientTrust.astro');
+  const navbarPath = path.resolve(__dirname, '../components/Navbar.astro');
+  const manifestoPath = path.resolve(__dirname, '../components/Manifesto.astro');
+  const i18nClientPath = path.resolve(__dirname, '../i18n/client.ts');
+  const tabManagerPath = path.resolve(__dirname, '../components/services/ServicesTabManager.astro');
+  const infoBubblePath = path.resolve(__dirname, '../components/services/InfoBubble.astro');
   const srtPreloaderPath = path.resolve(__dirname, '../../../synthex-refined-tech/src/components/library/gsap-preloader/astro/Preloader.astro');
   const srtFooterBouncePath = path.resolve(__dirname, '../../../synthex-refined-tech/src/components/library/gsap-footer-bounce/astro/FooterBounceCurve.astro');
 
@@ -132,6 +140,115 @@ describe('Blindaje y Prevención de Congelamiento en iOS Safari (iOS Freeze Prev
 
       expect(() => safeSet('test_key', 'test_value')).not.toThrow();
       expect(fallbackStore['test_key']).toBe('test_value');
+    });
+  });
+
+  describe('6. Especificación Adaptativa iOS 60fps: Lazy Lenis, GPU Compositing y Observers Pasivos', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('Layout.astro carga Lenis de forma dinámica solo en escritorio y usa overflow-x-clip en body', () => {
+      const layoutContent = fs.readFileSync(layoutPath, 'utf-8');
+      expect(layoutContent).not.toMatch(/import\s+Lenis\s+from\s+["']lenis["']/);
+      expect(layoutContent).toMatch(/import\(\s*["']lenis["']\s*\)/);
+      expect(layoutContent).toContain('overflow-x-clip');
+      expect(layoutContent).not.toMatch(/<body[^>]*overflow-x-hidden/);
+    });
+
+    it('global.css usa overflow-x: clip y desactiva backdrop-filter y .analog-noise en pantallas táctiles', () => {
+      const cssContent = fs.readFileSync(globalCssPath, 'utf-8');
+      expect(cssContent).toMatch(/html\s*\{[\s\S]*?overflow-x:\s*clip;/);
+      expect(cssContent).toMatch(/body\s*\{[\s\S]*?overflow-x:\s*clip;/);
+      expect(cssContent).not.toContain('overflow-x: hidden;');
+
+      const mobileMediaMatch = cssContent.match(/@media\s*\(pointer:\s*coarse\)\s*,\s*\(hover:\s*none\)\s*\{[\s\S]*?\n\}/);
+      expect(mobileMediaMatch).not.toBeNull();
+      const mobileMediaBlock = mobileMediaMatch![0];
+
+      expect(mobileMediaBlock).toMatch(/\.frosted-nav\s*\{[\s\S]*?backdrop-filter:\s*none\s*!important/);
+      expect(mobileMediaBlock).toMatch(/\.frosted-nav\s*\{[\s\S]*?-webkit-backdrop-filter:\s*none\s*!important/);
+      expect(mobileMediaBlock).toMatch(/\.frosted-nav\s*\{[\s\S]*?background:\s*rgba\(17,\s*17,\s*17,\s*0\.94\)/);
+      expect(mobileMediaBlock).toMatch(/\.backdrop-blur-sm[\s\S]*?\.backdrop-blur-md[\s\S]*?backdrop-filter:\s*none\s*!important/);
+      expect(mobileMediaBlock).toMatch(/\.backdrop-blur-sm[\s\S]*?-webkit-backdrop-filter:\s*none\s*!important/);
+      expect(mobileMediaBlock).toMatch(/\.analog-noise\s*\{[\s\S]*?background-image:\s*none\s*!important/);
+    });
+
+    it('Hero.astro encapsula masterHeroTl en !useLightweightMotion, muestra chars en móvil y oculta blur-[80px] en pantallas pequeñas', () => {
+      const heroContent = fs.readFileSync(heroPath, 'utf-8');
+      expect(heroContent).toContain('useLightweightMotion');
+      expect(heroContent).toMatch(/if\s*\(\s*!useLightweightMotion\s*\)/);
+      expect(heroContent).toContain('hidden sm:block');
+      expect(heroContent).not.toContain('blur-[80px]');
+      expect(heroContent).toContain('sm:hidden');
+      expect(heroContent).toContain('radial-gradient');
+    });
+
+    it('ClientTrust.astro elimina transition-all y loading="lazy" y usa IntersectionObserver en móvil', () => {
+      const ctContent = fs.readFileSync(clientTrustPath, 'utf-8');
+      expect(ctContent).not.toContain('transition-all');
+      expect(ctContent).toContain('transition-colors transition-shadow duration-300');
+      expect(ctContent).not.toContain('loading="lazy"');
+      expect(ctContent).toContain('IntersectionObserver');
+    });
+
+    it('Navbar.astro usa IntersectionObserver en móvil y transition-opacity en iconos de hamburguesa', () => {
+      const navContent = fs.readFileSync(navbarPath, 'utf-8');
+      expect(navContent).toContain('IntersectionObserver');
+      expect(navContent).toMatch(/rootMargin:\s*["']-40% 0px -45% 0px["']/);
+      expect(navContent).toMatch(/<path\b[^>]*id=["']mobile-menu-icon-1["'][^>]*transition-opacity/);
+      expect(navContent).toMatch(/<path\b[^>]*id=["']mobile-menu-icon-2["'][^>]*transition-opacity/);
+      expect(navContent).toMatch(/<path\b[^>]*id=["']mobile-menu-icon-3["'][^>]*transition-opacity/);
+      expect(navContent).not.toMatch(/<path\b[^>]*id=["']mobile-menu-icon-[123]["'][^>]*transition-all/);
+    });
+
+    it('Manifesto.astro restringe el Modo 1 pin/scrub/MotionPath a (pointer: fine) y (hover: hover)', () => {
+      const manifestoContent = fs.readFileSync(manifestoPath, 'utf-8');
+      const gateExpr = '(min-width: 1024px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)';
+      expect(manifestoContent).toContain(gateExpr);
+      expect(manifestoContent).toMatch(/mm\.add\(\s*["']\(min-width:\s*1024px\)\s*and\s*\(pointer:\s*fine\)\s*and\s*\(hover:\s*hover\)\s*and\s*\(prefers-reduced-motion:\s*no-preference\)["']/);
+    });
+
+    it('ServicesTabManager.astro omite el tween de minHeight en dispositivos táctiles o móviles', () => {
+      const tabContent = fs.readFileSync(tabManagerPath, 'utf-8');
+      expect(tabContent).toContain('isTouchOrMobile');
+      expect(tabContent).toMatch(/if\s*\(\s*isTouchOrMobile\s*\)/);
+    });
+
+    it('i18n/client.ts omite startViewTransition clipPath en dispositivos táctiles o móviles', () => {
+      const clientContent = fs.readFileSync(i18nClientPath, 'utf-8');
+      expect(clientContent).toContain('isTouchOrMobile');
+
+      const startViewTransition = vi.fn();
+      const applyTargetEl = { lang: 'es', animate: vi.fn() };
+      vi.stubGlobal('window', {
+        matchMedia: vi.fn((query: string) => ({
+          matches: query.includes('pointer: coarse'),
+        })),
+        location: { pathname: '/es/', hash: '' },
+        history: { pushState: vi.fn() },
+        dispatchEvent: vi.fn(),
+        innerWidth: 390,
+        innerHeight: 844,
+      });
+      vi.stubGlobal('navigator', { maxTouchPoints: 5 });
+      vi.stubGlobal('document', {
+        documentElement: applyTargetEl,
+        startViewTransition,
+        querySelectorAll: vi.fn(() => []),
+        querySelector: vi.fn(() => null),
+        getElementById: vi.fn(() => null),
+        title: '',
+      });
+      vi.stubGlobal('CustomEvent', class { constructor(public type: string, public init?: any) {} });
+
+      switchLanguageWithRipple('en');
+      expect(startViewTransition).not.toHaveBeenCalled();
+      expect(applyTargetEl.lang).toBe('en');
+    });
+
+    it('elimina el wrapper muerto src/components/services/InfoBubble.astro', () => {
+      expect(fs.existsSync(infoBubblePath)).toBe(false);
     });
   });
 });

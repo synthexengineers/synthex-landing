@@ -179,30 +179,28 @@ const navActs: NavActItem[] = [
     display: none;
   }
 
-  /* Escritorio (>= 1024px) */
+  /* Escritorio y tablet (>= 1024px) */
   @media (min-width: 1024px) {
     #manifesto-mobile-mode {
       display: none;
     }
 
-    /* Reducción de movimiento solicitada por el usuario */
-    @media (prefers-reduced-motion: reduce) {
-      #manifesto-pc-normal-mode {
-        display: none !important;
-      }
-      #manifesto-reduced-motion-mode {
-        display: flex !important;
-      }
+    /* Por defecto en >= 1024px (iPadOS/táctil o reducción de movimiento): modo estático 2 columnas */
+    #manifesto-pc-normal-mode {
+      display: none !important;
     }
+    #manifesto-reduced-motion-mode {
+      display: flex !important;
+    }
+  }
 
-    /* Experiencia estándar con MotionPath */
-    @media (prefers-reduced-motion: no-preference) {
-      #manifesto-pc-normal-mode {
-        display: block !important;
-      }
-      #manifesto-reduced-motion-mode {
-        display: none !important;
-      }
+  /* Experiencia estándar con MotionPath exclusivamente en PC con puntero fino y hover */
+  @media (min-width: 1024px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #manifesto-pc-normal-mode {
+      display: block !important;
+    }
+    #manifesto-reduced-motion-mode {
+      display: none !important;
     }
   }
 </style>
@@ -250,8 +248,8 @@ const navActs: NavActItem[] = [
 
       const mm = gsap.matchMedia();
 
-      // MODO 1: PC Normal (>= 1024px y prefers-reduced-motion: no-preference)
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      // MODO 1: PC Normal (>= 1024px, puntero fino, hover y prefers-reduced-motion: no-preference)
+      mm.add("(min-width: 1024px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)", () => {
         if (!zone1 || !zone2 || !zone3) return;
 
         // Estado inicial de zonas en zigzag
@@ -374,7 +372,13 @@ const navActs: NavActItem[] = [
 
   function startManifesto() {
     initManifesto();
-    ScrollTrigger.refresh();
+    if (
+      window.matchMedia(
+        "(min-width: 1024px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)",
+      ).matches
+    ) {
+      ScrollTrigger.refresh();
+    }
   }
 
   if (

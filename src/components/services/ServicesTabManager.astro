@@ -360,8 +360,16 @@ const partnerCtaTopic =
         }
       }
 
+      const isTouchOrMobile =
+        window.matchMedia("(max-width: 768px)").matches ||
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.matchMedia("(hover: none)").matches ||
+        (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0);
+
       function notifyLayoutChange() {
-        ScrollTrigger.refresh();
+        if (!isTouchOrMobile) {
+          ScrollTrigger.refresh();
+        }
         const lenis = (window as any).__lenis;
         if (lenis && typeof lenis.resize === "function") {
           lenis.resize();
@@ -390,11 +398,41 @@ const partnerCtaTopic =
       const panelContainer = container;
       if (!panelContainer) return;
 
-      // Bloquear altura del contenedor para evitar colapso y saltos de scroll
+      gsap.killTweensOf([currentPanel, targetPanel, panelContainer]);
+
+      if (isTouchOrMobile) {
+        gsap.to(currentPanel, {
+          opacity: 0,
+          y: -6,
+          duration: 0.14,
+          ease: "power1.in",
+          onComplete: () => {
+            currentPanel.classList.add("hidden");
+            targetPanel.classList.remove("hidden");
+            gsap.fromTo(
+              targetPanel,
+              { opacity: 0, y: 8 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.24,
+                ease: "power2.out",
+                clearProps: "transform",
+                onComplete: () => {
+                  isTransitioning = false;
+                  scrollToAnchor();
+                  notifyLayoutChange();
+                },
+              },
+            );
+          },
+        });
+        return;
+      }
+
+      // Bloquear altura del contenedor para evitar colapso y saltos de scroll (Solo Desktop)
       const initialHeight = panelContainer.offsetHeight;
       panelContainer.style.minHeight = `${initialHeight}px`;
-
-      gsap.killTweensOf([currentPanel, targetPanel, panelContainer]);
 
       // Desvanecer panel saliente
       gsap.to(currentPanel, {

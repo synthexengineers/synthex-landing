@@ -20,7 +20,7 @@ const t = useTranslations(lang);
     target="_blank"
     rel="noopener noreferrer"
     aria-label={`${t.client_trust.client_name} — ${t.client_trust.visit_site}`}
-    class="group block rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-brand-pistachio/40 p-6 sm:p-8 shadow-card-subtle transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pistachio/60"
+    class="group block rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-brand-pistachio/40 p-6 sm:p-8 shadow-card-subtle transition-colors transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pistachio/60"
   >
     <!-- Barra superior: Caso en producción -->
     <div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-slateBorder">
@@ -34,7 +34,7 @@ const t = useTranslations(lang);
 
       <span
         aria-hidden="true"
-        class="font-mono text-xs text-muted group-hover:text-brand-pistachio transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        class="font-mono text-xs text-muted group-hover:text-brand-pistachio transition-colors transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       >
         ↗
       </span>
@@ -52,7 +52,6 @@ const t = useTranslations(lang);
             class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             width="160"
             height="48"
-            loading="lazy"
             decoding="async"
           />
         </picture>
@@ -85,12 +84,51 @@ const t = useTranslations(lang);
 
   gsap.registerPlugin(ScrollTrigger);
 
+  function isTouchOrMobileDevice(): boolean {
+    return (
+      window.matchMedia("(max-width: 768px)").matches ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(hover: none)").matches ||
+      (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0)
+    );
+  }
+
   function initClientTrustAnimation() {
     const section = document.getElementById("confianza");
     if (!section || (section as any).__synthexAnimated) return;
     (section as any).__synthexAnimated = true;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    const card = section.querySelector("a");
+    if (!card) return;
+
+    if (isTouchOrMobileDevice()) {
+      if (typeof IntersectionObserver !== "undefined") {
+        gsap.set(card, { autoAlpha: 0, y: 16 });
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                gsap.to(card, {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: 0.45,
+                  ease: "power2.out",
+                  clearProps: "transform",
+                });
+                observer.disconnect();
+                break;
+              }
+            }
+          },
+          { threshold: 0.12 },
+        );
+        observer.observe(section);
+      }
       return;
     }
 
@@ -109,7 +147,12 @@ const t = useTranslations(lang);
 
   function start() {
     initClientTrustAnimation();
-    ScrollTrigger.refresh();
+    if (
+      !isTouchOrMobileDevice() &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      ScrollTrigger.refresh();
+    }
   }
 
   let isPreloaded = false;

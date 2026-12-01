@@ -108,14 +108,14 @@ export function applyLanguage(targetLang: Language): void {
     if (currentSpan) {
       currentSpan.textContent = targetLang.toUpperCase();
       // Mantener el idioma activo resaltado en pistacho
-      currentSpan.classList.remove('text-white/40');
+      currentSpan.classList.remove('text-slate-400');
       currentSpan.classList.add('text-brand-pistachio', 'font-bold');
     }
     if (targetSpan) {
       targetSpan.textContent = nextLang.toUpperCase();
-      // El destino permanece apagado en blanco translúcido
+      // El destino permanece en gris pizarra con contraste WCAG AA
       targetSpan.classList.remove('text-brand-pistachio', 'font-bold', 'text-white');
-      targetSpan.classList.add('text-white/40');
+      targetSpan.classList.add('text-slate-400');
     }
     toggleBtn.blur();
   }
@@ -134,10 +134,16 @@ export function switchLanguageWithRipple(
   origin?: { x: number; y: number }
 ): void {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchOrMobile =
+    window.matchMedia('(max-width: 768px)').matches ||
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(hover: none)').matches ||
+    (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
 
   if (
     typeof (document as any).startViewTransition !== 'function' ||
-    prefersReducedMotion
+    prefersReducedMotion ||
+    isTouchOrMobile
   ) {
     applyLanguage(targetLang);
     return;

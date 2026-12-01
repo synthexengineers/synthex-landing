@@ -22,9 +22,15 @@ const highlightWords = highlightText.split(" ");
   id="hero"
   class="relative flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-28 pb-12 sm:pt-36 sm:pb-16"
 >
-  <!-- Ambient Glow en Verde Lima 5% -->
+  <!-- Ambient Glow en Verde Lima 5% (Blur en escritorio, gradiente ligero en móvil) -->
   <div
-    class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] md:w-[750px] md:h-[450px] bg-brand-pistachio/5 rounded-full blur-[80px] sm:blur-[120px] md:blur-[140px] pointer-events-none -z-10"
+    class="hidden sm:block absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] md:w-[750px] md:h-[450px] bg-brand-pistachio/5 rounded-full blur-[120px] md:blur-[140px] pointer-events-none -z-10"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="sm:hidden absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[300px] rounded-full pointer-events-none -z-10"
+    style="background: radial-gradient(circle, rgba(224, 249, 181, 0.06) 0%, rgba(224, 249, 181, 0) 70%);"
     aria-hidden="true"
   >
   </div>
@@ -204,6 +210,16 @@ const highlightWords = highlightText.split(" ");
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const isTouchOrMobile =
+      window.matchMedia("(max-width: 768px)").matches ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(hover: none)").matches ||
+      (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0);
+    const useLightweightMotion = isTouchOrMobile || prefersReducedMotion;
+
+    const headline = document.getElementById("hero-headline");
+    const subtitle = document.getElementById("hero-subtitle");
+    const actions = document.getElementById("hero-actions");
     const chars = document.querySelectorAll(".hero-char");
     const underlineSvg = document.getElementById("hero-wavy-underline");
     const underlinePath = document.getElementById(
@@ -225,98 +241,170 @@ const highlightWords = highlightText.split(" ");
       return;
     }
 
-    // Configurar trazado del subrayado para stroke drawing blindado contra parpadeo
-    if (underlinePath) {
-      let pathLength = 320;
-      try {
-        const measured = underlinePath.getTotalLength();
-        if (measured && !isNaN(measured) && measured > 0) {
-          pathLength = Math.ceil(measured) + 20;
-        }
-      } catch {
-        pathLength = 320;
+    if (useLightweightMotion) {
+      gsap.set(chars, { opacity: 1 });
+      if (underlinePath) {
+        gsap.set(underlinePath, { strokeDashoffset: 0, opacity: 1 });
       }
-      gsap.set(underlinePath, {
-        strokeDasharray: pathLength,
-        strokeDashoffset: pathLength,
-        opacity: 1,
-      });
+      if (underlineSvg) {
+        gsap.set(underlineSvg, { visibility: "visible", opacity: 0 });
+      }
+      gsap.set(commitmentCards, { autoAlpha: 0, y: 12 });
+
+      const mobileTl = gsap.timeline({ delay: 0.02 });
+      if (headline) {
+        mobileTl.fromTo(
+          headline,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.28,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+        );
+      }
+      if (underlineSvg) {
+        mobileTl.to(
+          underlineSvg,
+          { opacity: 1, duration: 0.2, ease: "power2.out" },
+          "-=0.12",
+        );
+      }
+      if (watermark) {
+        mobileTl.to(
+          watermark,
+          { opacity: 0.09, duration: 0.3, ease: "power2.out" },
+          "-=0.15",
+        );
+      }
+      const mobileRest = [subtitle, actions].filter(Boolean);
+      if (mobileRest.length) {
+        mobileTl.to(
+          mobileRest,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.32,
+            stagger: 0.08,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          "-=0.15",
+        );
+      }
+      if (commitmentCards.length) {
+        mobileTl.to(
+          commitmentCards,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.35,
+            stagger: 0.06,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          "-=0.15",
+        );
+      }
+      return;
     }
 
-    // Tarjetas estrictamente invisibles e inmóviles hasta que GSAP ejecute su paso
-    gsap.set(commitmentCards, { autoAlpha: 0, y: 16 });
+    if (!useLightweightMotion) {
+      // Configurar trazado del subrayado para stroke drawing blindado contra parpadeo
+      if (underlinePath) {
+        let pathLength = 320;
+        try {
+          const measured = underlinePath.getTotalLength();
+          if (measured && !isNaN(measured) && measured > 0) {
+            pathLength = Math.ceil(measured) + 20;
+          }
+        } catch {
+          pathLength = 320;
+        }
+        gsap.set(underlinePath, {
+          strokeDasharray: pathLength,
+          strokeDashoffset: pathLength,
+          opacity: 1,
+        });
+      }
 
-    const masterHeroTl = gsap.timeline({ delay: 0.05 });
+      // Tarjetas estrictamente invisibles e inmóviles hasta que GSAP ejecute su paso
+      gsap.set(commitmentCards, { autoAlpha: 0, y: 16 });
 
-    // 1. Revelar caracteres letra a letra con cadencia armónica fluida
-    masterHeroTl.fromTo(
-      chars,
-      {
-        opacity: 0,
-        y: 12,
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.24,
-        ease: "power2.out",
-        stagger: 0.012,
-        clearProps: "transform",
-      },
-    );
+      const masterHeroTl = gsap.timeline({ delay: 0.05 });
 
-    // 2. SOLO cuando todas las letras terminan de mostrarse: dibujar el subrayado ondulado
-    masterHeroTl
-      .set(underlineSvg, { visibility: "visible" })
-      .to(underlineSvg, {
-        opacity: 1,
-        duration: 0.05,
-      })
-      .to(underlinePath, {
-        strokeDashoffset: 0,
-        duration: 0.35,
-        ease: "power2.inOut",
-        autoRound: false,
-      });
-
-    // 2b. Revelar marca de agua cuando termina de dibujarse el subrayado
-    if (watermark) {
-      masterHeroTl.to(
-        watermark,
+      // 1. Revelar caracteres letra a letra con cadencia armónica fluida
+      masterHeroTl.fromTo(
+        chars,
         {
-          opacity: 0.09,
-          duration: 0.7,
-          ease: "power2.out",
+          opacity: 0,
+          y: 12,
         },
-        "-=0.05",
-      );
-    }
-
-    // 3. Tras completarse el subrayado y la marca de agua: revelar el resto de la página
-    masterHeroTl
-      .to(
-        restElements,
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          stagger: 0.12,
-          ease: "power3.out",
-        },
-        "-=0.4",
-      )
-      .to(
-        commitmentCards,
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power3.out",
+          duration: 0.24,
+          ease: "power2.out",
+          stagger: 0.012,
           clearProps: "transform",
         },
-        "-=0.3",
       );
+
+      // 2. SOLO cuando todas las letras terminan de mostrarse: dibujar el subrayado ondulado
+      masterHeroTl
+        .set(underlineSvg, { visibility: "visible" })
+        .to(underlineSvg, {
+          opacity: 1,
+          duration: 0.05,
+        })
+        .to(underlinePath, {
+          strokeDashoffset: 0,
+          duration: 0.35,
+          ease: "power2.inOut",
+          autoRound: false,
+        });
+
+      // 2b. Revelar marca de agua cuando termina de dibujarse el subrayado
+      if (watermark) {
+        masterHeroTl.to(
+          watermark,
+          {
+            opacity: 0.09,
+            duration: 0.7,
+            ease: "power2.out",
+          },
+          "-=0.05",
+        );
+      }
+
+      // 3. Tras completarse el subrayado y la marca de agua: revelar el resto de la página
+      masterHeroTl
+        .to(
+          restElements,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.12,
+            ease: "power3.out",
+          },
+          "-=0.4",
+        )
+        .to(
+          commitmentCards,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform",
+          },
+          "-=0.3",
+        );
+    }
   }
 
   let heroAnimated = false;

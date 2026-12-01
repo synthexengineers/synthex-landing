@@ -19,7 +19,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     max-width: 100%;
   }
@@ -27,7 +27,7 @@
   body {
     background-color: #111111;
     color: #FFFFFF;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     max-width: 100%;
     min-height: 100vh;
@@ -131,15 +131,25 @@ html.synthex-preloaded #preloader-curtain {
 /* Optimización de Composición en Pantallas Táctiles / Móviles para 60/120 FPS en iOS */
 @media (pointer: coarse), (hover: none) {
   .frosted-nav {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    background: rgba(17, 17, 17, 0.90);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(17, 17, 17, 0.94);
   }
 
   .frosted-card {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background: rgba(26, 26, 26, 0.94);
+  }
+
+  .backdrop-blur-sm,
+  .backdrop-blur-md {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .analog-noise {
+    background-image: none !important;
   }
 
   .noise-overlay::after {

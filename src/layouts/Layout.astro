@@ -186,7 +186,7 @@ const jsonLd = {
     <slot name="head" />
   </head>
   <body
-    class="bg-brand-charcoal text-white antialiased min-h-screen relative overflow-x-hidden analog-noise"
+    class="bg-brand-charcoal text-white antialiased min-h-screen relative overflow-x-clip analog-noise"
   >
     <!-- Accessible Skip to Content Link -->
     <a
@@ -201,7 +201,6 @@ const jsonLd = {
 
     <!-- Lenis Smooth Scroll Engine (Solo Desktop) & Sincronización de Anclas -->
     <script>
-      import Lenis from "lenis";
       import gsap from "gsap";
       import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -219,40 +218,43 @@ const jsonLd = {
 
       // Lenis Smooth Scroll exclusivo para escritorio con ratón/trackpad (en móvil se usa scroll nativo a 60/120Hz)
       if (!prefersReducedMotion && !isMobileOrTouch) {
-        const lenis = new Lenis({
-          duration: 1.2,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          orientation: "vertical",
-          gestureOrientation: "vertical",
-          smoothWheel: true,
-          wheelMultiplier: 1,
+        import("lenis").then(({ default: Lenis }) => {
+          const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: "vertical",
+            gestureOrientation: "vertical",
+            smoothWheel: true,
+            wheelMultiplier: 1,
+          });
+
+          lenis.on("scroll", ScrollTrigger.update);
+
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+
+          gsap.ticker.lagSmoothing(0);
+
+          // Hacer lenis accesible globalmente para anclas en escritorio
+          (window as any).__lenis = lenis;
+          window.dispatchEvent(new CustomEvent("synthex:lenis-ready", { detail: lenis }));
+
+          if (
+            !(() => { try { return Boolean(sessionStorage.getItem("synthex_preloaded_session")); } catch { return false; } })() &&
+            !(window as any).__synthexPageReady
+          ) {
+            lenis.stop();
+            window.addEventListener(
+              "synthex:page-ready",
+              () => {
+                lenis.start();
+                ScrollTrigger.refresh();
+              },
+              { once: true },
+            );
+          }
         });
-
-        lenis.on("scroll", ScrollTrigger.update);
-
-        gsap.ticker.add((time) => {
-          lenis.raf(time * 1000);
-        });
-
-        gsap.ticker.lagSmoothing(0);
-
-        // Hacer lenis accesible globalmente para anclas en escritorio
-        (window as any).__lenis = lenis;
-
-        if (
-          !(() => { try { return Boolean(sessionStorage.getItem("synthex_preloaded_session")); } catch { return false; } })() &&
-          !(window as any).__synthexPageReady
-        ) {
-          lenis.stop();
-          window.addEventListener(
-            "synthex:page-ready",
-            () => {
-              lenis.start();
-              ScrollTrigger.refresh();
-            },
-            { once: true },
-          );
-        }
       }
 
       // Configuración unificada de anclas internas con compensación fija de cabecera (-80px)

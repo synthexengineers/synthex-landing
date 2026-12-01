@@ -134,15 +134,15 @@ const contactUrl = '#contacto';
         >
           <path
             id="mobile-menu-icon-1"
-            class="transition-all duration-300 origin-center"
+            class="transition-opacity duration-300 origin-center"
             d="M4 6h16"></path>
           <path
             id="mobile-menu-icon-2"
-            class="transition-all duration-300 origin-center"
+            class="transition-opacity duration-300 origin-center"
             d="M4 12h16"></path>
           <path
             id="mobile-menu-icon-3"
-            class="transition-all duration-300 origin-center"
+            class="transition-opacity duration-300 origin-center"
             d="M4 18h16"></path>
         </svg>
       </button>
@@ -334,69 +334,105 @@ const contactUrl = '#contacto';
     }
 
     const sectionIds = ["contacto", "como-trabajamos", "soluciones"];
-    let ticking = false;
+    const isTouchOrMobile =
+      window.matchMedia("(max-width: 768px)").matches ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(hover: none)").matches ||
+      (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0);
 
-    function evaluateScroll() {
-      ticking = false;
-      const scrollY = window.scrollY;
-      const windowHeight = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
+    const isServicesPage =
+      window.location.pathname.includes("/servicios") ||
+      window.location.pathname.includes("/services");
 
-      // Si está en el final de página (footer)
-      if (scrollY + windowHeight >= docHeight - 80) {
-        setActiveSection("contacto");
-        return;
-      }
-
-      const isServicesPage =
-        window.location.pathname.includes("/servicios") ||
-        window.location.pathname.includes("/services");
-
+    if (isTouchOrMobile && typeof IntersectionObserver !== "undefined") {
       if (isServicesPage) {
         setActiveSection("servicios");
-        return;
+      } else {
+        const visibleSections = new Set<string>();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const id = entry.target.id;
+              if (entry.isIntersecting) {
+                visibleSections.add(id);
+              } else {
+                visibleSections.delete(id);
+              }
+            }
+            const active = sectionIds.find((id) => visibleSections.has(id)) ?? null;
+            setActiveSection(active);
+          },
+          { rootMargin: "-40% 0px -45% 0px", threshold: 0 },
+        );
+
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        }
+      }
+    } else {
+      let ticking = false;
+
+      function evaluateScroll() {
+        ticking = false;
+        const scrollY = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const docHeight = document.documentElement.scrollHeight;
+
+        // Si está en el final de página (footer)
+        if (scrollY + windowHeight >= docHeight - 80) {
+          setActiveSection("contacto");
+          return;
+        }
+
+        if (isServicesPage) {
+          setActiveSection("servicios");
+          return;
+        }
+
+        // Evaluar secciones de abajo a arriba
+        let found: string | null = null;
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (
+            rect.top <= windowHeight * 0.45 &&
+            rect.bottom >= windowHeight * 0.15
+          ) {
+            found = id;
+            break;
+          }
+        }
+
+        setActiveSection(found);
       }
 
-      // Evaluar secciones de abajo a arriba
-      let found: string | null = null;
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (
-          rect.top <= windowHeight * 0.45 &&
-          rect.bottom >= windowHeight * 0.15
-        ) {
-          found = id;
-          break;
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(evaluateScroll);
+          ticking = true;
         }
       }
 
-      setActiveSection(found);
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        requestAnimationFrame(evaluateScroll);
-        ticking = true;
+      function bindLenisScrollSpy() {
+        if ((window as any).__lenis && !(window as any).__synthexLenisScrollSpyBound) {
+          (window as any).__synthexLenisScrollSpyBound = true;
+          (window as any).__lenis.on("scroll", onScroll);
+        }
       }
-    }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    evaluateScroll();
-
-    if ((window as any).__lenis && !(window as any).__synthexLenisScrollSpyBound) {
-      (window as any).__synthexLenisScrollSpyBound = true;
-      (window as any).__lenis.on("scroll", onScroll);
-    }
-    window.addEventListener("synthex:page-ready", () => {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
       evaluateScroll();
-      if ((window as any).__lenis && !(window as any).__synthexLenisScrollSpyBound) {
-        (window as any).__synthexLenisScrollSpyBound = true;
-        (window as any).__lenis.on("scroll", onScroll);
-      }
-    });
+      bindLenisScrollSpy();
+
+      window.addEventListener("synthex:lenis-ready", bindLenisScrollSpy);
+      window.addEventListener("synthex:page-ready", () => {
+        evaluateScroll();
+        bindLenisScrollSpy();
+      });
+    }
 
     window.addEventListener("synthex:lang-changed", (ev: Event) => {
       const newLang = (ev as CustomEvent<{ lang?: string }>)?.detail?.lang;
