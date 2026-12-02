@@ -11,24 +11,24 @@ const t = useTranslations(lang);
 const contactEmail = SITE_CONFIG.contactEmail;
 ---
 
-<!-- ZONA DE CONTACTO: Gran Tarjeta Blanca Unificada Vertical Centrada -->
+<!-- ZONA DE CONTACTO: Tarjeta Light Editorial Unificada Centrada -->
 <div
-  class="relative z-30 flex flex-col items-center justify-center px-4 sm:px-8 pt-24 sm:pt-28 md:pt-32 pb-10 sm:pb-14 md:pb-16 w-full"
+  class="relative z-30 flex flex-col items-center justify-center w-full"
 >
   <div
     id="footer-contact-card"
-    class="bg-white/95 rounded-3xl p-6 sm:p-8 md:p-10 border border-black/10 shadow-xl max-w-4xl mx-auto w-full space-y-5 sm:space-y-6"
+    class="bg-surfaceLight rounded-3xl p-6 sm:p-8 md:p-10 border border-borderLight shadow-card-light max-w-4xl mx-auto w-full space-y-5 sm:space-y-6"
   >
     <!-- Header de Contacto Centrado -->
     <div class="text-center max-w-2xl mx-auto space-y-2.5">
       <h2
-        class="text-2xl sm:text-3xl md:text-4xl font-display font-black text-brand-charcoal tracking-tight leading-tight"
+        class="text-2xl sm:text-3xl md:text-4xl font-display font-black text-inkLight tracking-tight leading-tight"
         data-i18n="contact.title"
       >
         {t.contact.title}
       </h2>
       <p
-        class="text-sm md:text-base text-brand-charcoal/80 font-body leading-relaxed max-w-xl mx-auto"
+        class="text-sm md:text-base text-mutedLight font-body leading-relaxed max-w-xl mx-auto"
         data-i18n="contact.desc"
       >
         {t.contact.desc}
@@ -51,13 +51,13 @@ const contactEmail = SITE_CONFIG.contactEmail;
       <input type="hidden" id="footer-contact-subject" name="subject" value="Consulta web Synthex" />
       <div
         id="footer-contact-topic-badge"
-        class="hidden items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-brand-charcoal/5 border border-brand-charcoal/15 text-xs font-mono text-brand-charcoal"
+        class="hidden items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-pistachio-tint border border-borderLight text-xs font-mono text-inkLight"
       >
         <span id="footer-contact-topic-text" class="truncate font-semibold"></span>
         <button
           type="button"
           id="footer-contact-topic-clear"
-          class="text-brand-charcoal/60 hover:text-brand-charcoal px-1 cursor-pointer font-bold"
+          class="text-mutedLight hover:text-inkLight px-1 cursor-pointer font-bold"
           aria-label="Clear selected service"
         >×</button>
       </div>
@@ -70,7 +70,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
         <div class="relative">
           <label
             for="footer-contact-name"
-            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+            class="block text-sm font-mono text-inkLight/80 mb-2"
           >
             <span data-i18n="contact.form.name_label"
               >{t.contact.form.name_label}</span
@@ -84,7 +84,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="name"
             placeholder={t.contact.form.name_placeholder}
             data-i18n-placeholder="contact.form.name_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body"
+            class="w-full bg-transparent border-b border-borderLightStrong focus:border-inkLight pb-2.5 text-sm sm:text-base text-inkLight placeholder-mutedLight/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inkLight/25 rounded-sm transition-colors font-body"
           />
         </div>
 
@@ -92,7 +92,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
         <div class="relative">
           <label
             for="footer-contact-email"
-            class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+            class="block text-sm font-mono text-inkLight/80 mb-2"
           >
             <span data-i18n="contact.form.email_label"
               >{t.contact.form.email_label}</span
@@ -106,7 +106,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
             autocomplete="email"
             placeholder={t.contact.form.email_placeholder}
             data-i18n-placeholder="contact.form.email_placeholder"
-            class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body"
+            class="w-full bg-transparent border-b border-borderLightStrong focus:border-inkLight pb-2.5 text-sm sm:text-base text-inkLight placeholder-mutedLight/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inkLight/25 rounded-sm transition-colors font-body"
           />
         </div>
       </div>
@@ -115,7 +115,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
       <div class="relative">
         <label
           for="footer-contact-org"
-          class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+          class="block text-sm font-mono text-inkLight/80 mb-2"
         >
           <span data-i18n="contact.form.org_label"
             >{t.contact.form.org_label}</span
@@ -129,7 +129,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
           autocomplete="organization"
           placeholder={t.contact.form.org_placeholder}
           data-i18n-placeholder="contact.form.org_placeholder"
-          class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body"
+          class="w-full bg-transparent border-b border-borderLightStrong focus:border-inkLight pb-2.5 text-sm sm:text-base text-inkLight placeholder-mutedLight/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inkLight/25 rounded-sm transition-colors font-body"
         />
       </div>
 
@@ -137,7 +137,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
       <div class="relative">
         <label
           for="footer-contact-context"
-          class="block text-sm font-mono text-brand-charcoal/80 mb-2"
+          class="block text-sm font-mono text-inkLight/80 mb-2"
         >
           <span data-i18n="contact.form.context_label"
             >{t.contact.form.context_label}</span
@@ -152,7 +152,7 @@ const contactEmail = SITE_CONFIG.contactEmail;
           spellcheck="true"
           placeholder={t.contact.form.context_placeholder}
           data-i18n-placeholder="contact.form.context_placeholder"
-          class="w-full bg-transparent border-b border-brand-charcoal/20 focus:border-brand-charcoal pb-2.5 text-sm sm:text-base text-brand-charcoal placeholder-brand-charcoal/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-charcoal/25 rounded-sm transition-colors font-body resize-none"
+          class="w-full bg-transparent border-b border-borderLightStrong focus:border-inkLight pb-2.5 text-sm sm:text-base text-inkLight placeholder-mutedLight/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inkLight/25 rounded-sm transition-colors font-body resize-none"
         ></textarea>
       </div>
 
@@ -161,12 +161,12 @@ const contactEmail = SITE_CONFIG.contactEmail;
         <button
           type="submit"
           id="footer-contact-submit-btn"
-          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-charcoal text-brand-pistachio font-display font-semibold text-sm hover:bg-black transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-charcoal text-pistachio font-display font-semibold text-sm hover:bg-black transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
         >
           <!-- Spinner de Carga -->
           <svg
             id="footer-contact-spinner"
-            class="hidden animate-spin w-4 h-4 text-brand-pistachio"
+            class="hidden animate-spin w-4 h-4 text-pistachio"
             fill="none"
             viewBox="0 0 24 24"
           >
@@ -194,12 +194,12 @@ const contactEmail = SITE_CONFIG.contactEmail;
         </button>
       </div>
 
-      <p class="text-center text-xs text-brand-charcoal/70 font-body pt-1">
+      <p class="text-center text-xs text-mutedLight font-body pt-1">
         <span data-i18n="contact.form.privacy_notice_prefix">{(t.contact.form as any).privacy_notice_prefix ?? (lang === 'en' ? 'By sending you accept our' : 'Al enviar aceptas nuestra')}</span>{" "}
         <a
           id="footer-contact-privacy-link"
           href={`/${lang}/legal/#privacidad`}
-          class="underline underline-offset-2 font-semibold text-brand-charcoal hover:text-black transition-colors"
+          class="underline underline-offset-2 font-semibold text-inkLight hover:text-black transition-colors"
           data-i18n="contact.form.privacy_notice_link"
         >
           {(t.contact.form as any).privacy_notice_link ?? (lang === 'en' ? 'Privacy Policy (zero spam or third-party data sharing)' : 'Política de Privacidad (cero spam ni cesión a terceros)')}

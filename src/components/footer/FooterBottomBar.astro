@@ -11,24 +11,24 @@ const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
 ---
 
-<!-- BARRA INFERIOR BIEN DIFERENCIADA A TODO EL ANCHO -->
+<!-- BARRA INFERIOR EN DARK EDITORIAL (#111111) A TODO EL ANCHO -->
 <!-- pb-16 compensa el badge flotante "Powered by Netlify" que se superpone al contenido -->
-<div class="relative z-30 w-full px-6 sm:px-12 md:px-16 py-4 sm:py-5 pb-16 sm:pb-14 md:pb-5 border-t border-brand-charcoal/10 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 md:gap-6 text-xs font-mono text-brand-charcoal/70 select-none">
+<div class="relative z-30 w-full px-6 sm:px-12 md:px-16 py-4 sm:py-5 pb-16 sm:pb-14 md:pb-5 border-t border-slateBorder flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 md:gap-6 text-xs font-mono text-muted select-none">
   <!-- Enlaces Corporativos y Legales -->
   <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-6">
     <a
       href={SITE_CONFIG.links.linkedinCompany}
       target="_blank"
       rel="noopener noreferrer"
-      class="hover:text-brand-charcoal transition-colors font-medium"
+      class="hover:text-pistachio transition-colors font-medium"
     >
       LinkedIn
     </a>
-    <span class="text-brand-charcoal/25 hidden sm:inline">•</span>
+    <span class="text-slateBorder hidden sm:inline">|</span>
     <a
       id="footer-legal-link"
       href={`/${lang}/legal/`}
-      class="hover:text-brand-charcoal transition-colors font-medium"
+      class="hover:text-pistachio transition-colors font-medium"
       data-i18n="footer.legal_link"
     >
       {(t.footer as any).legal_link ?? (lang === 'en' ? 'Privacy & Legal' : 'Privacidad y Legal')}
@@ -38,20 +38,20 @@ const currentYear = new Date().getFullYear();
   <!-- Ubicación y Reloj en Vivo -->
   <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
     <span data-i18n="footer.location">{t.footer.location}</span>
-    <span class="text-brand-charcoal/25">•</span>
-    <span class="flex items-center gap-1.5 text-brand-charcoal font-bold font-mono">
+    <span class="text-slateBorder">|</span>
+    <span class="flex items-center gap-1.5 text-white font-bold font-mono">
       <span id="footer-live-clock">00:00:00</span>
-      <span class="text-xs text-brand-charcoal/75 font-normal">CET</span>
+      <span class="text-xs text-muted font-normal">CET</span>
     </span>
   </div>
 
   <!-- Copyright y Volver Arriba -->
   <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-6">
     <span>© {currentYear} Synthex</span>
-    <span class="text-brand-charcoal/25 hidden sm:inline">•</span>
+    <span class="text-slateBorder hidden sm:inline">|</span>
     <a
       href="#hero"
-      class="hover:text-brand-charcoal transition-colors flex items-center gap-1 font-medium"
+      class="hover:text-pistachio transition-colors flex items-center gap-1 font-medium"
     >
       <span data-i18n="footer.back_to_top">{t.footer.back_to_top}</span>
       <span>↑</span>

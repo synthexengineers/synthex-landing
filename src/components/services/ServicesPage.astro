@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Preloader from '../Preloader.astro';
 import Navbar from '../Navbar.astro';
 import CommandPalette from '../CommandPalette.astro';
+import ContactSection from '../ContactSection.astro';
 import Footer from '../Footer.astro';
 import ServicesHero from './ServicesHero.astro';
 import ServicesTabManager from './ServicesTabManager.astro';
@@ -110,13 +111,14 @@ const servicesJsonLd = {
   <!-- Modal Interactivo Command Palette con comandos de servicios -->
   <CommandPalette lang={lang} />
 
-  <!-- Contenedor Principal de la Página de Servicios -->
-  <main id="main-content" class="relative z-10">
+  <!-- Contenedor Principal de la Página de Servicios (100% Light Editorial) -->
+  <main id="main-content" class="relative z-10 bg-canvasLight text-inkLight">
     <ServicesHero lang={lang} />
     <ServicesTabManager lang={lang} />
+    <ContactSection lang={lang} />
   </main>
 
-  <!-- Pie de Página Institucional y Terminal de Contacto con Prellenado -->
+  <!-- Pie de Página Corporativo Oscuro -->
   <Footer lang={lang} />
 </Layout>
 

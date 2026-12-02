@@ -1,7 +1,7 @@
 ---
-import { type Language } from "../i18n/ui";
+import { useTranslations, type Language } from "../i18n/ui";
+import { SITE_CONFIG } from "../config/site";
 import FooterBounceCurve from "./footer/FooterBounceCurve.astro";
-import ContactCard from "./footer/ContactCard.astro";
 import FooterBottomBar from "./footer/FooterBottomBar.astro";
 
 interface Props {
@@ -9,18 +9,232 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
+const footerDict = (t.footer ?? {}) as Record<string, string | undefined>;
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/es/" || pathname === "/en/" || pathname === "/es" || pathname === "/en";
+const homePrefix = isHome ? "" : `/${lang}/`;
+const servicesBase = lang === "en" ? "/en/services/" : "/es/servicios/";
+const legalUrl = `/${lang}/legal/`;
 ---
 
 <footer
-  id="contacto"
-  class="relative w-full overflow-x-clip overflow-y-visible text-brand-charcoal select-none flex flex-col"
+  class="relative w-full overflow-x-clip overflow-y-visible bg-canvasLight text-white select-none flex flex-col"
 >
-  <!-- Curva de Rebote Elástico y Fondo Verde con Filtro de Grano 35mm Unificado -->
-  <FooterBounceCurve height="100%" />
+  <!-- Curva de Rebote Elástico en Dark Editorial (#111111) sobre Lienzo Claro (#F7F8F5) -->
+  <FooterBounceCurve variant="dark" height="100%" />
 
-  <!-- Tarjeta Unificada de Contacto -->
-  <ContactCard lang={lang} />
+  <!-- Cuadrícula Corporativa de 4 Columnas -->
+  <div class="relative z-30 w-full max-w-7xl mx-auto px-6 sm:px-8 pt-20 sm:pt-24 pb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Columna 1: Marca e Identidad -->
+      <div class="space-y-4">
+        <a href={`/${lang}/`} class="inline-flex items-center gap-2 focus-visible:outline-none">
+          <img
+            src="/brand/synthex-logo-horizontal-light.svg"
+            alt="Synthex"
+            class="h-6 w-auto"
+            width="126"
+            height="30"
+          />
+        </a>
+        <p class="text-sm text-muted font-sans leading-relaxed" data-i18n="footer.tagline">
+          {t.footer.tagline}
+        </p>
+        <a
+          href={SITE_CONFIG.links.linkedinCompany}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-white/80 hover:text-pistachio transition-colors"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Columna 2: Navegación -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-pistachio" data-i18n="footer.col_nav">
+          {footerDict.col_nav ?? (lang === "en" ? "Navigation" : "Navegación")}
+        </h3>
+        <ul class="space-y-2.5 text-sm font-sans text-muted">
+          <li>
+            <a href="#hero" class="hover:text-white transition-colors" data-i18n="footer.link_home">
+              {footerDict.link_home ?? (lang === "en" ? "Home" : "Inicio")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${homePrefix}#soluciones`}
+              data-footer-home-hash="soluciones"
+              class="hover:text-white transition-colors"
+              data-i18n="nav.solutions"
+            >
+              {t.nav.solutions}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${homePrefix}#como-trabajamos`}
+              data-footer-home-hash="como-trabajamos"
+              class="hover:text-white transition-colors"
+              data-i18n="nav.how_we_work"
+            >
+              {t.nav.how_we_work}
+            </a>
+          </li>
+          <li>
+            <a
+              href={servicesBase}
+              data-footer-services-link=""
+              class="hover:text-white transition-colors"
+              data-i18n="nav.services"
+            >
+              {t.nav.services}
+            </a>
+          </li>
+          <li>
+            <a href="#contacto" class="hover:text-white transition-colors" data-i18n="nav.contact">
+              {t.nav.contact}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Servicios -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-pistachio" data-i18n="footer.col_services">
+          {footerDict.col_services ?? (lang === "en" ? "Services" : "Servicios")}
+        </h3>
+        <ul class="space-y-2.5 text-sm font-sans text-muted">
+          <li>
+            <a
+              href={`${servicesBase}#panel-turnkey`}
+              data-footer-services-link="panel-turnkey"
+              class="hover:text-white transition-colors"
+              data-i18n="footer.link_turnkey"
+            >
+              {footerDict.link_turnkey ?? (lang === "en" ? "Custom projects" : "Proyectos a medida")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${servicesBase}#panel-packs`}
+              data-footer-services-link="panel-packs"
+              class="hover:text-white transition-colors"
+              data-i18n="footer.link_packs"
+            >
+              {footerDict.link_packs ?? (lang === "en" ? "Prepaid hour packs" : "Bolsas de horas")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${servicesBase}#panel-fixed`}
+              data-footer-services-link="panel-fixed"
+              class="hover:text-white transition-colors"
+              data-i18n="footer.link_audits"
+            >
+              {footerDict.link_audits ?? (lang === "en" ? "Fixed-price audits" : "Auditorías a precio cerrado")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${servicesBase}#panel-retainers`}
+              data-footer-services-link="panel-retainers"
+              class="hover:text-white transition-colors"
+              data-i18n="footer.link_monthly"
+            >
+              {footerDict.link_monthly ?? (lang === "en" ? "Monthly support" : "Soporte mensual")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${servicesBase}#panel-on-demand`}
+              data-footer-services-link="panel-on-demand"
+              class="hover:text-white transition-colors"
+              data-i18n="footer.link_on_demand"
+            >
+              {footerDict.link_on_demand ?? (lang === "en" ? "On-demand support" : "Soporte puntual")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${servicesBase}#panel-faq`}
+              data-footer-services-link="panel-faq"
+              class="hover:text-white transition-colors"
+              data-i18n="footer.link_faq"
+            >
+              {footerDict.link_faq ?? (lang === "en" ? "FAQ" : "Preguntas frecuentes")}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Legal y Estado -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-pistachio" data-i18n="footer.col_legal">
+          {footerDict.col_legal ?? (lang === "en" ? "Legal & status" : "Legal y estado")}
+        </h3>
+        <ul class="space-y-3 text-sm font-sans text-muted">
+          <li>
+            <a
+              href={legalUrl}
+              data-footer-legal-link
+              class="hover:text-white transition-colors"
+              data-i18n="footer.legal_link"
+            >
+              {t.footer.legal_link}
+            </a>
+          </li>
+          <li class="pt-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slateSurface border border-slateBorder text-xs font-mono text-white/90">
+              <span class="w-2 h-2 rounded-full bg-status-success-dark shrink-0" aria-hidden="true"></span>
+              <span data-i18n="footer.status_label">
+                {footerDict.status_label ?? (lang === "en" ? "Operational · Response in < 24h" : "Operativo · Respuesta en < 24h")}
+              </span>
+            </div>
+          </li>
+          <li class="text-xs font-mono text-muted/90" data-i18n="footer.location">
+            {t.footer.location}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
   <!-- Barra Inferior de Navegación, Reloj CET y Copyright -->
   <FooterBottomBar lang={lang} />
 </footer>
+
+<script>
+  function setupFooterNavSync() {
+    if ((window as any).__synthexFooterNavLangBound) return;
+    (window as any).__synthexFooterNavLangBound = true;
+
+    window.addEventListener("synthex:lang-changed", (ev: Event) => {
+      const newLang = (ev as CustomEvent<{ lang?: string }>)?.detail?.lang;
+      if (newLang !== "es" && newLang !== "en") return;
+      const servicesBase = newLang === "en" ? "/en/services/" : "/es/servicios/";
+      const pathname = window.location.pathname;
+      const isHome = pathname === "/es/" || pathname === "/en/" || pathname === "/es" || pathname === "/en";
+      const homePrefix = isHome ? "" : `/${newLang}/`;
+
+      document.querySelectorAll<HTMLAnchorElement>("[data-footer-services-link]").forEach((el) => {
+        const hash = el.getAttribute("data-footer-services-link");
+        el.setAttribute("href", hash ? `${servicesBase}#${hash}` : servicesBase);
+      });
+
+      document.querySelectorAll<HTMLAnchorElement>("[data-footer-home-hash]").forEach((el) => {
+        const hash = el.getAttribute("data-footer-home-hash");
+        if (hash) el.setAttribute("href", `${homePrefix}#${hash}`);
+      });
+
+      document.querySelectorAll<HTMLAnchorElement>("[data-footer-legal-link]").forEach((el) => {
+        el.setAttribute("href", `/${newLang}/legal/`);
+      });
+    });
+  }
+
+  setupFooterNavSync();
+  document.addEventListener("astro:page-load", setupFooterNavSync);
+</script>

@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Synthex — Ingeniería de Software y Ciberseguridad con Total Transparencia",
-    "description": "Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero.",
+    "description": "Desarrollo de aplicaciones y auditorías de seguridad con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero.",
     "og_title": "Synthex — Ingeniería de Software y Ciberseguridad con Total Transparencia",
-    "og_description": "Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero."
+    "og_description": "Desarrollo de aplicaciones y auditorías de seguridad con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero."
   },
   "a11y": {
     "skip_to_content": "Saltar al contenido principal",
@@ -17,7 +17,7 @@
     "close": "Cerrar"
   },
   "nav": {
-    "home": "Inicio // Software Crítico",
+    "home": "Inicio",
     "trust": "Confianza Técnica y Métricas",
     "solutions": "Soluciones",
     "study": "Estudio",
@@ -32,7 +32,7 @@
   "hero": {
     "headline_prefix": "Ingeniería de software y ciberseguridad con",
     "headline_highlight": "total transparencia.",
-    "kicker": "Estudio de ingeniería de software • Sistemas soberanos",
+    "kicker": "Estudio de ingeniería de software • Sistemas a medida",
     "title_line_1": "Ingeniería de software y ciberseguridad",
     "title_line_2": "con total transparencia.",
     "subtitle": "Desarrollamos y modernizamos aplicaciones críticas y realizamos auditorías de seguridad con precios claros, código auditable y trato directo de ingeniero a ingeniero. Sin letra pequeña, para empresas y agencias partner en marca blanca.",
@@ -62,7 +62,7 @@
     "visit_site": "Visitar sitio web oficial",
     "cta_label": "Ver cliente (sd-kpi.com)",
     "headline": "Modernización de Arquitectura Cloud, APIs Financieras & Auditoría OIDC",
-    "case_summary": "Ingeniería, evolución arquitectónica y bastionado de servicios cloud (.NET y PostgreSQL) y verificación criptográfica de identidad OpenID Connect (OIDC) para infraestructura de datos ESG utilizada por inversores institucionales.",
+    "case_summary": "Ingeniería, evolución arquitectónica y refuerzo de seguridad de servicios cloud (.NET y PostgreSQL) y verificación criptográfica de identidad OpenID Connect (OIDC) para infraestructura de datos ESG utilizada por inversores institucionales.",
     "tag_1": ".NET & PostgreSQL Cloud",
     "tag_2": "Auditoría OIDC & Hardening",
     "tag_3": "Infraestructura Financiera ESG"
@@ -87,7 +87,7 @@
       "item_1": "Pruebas de intrusión periciales (Web, API y Apps Móviles)",
       "item_2": "Auditorías de adecuación NIS2 y Esquema Nacional de Seguridad (ENS)",
       "item_3": "Acompañamiento DevSecOps en sprints con retesting a 30 días",
-      "cta": "Explorar auditorías y retainers"
+      "cta": "Explorar auditorías y planes mensuales"
     }
   },
   "how_we_work": {
@@ -112,15 +112,15 @@
     "section_title": "Arquitectura sin concesiones",
     "section_desc": "Cada decisión responde a criterios técnicos claros. No agregamos complejidad innecesaria.",
     "card_focal": {
-      "badge": "El Paradigma Synthex",
-      "craftsmanship_label": "Desarrollo artesanal de precisión",
+      "badge": "Enfoque Synthex",
+      "craftsmanship_label": "Ingeniería de software",
       "title": "Ingeniería que resuelve el problema desde la raíz, no con parches.",
       "desc": "Unimos desarrollo de software y ciberseguridad ofensiva bajo un mismo techo: auditamos tu sistema, corregimos las brechas directamente en el código y entregamos arquitecturas rápidas, probadas y documentadas.",
       "feature_1_title": "Ingeniería + Seguridad",
       "feature_1_desc": "Detectamos el fallo en la auditoría y construimos la solución en tu código sin intermediarios.",
       "feature_2_title": "Velocidad inmediata",
       "feature_2_desc": "Respuesta fluida y latencia mínima desde el primer milisegundo de ejecución.",
-      "feature_3_title": "Soberanía total",
+      "feature_3_title": "Control total",
       "feature_3_desc": "Tus aplicaciones y tus datos se ejecutan bajo tu control, sin ataduras a plataformas externas.",
       "terminal_btn": "Terminal interactiva",
       "bare_metal_btn": "Terminal interactiva"
@@ -198,8 +198,8 @@
     },
     "act_3": {
       "num": "03",
-      "name": "Soberanía",
-      "title": "Seguridad integrada y soberanía tecnológica",
+      "name": "Control técnico",
+      "title": "Seguridad integrada y propiedad del código",
       "problem_label": "El problema de la industria",
       "problem_text": "Delegar la seguridad al final del ciclo de desarrollo genera fricciones constantes en producción, mientras que los modelos de soporte opacos y las plataformas cerradas secuestran el código y los datos de las empresas bajo cuotas mensuales impredecibles.",
       "stance_label": "El principio Synthex",
@@ -242,13 +242,24 @@
     }
   },
   "footer": {
-    "tagline": "Estudio de software y tecnología de alta precisión.",
+    "tagline": "Ingeniería de software, arquitectura cloud y ciberseguridad ofensiva.",
     "location": "Sede operativa: Huelva, España",
     "based_in": "Ubicación: España",
     "portfolio": "Portafolio",
     "legal_link": "Privacidad y Legal",
     "rights": "Todos los derechos reservados.",
-    "back_to_top": "Volver arriba"
+    "back_to_top": "Volver arriba",
+    "col_nav": "Navegación",
+    "col_services": "Servicios",
+    "col_legal": "Legal y estado",
+    "link_home": "Inicio",
+    "link_turnkey": "Proyectos a medida",
+    "link_packs": "Bolsas de horas",
+    "link_audits": "Auditorías a precio cerrado",
+    "link_monthly": "Soporte mensual",
+    "link_on_demand": "Soporte puntual",
+    "link_faq": "Preguntas frecuentes",
+    "status_label": "Operativo · Respuesta en < 24h"
   },
   "command_palette": {
     "placeholder": "Buscar en Synthex o calcular...",
@@ -257,13 +268,13 @@
     "home_sections": "Página Principal",
     "services_sections": "Servicios y Tarifas",
     "services_catalog": "Catálogo General de Servicios",
-    "services_engineering": "Ingeniería de Software y Arquitecturas Críticas",
-    "services_turnkey": "Proyectos a Medida Llave en Mano",
-    "services_packs": "Bolsas de Horas Flex Packs (20h, 40h, 60h)",
+    "services_engineering": "Ingeniería de Software y Desarrollo",
+    "services_turnkey": "Proyectos a Medida",
+    "services_packs": "Bolsas de Horas (20h, 40h, 60h)",
     "services_cybersecurity": "Ciberseguridad Ofensiva y Pentesting",
     "services_fixed": "Auditorías Periciales a Precio Cerrado",
-    "services_retainers": "Retainers DevSecOps en Sprints",
-    "services_on_demand": "Soporte Bajo Demanda",
+    "services_retainers": "Soporte Mensual DevSecOps",
+    "services_on_demand": "Soporte Puntual",
     "services_faq": "Preguntas Frecuentes (FAQ)",
     "tools": "Herramientas de Ingeniería",
     "contact_support": "Contacto y Soporte",
@@ -307,22 +318,22 @@
       "title": "Servicios de Ingeniería de Software y Ciberseguridad • Synthex",
       "description": "Tarifas públicas y cerradas para auditorías de seguridad, desarrollo de aplicaciones web y móviles, automatización de procesos y bolsas de horas DevSecOps.",
       "og_title": "Synthex • Catálogo de Servicios y Tarifas Públicas",
-      "og_description": "Ingeniería de software de alta precisión, auditorías de pentesting con retesting a 30 días y bolsas de horas flexibles."
+      "og_description": "Ingeniería de software, auditorías de seguridad con retesting a 30 días incluido y bolsas de horas flexibles."
     },
     "hero": {
-      "kicker": "Transparencia técnica • Tarifas públicas y alcance cerrado",
-      "title": "Servicios de ingeniería y seguridad sin opacidad comercial.",
+      "kicker": "Tarifas públicas y alcance cerrado",
+      "title": "Servicios de ingeniería y seguridad con precios claros y alcance cerrado.",
       "title_prefix": "Servicios de ingeniería y seguridad",
-      "title_highlight": "sin opacidad comercial.",
-      "subtitle": "Precios transparentes y alcance técnico definido al detalle. Sin formularios a ciegas, sin estimaciones infladas y con total rigor pericial."
+      "title_highlight": "con precios claros y alcance cerrado.",
+      "subtitle": "Tarifas públicas y entregables definidos al detalle. Sin formularios a ciegas, sin estimaciones infladas y con trato directo de ingeniero a ingeniero."
     },
     "nav_tabs": {
       "engineering": "Ingeniería & Desarrollo",
       "cybersecurity": "Ciberseguridad & Auditorías",
       "fixed": "Auditorías y Pentesting",
       "packs": "Bolsas de Horas",
-      "retainers": "Retainers DevSecOps",
-      "on_demand": "Soporte Bajo Demanda"
+      "retainers": "Soporte Mensual",
+      "on_demand": "Soporte Puntual"
     },
     "tooltips": {
       "roe_title": "Reglas de Compromiso (RoE)",
@@ -331,20 +342,20 @@
       "retesting_desc": "Tras entregar el informe inicial, dispones de 30 días naturales para corregir las vulnerabilidades. Synthex vuelve a ejecutar los vectores sobre esos hallazgos sin coste adicional para emitir la memoria final con los fallos subsanados.",
       "box_mode_title": "Caja Gris vs. Caja Negra",
       "box_mode_desc": "En caja gris auditamos con credenciales de usuario para evaluar permisos internos y lógica de negocio. En caja negra simulamos a un atacante externo ciego sin accesos previos.",
-      "rollover_title": "Cláusula de Rollover (50%)",
+      "rollover_title": "Cláusula de traspaso (50%)",
       "rollover_desc": "Hasta el 50% de las horas no utilizadas en un mes se acumulan automáticamente para el mes posterior, evitando que pierdas tu inversión si el ritmo de desarrollo se pausa temporalmente.",
       "sla_title": "Acuerdo de Nivel de Servicio (SLA)",
-      "sla_desc": "Tiempo máximo garantizado para la primera respuesta técnica y triaje de incidencias en días laborables de lunes a viernes.",
-      "triage_title": "Admisión Sujeta a Validación",
-      "triage_desc": "Esta modalidad no garantiza aceptación automática. Analizamos la viabilidad técnica, criticidad y disponibilidad antes de admitir cualquier intervención para proteger nuestros estándares de calidad.",
+      "sla_desc": "Tiempo máximo garantizado para la primera respuesta técnica y revisión de incidencias en días laborables de lunes a viernes.",
+      "triage_title": "Evaluación técnica previa",
+      "triage_desc": "Analizamos la viabilidad técnica, criticidad y disponibilidad antes de admitir cualquier intervención para proteger nuestros estándares de calidad y tiempos de respuesta.",
       "enac_title": "Delimitación Pericial sin ENAC",
       "enac_desc": "Synthex emite informes periciales técnicos y memorias de diagnóstico independiente. Conforme a la legislación vigente, la emisión de sellos y certificados oficiales acreditados está reservada legalmente a entidades acreditadas por ENAC bajo ISO/IEC 17021."
     },
     "fixed": {
       "section_kicker": "Proyectos a precio cerrado",
       "section_title": "Auditorías periciales y pruebas de intrusión",
-      "section_desc": "Evaluaciones de seguridad con metodología rigurosa (OWASP), evidencias reproducibles deterministas y retesting a 30 días incluido.",
-      "section_desc_prefix": "Evaluaciones de seguridad con metodología rigurosa (OWASP), evidencias reproducibles deterministas y",
+      "section_desc": "Evaluaciones de seguridad con metodología OWASP, pruebas reproducibles y retesting a 30 días incluido.",
+      "section_desc_prefix": "Evaluaciones de seguridad con metodología OWASP, pruebas reproducibles y",
       "section_desc_retest": "retesting a 30 días incluido.",
       "vat_note": "PVP cerrado (+ IVA si aplica). Facturación intracomunitaria exenta con VIES.",
       "cta": "Solicitar auditoría",
@@ -378,7 +389,7 @@
         "nis2_ens": {
           "title": "Auditoría NIS2 / ENS",
           "subtitle": "Protección frente a paradas operativas y ransomware, copias verificadas y adecuación NIS2 / ENS para pymes e industria.",
-          "scope": "Auditoría de continuidad de negocio, copias de seguridad 3-2-1, bastionado de servidores/redes, políticas de acceso y hoja de ruta de cumplimiento NIS2 comprensible para dirección (entrega en 7–10 días laborables).",
+          "scope": "Auditoría de continuidad de negocio, copias de seguridad 3-2-1, refuerzo de servidores y redes, políticas de acceso y hoja de ruta de cumplimiento NIS2 comprensible para dirección (entrega en 7–10 días laborables).",
           "deliverables": [
             "Matriz de brechas normativas NIS2 / ENS",
             "Plan Director de Adecuación Técnica priorizado por riesgo",
@@ -404,8 +415,8 @@
     },
     "packs": {
       "section_kicker": "Bolsas de horas técnicas",
-      "section_title": "Bolsas de horas prepagadas (Flex Packs)",
-      "section_desc": "Saldo de horas técnicas de software y seguridad sin cuotas fijas mensuales. Consumo flexible a tu ritmo para desarrollo, automatización o bastionado.",
+      "section_title": "Bolsas de horas prepagadas (tarifa base 50 €/h)",
+      "section_desc": "Saldo de horas técnicas de software y seguridad sin cuotas fijas mensuales. Consumo flexible a tu ritmo para desarrollo, automatización o refuerzo de seguridad.",
       "turnkey_title": "Proyectos de desarrollo a medida y modernización",
       "turnkey_desc": "Diseñamos y construimos plataformas desde cero, modernizamos sistemas legacy sin parar tu operativa diaria y colaboramos en marca blanca como brazo de ingeniería para agencias y consultoras.",
       "turnkey_cta": "Solicitar estudio de proyecto a medida",
@@ -415,7 +426,7 @@
       "hourly_rate": "la hora",
       "validity": "Validez",
       "sla": "SLA de respuesta",
-      "cta": "Adquirir bolsa de horas",
+      "cta": "Solicitar bolsa de horas",
       "discount_tag": "dto.",
       "save_label": "Ahorras",
       "features": {
@@ -429,17 +440,17 @@
       "use_cases_heading": "¿Para qué puedes usar una bolsa de horas?",
       "items": {
         "starter": {
-          "title": "Pack Starter",
+          "title": "Bolsa 20 horas",
           "hours_label": "20 horas de ingeniería",
-          "desc": "Ideal para revisiones puntuales de código, hardening de servidores o automatización de scripts específicos."
+          "desc": "Ideal para revisiones puntuales de código, refuerzo de servidores o automatización de scripts específicos."
         },
         "growth": {
-          "title": "Pack Growth",
+          "title": "Bolsa 40 horas",
           "hours_label": "40 horas de ingeniería",
           "desc": "Pensado para desarrollo de integraciones API, automatización de procesos o acompañamiento técnico trimestral."
         },
         "enterprise": {
-          "title": "Pack Enterprise",
+          "title": "Bolsa 60 horas",
           "hours_label": "60 horas de ingeniería",
           "desc": "Máxima flexibilidad para optimización de cuellos de botella, refactorización y consultoría avanzada de arquitectura."
         }
@@ -447,8 +458,8 @@
       "use_cases": {
         "code_review_title": "Revisión de Seguridad de Código",
         "code_review_desc": "Auditoría manual de Pull Requests críticas previas al paso a producción para validar lógica de autenticación o pagos.",
-        "server_hardening_title": "Hardening de Servidores e Infraestructura",
-        "server_hardening_desc": "Bastionado de servidores Linux, cortafuegos (iptables/UFW), reglas estrictas de SSH y aislamiento de contenedores Docker.",
+        "server_hardening_title": "Refuerzo de Servidores e Infraestructura",
+        "server_hardening_desc": "Seguridad de servidores Linux, cortafuegos (iptables/UFW), reglas estrictas de SSH y aislamiento de contenedores Docker.",
         "automation_title": "Automatización de Procesos de Negocio",
         "automation_desc": "Creación de pipelines de datos, automatización de webhooks y desarrollo de scripts para eliminar tareas manuales repetitivas.",
         "api_integration_title": "Desarrollo de Micro-Features y Conectores",
@@ -456,13 +467,13 @@
         "performance_title": "Optimización de Rendimiento y Cuellos de Botella",
         "performance_desc": "Refactorización de consultas SQL lentas, saneamiento de código legacy y mitigación de problemas de concurrencia.",
         "architecture_title": "Consultoría de Arquitectura y Criptografía",
-        "architecture_desc": "Diseño de esquemas criptográficos robustos, cifrado de bases de datos y modelado de arquitecturas deterministas."
+        "architecture_desc": "Diseño de esquemas criptográficos robustos, cifrado de bases de datos y modelado de arquitecturas predecibles."
       }
     },
     "retainers": {
       "section_kicker": "Capacidad Mensual Garantizada",
-      "section_title": "Retainers DevSecOps e Ingeniería Continua",
-      "section_desc": "Un perfil senior de ingeniería y seguridad integrado en tus sprints de desarrollo. Asistencia continua y cláusula de traspaso de horas no consumidas.",
+      "section_title": "Acompañamiento mensual e ingeniería continua",
+      "section_desc": "Un perfil senior de ingeniería y seguridad integrado en tus sprints de desarrollo. Asistencia continua con traspaso de hasta el 50% de las horas no consumidas.",
       "monthly": "al mes",
       "monthly_vat": "/ mes (+ IVA)",
       "effective_rate_label": "Tarifa efectiva",
@@ -471,7 +482,7 @@
       "hours_monthly_pill": "horas / mes",
       "hours_monthly_feature": "horas al mes",
       "rollover_note": "Traspaso de hasta el 50% de horas no usadas al mes siguiente.",
-      "cta": "Contratar retainer",
+      "cta": "Solicitar plan mensual",
       "features": {
         "scope": "de ingeniería y seguridad continua",
         "sla_prefix": "Respuesta técnica prioritaria en",
@@ -480,15 +491,15 @@
         "followup_prefix": "Canal directo prioritario y",
         "followup_highlight": "reuniones de seguimiento"
       },
-      "use_cases_heading": "¿Cuándo contratar un retainer mensual?",
+      "use_cases_heading": "¿Cuándo contratar un plan mensual?",
       "items": {
         "basic": {
-          "title": "Retainer Basic",
+          "title": "Plan Mensual 10h",
           "subtitle": "10 horas / mes garantizadas",
           "desc": "Supervisión técnica continua para startups en crecimiento y auditoría de releases."
         },
         "pro": {
-          "title": "Retainer Pro",
+          "title": "Plan Mensual 20h",
           "subtitle": "20 horas / mes garantizadas",
           "desc": "Capacidad avanzada de ingeniería y seguridad integrada de lleno en el ciclo ágil."
         }
@@ -506,7 +517,7 @@
     },
     "on_demand": {
       "section_kicker": "Intervenciones Puntuales y Urgencias",
-      "section_title": "Soporte Bajo Demanda",
+      "section_title": "Soporte puntual y urgencias",
       "section_desc": "Tarifa horaria directa para incidencias imprevistas y urgencias críticas, o partners históricos de confianza.",
       "standard_title": "Tarifa Estándar",
       "standard_rate": "50,00 € / hora",
@@ -523,7 +534,7 @@
         "emergency_desc": "Intervención inmediata ante caídas imprevistas de servicio, bloqueo de bases de datos o incidentes de seguridad activos.",
         "partners_title": "Partners de Confianza",
         "partners_desc": "Relaciones comerciales históricas y continuadas que requieren soporte técnico esporádico facturado por minutos.",
-        "diagnosis_title": "Diagnóstico Quirúrgico Puntual",
+        "diagnosis_title": "Diagnóstico puntual",
         "diagnosis_desc": "Análisis express de un error complejo o bug esquivo que no justifica adquirir una bolsa de horas completa."
       }
     },
@@ -555,12 +566,12 @@
           "answer": "Tras la entrega del informe pericial preliminar con los hallazgos y evidencias reproducibles (PoCs), tu equipo dispone de una ventana de 30 días naturales para aplicar los parches de seguridad. Una vez notificada la remediación, volvemos a ejecutar los vectores de ataque sobre esas vulnerabilidades sin ningún coste adicional para certificar la subsanación en el informe definitivo."
         },
         {
-          "question": "¿Qué ocurre si no consumo todas las horas de una bolsa o de un retainer?",
-          "answer": "En las bolsas de horas (Flex Packs), las horas cuentan con una validez de 3 a 6 meses sin cuotas fijas mensuales, consumiéndose a tu ritmo según tus necesidades. En los retainers mensuales, dispones de una cláusula de traspaso (rollover) de hasta el 50% de las horas no utilizadas para el mes inmediatamente posterior, protegiendo tu inversión ante pausas de desarrollo."
+          "question": "¿Qué ocurre si no consumo todas las horas de una bolsa o de un plan mensual?",
+          "answer": "En las bolsas de horas prepagadas, las horas cuentan con una validez de 3 a 6 meses sin cuotas fijas mensuales, consumiéndose a tu ritmo según tus necesidades. En los planes mensuales, dispones de una cláusula de traspaso de hasta el 50% de las horas no utilizadas para el mes inmediatamente posterior, protegiendo tu inversión ante pausas de desarrollo."
         },
         {
-          "question": "¿Por qué el soporte bajo demanda requiere triaje previo?",
-          "answer": "Synthex prioriza de forma innegociable la excelencia técnica y el compromiso con proyectos en curso. La modalidad On-Demand no cuenta con admisión automática: analizamos previamente la naturaleza del problema, su viabilidad y nuestra disponibilidad antes de aceptar la intervención para garantizar un estándar de respuesta impecable."
+          "question": "¿Por qué el soporte puntual requiere evaluación previa?",
+          "answer": "Synthex prioriza la excelencia técnica y el compromiso con proyectos en curso. La modalidad puntual requiere evaluar previamente la naturaleza del problema, su alcance y nuestra disponibilidad antes de iniciar la intervención para garantizar un estándar de respuesta sólido."
         },
         {
           "question": "¿Cómo se emiten las facturas e impuestos (IVA / VIES)?",
@@ -604,10 +615,10 @@
   },
   "not_found": {
     "meta_title": "404 — Ruta No Encontrada • Synthex",
-    "meta_description": "La coordenada solicitada no existe en los registros del sistema.",
+    "meta_description": "La página solicitada no existe en este dominio.",
     "status": "Estado 404",
     "title": "Ruta no encontrada",
-    "desc": "La coordenada solicitada no existe en la arquitectura del sistema o ha sido reubicada.",
-    "cta": "Retornar a Synthex"
+    "desc": "La página solicitada no existe o ha sido reubicada.",
+    "cta": "Volver a Synthex"
   }
 }

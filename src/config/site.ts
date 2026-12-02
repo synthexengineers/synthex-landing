@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   /** Nombre corporativo e institucional (LinkedIn, entidades y registro) */
   corporateName: 'Synthex Engineers',
   tagline: 'Ingeniería de software y ciberseguridad con total transparencia',
-  description: 'Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero.',
+  description: 'Desarrollo de aplicaciones y auditorías de seguridad con precios públicos cerrados, código auditable y trato directo de ingeniero a ingeniero.',
   // Etapa pre-alta: conmutar en 1 línea a 'https://synthex.es' tras formalizar el alta en enero/febrero de 2027
   url: 'https://synthex-engineers.netlify.app',
   domain: 'synthex-engineers.netlify.app',

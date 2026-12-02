@@ -134,10 +134,10 @@ describe('Plan Rediseño Landing SRT (v2) - Verificación Exhaustiva', () => {
   });
 
   describe('5. Catálogo de Servicios y Pestañas Reestructuradas', () => {
-    it('las pestañas de navegación incluyen los 2 pilares y soporte bajo demanda', () => {
+    it('las pestañas de navegación incluyen los 2 pilares y soporte puntual', () => {
       expect(es.services.nav_tabs.engineering).toBe('Ingeniería & Desarrollo');
       expect(es.services.nav_tabs.cybersecurity).toBe('Ciberseguridad & Auditorías');
-      expect(es.services.nav_tabs.on_demand).toBe('Soporte Bajo Demanda');
+      expect(es.services.nav_tabs.on_demand).toBe('Soporte Puntual');
 
       expect(en.services.nav_tabs.engineering).toBe('Software Engineering & Dev');
       expect(en.services.nav_tabs.cybersecurity).toBe('Cybersecurity & Audits');
@@ -177,9 +177,9 @@ describe('Plan Rediseño Landing SRT (v2) - Verificación Exhaustiva', () => {
       expect(en.nav.rates_badge).toBe('Rates');
     });
 
-    it('Bento Card Focal cuenta con etiqueta de artesanía localizada', () => {
-      expect(es.bento.card_focal.craftsmanship_label).toBe('Desarrollo artesanal de precisión');
-      expect(en.bento.card_focal.craftsmanship_label).toBe('High-precision software craftsmanship');
+    it('Bento Card Focal cuenta con etiqueta de ingeniería de software localizada', () => {
+      expect(es.bento.card_focal.craftsmanship_label).toBe('Ingeniería de software');
+      expect(en.bento.card_focal.craftsmanship_label).toBe('Software engineering');
     });
   });
 });

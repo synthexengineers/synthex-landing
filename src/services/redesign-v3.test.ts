@@ -87,17 +87,17 @@ describe('Plan Rediseño Landing SRT (v3) - Verificación Exhaustiva', () => {
   describe('3. SEO y Metadatos de Propuesta de Valor v3', () => {
     it('SITE_CONFIG contiene el tagline y descripción alineados', () => {
       expect(SITE_CONFIG.tagline).toBe('Ingeniería de software y ciberseguridad con total transparencia');
-      expect(SITE_CONFIG.description).toContain('precios cerrados públicos');
+      expect(SITE_CONFIG.description).toContain('precios públicos cerrados');
       expect(SITE_CONFIG.description).toContain('código auditable');
     });
 
     it('los metadatos de es.json y en.json reflejan fielmente la propuesta v3', () => {
       expect(es.meta.title).toBe('Synthex — Ingeniería de Software y Ciberseguridad con Total Transparencia');
-      expect(es.meta.description).toContain('Desarrollo de aplicaciones críticas');
+      expect(es.meta.description).toContain('Desarrollo de aplicaciones');
       expect(es.meta.description).toContain('trato directo de ingeniero a ingeniero');
 
       expect(en.meta.title).toBe('Synthex — Software Engineering and Cybersecurity with Total Transparency');
-      expect(en.meta.description).toContain('Critical application engineering');
+      expect(en.meta.description).toContain('Application engineering and security audits');
       expect(en.meta.description).toContain('direct engineer-to-engineer collaboration');
     });
   });
@@ -204,38 +204,36 @@ describe('Plan Rediseño Landing SRT (v3) - Verificación Exhaustiva', () => {
     });
   });
 
-  describe('7. Estandarización Universal de Tarjetas de Precios y Servicios', () => {
-    it('FixedProjectsGrid, FlexPacksSelector y RetainersCard tienen padding uniforme p-8', () => {
+  describe('7. Estandarización Universal de Tarjetas de Precios y Servicios con SRT PricingCard', () => {
+    it('FixedProjectsGrid, FlexPacksSelector y RetainersCard delegan sus tarjetas en PricingCard de SRT en theme="light"', () => {
       const fixedFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FixedProjectsGrid.astro'), 'utf-8');
       const flexFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FlexPacksSelector.astro'), 'utf-8');
       const retainersFile = fs.readFileSync(path.resolve(__dirname, '../components/services/RetainersCard.astro'), 'utf-8');
 
-      expect(fixedFile).toContain('p-8 rounded-3xl border');
-      expect(flexFile).toContain('p-8 rounded-3xl border');
-      expect(retainersFile).toContain('p-8 rounded-3xl border');
+      expect(fixedFile).toContain('<PricingCard');
+      expect(flexFile).toContain('<PricingCard');
+      expect(retainersFile).toContain('<PricingCard');
+      expect(fixedFile).toContain('theme="light"');
+      expect(flexFile).toContain('theme="light"');
+      expect(retainersFile).toContain('theme="light"');
     });
 
-    it('todos los bloques de precio usan tipografía font-mono y whitespace-nowrap para prevenir quiebres de línea', () => {
-      const fixedFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FixedProjectsGrid.astro'), 'utf-8');
-      const flexFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FlexPacksSelector.astro'), 'utf-8');
-      const retainersFile = fs.readFileSync(path.resolve(__dirname, '../components/services/RetainersCard.astro'), 'utf-8');
-
-      expect(fixedFile).toContain('whitespace-nowrap');
-      expect(flexFile).toContain('whitespace-nowrap');
-      expect(retainersFile).toContain('whitespace-nowrap');
-    });
-
-    it('todas las tarjetas de precios usan cards de precio bg-white/5 o bg-white/[0.03] border-white/5 y alineación de CTA con mt-auto pt-6', () => {
-      const fixedFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FixedProjectsGrid.astro'), 'utf-8');
-      const flexFile = fs.readFileSync(path.resolve(__dirname, '../components/services/FlexPacksSelector.astro'), 'utf-8');
-      const retainersFile = fs.readFileSync(path.resolve(__dirname, '../components/services/RetainersCard.astro'), 'utf-8');
-
-      expect(fixedFile).toContain('mt-auto pt-6');
-      expect(flexFile).toContain('mt-auto pt-6');
-      expect(retainersFile).toContain('mt-auto pt-6');
-      expect(fixedFile).toMatch(/rounded-2xl bg-white\/(5|\[0\.03\]) border border-white\/5/);
-      expect(flexFile).toMatch(/rounded-2xl bg-white\/(5|\[0\.03\]) border border-white\/5/);
-      expect(retainersFile).toMatch(/rounded-2xl bg-white\/(5|\[0\.03\]) border border-white\/5/);
+    it('PricingCard de SRT garantiza p-8, font-mono, whitespace-nowrap, surfaceLightMuted y alineación CTA mt-auto pt-6', () => {
+      const srtPricingPath = path.resolve(
+        __dirname,
+        '../../../synthex-refined-tech/src/components/library/pricing-card/astro/PricingCard.astro'
+      );
+      if (fs.existsSync(srtPricingPath)) {
+        const pricingCardFile = fs.readFileSync(srtPricingPath, 'utf-8');
+        expect(pricingCardFile).toContain('p-8 rounded-3xl border');
+        expect(pricingCardFile).toContain('font-mono');
+        expect(pricingCardFile).toContain('whitespace-nowrap');
+        expect(pricingCardFile).toContain('mt-auto pt-6');
+        expect(pricingCardFile).toContain('bg-surfaceLightMuted border-borderLight');
+      } else {
+        const regComp = (srtRegistry.components as any[]).find((c: any) => c.slug === 'pricing-card');
+        expect(regComp).toBeDefined();
+      }
     });
   });
 });

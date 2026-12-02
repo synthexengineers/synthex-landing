@@ -9,6 +9,12 @@
     --brand-slate: #2A2A2A;
     --brand-slate-dark: #1E1E1E;
     --brand-snow: #F4FDE4;
+    --canvas-light: #F7F8F5;
+    --surface-light: #FFFFFF;
+    --surface-light-muted: #F0F2EC;
+    --border-light: #E4E7DF;
+    --ink-light: #111111;
+    --muted-light: #4B5563;
   }
 
   html {
@@ -54,12 +60,12 @@
     border-radius: 4px;
   }
 
-  /* Pestaña Activa de Servicios: Fijar texto carbón absoluto en PC y Móvil sin interferencia de :hover */
+  /* Pestaña Activa de Servicios: Fijar texto pistacho sobre pastilla carbón en PC y Móvil sin interferencia de :hover */
   .service-tab-btn[aria-selected="true"],
   .service-tab-btn[aria-selected="true"]:hover,
   .service-tab-btn[aria-selected="true"]:focus,
   .service-tab-btn[aria-selected="true"]:active {
-    color: #111111 !important;
+    color: #E0F9B5 !important;
   }
 }
 

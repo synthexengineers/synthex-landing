@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
 import { SERVICES_CATALOG } from '../../config/services';
-import { HelpTooltip } from '@synthex-engineers/refined-tech/astro';
+import { HelpTooltip, PricingCard } from '@synthex-engineers/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -15,17 +15,15 @@ const { fixedProjects } = SERVICES_CATALOG;
 <div class="space-y-10 sm:space-y-12">
   <!-- Cabecera de la Modalidad con Tooltip de Retesting Arriba -->
   <div class="relative z-30 text-center max-w-3xl mx-auto space-y-3">
-    <span class="text-sm font-mono font-semibold tracking-wider text-brand-pistachio" data-i18n="services.fixed.section_kicker">
-      {t.services.fixed.section_kicker}
-    </span>
-    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight" data-i18n="services.fixed.section_title">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-inkLight tracking-tight" data-i18n="services.fixed.section_title">
       {t.services.fixed.section_title}
     </h2>
-    <p class="text-sm sm:text-base text-white/70 font-body leading-relaxed max-w-2xl mx-auto">
+    <p class="text-sm sm:text-base text-mutedLight font-body leading-relaxed max-w-2xl mx-auto">
       <span data-i18n="services.fixed.section_desc_prefix">{t.services.fixed.section_desc_prefix}</span>{" "}
-      <span class="inline-flex items-center text-brand-pistachio font-medium">
+      <span class="inline-flex items-center text-inkLight font-semibold">
         <span data-i18n="services.fixed.section_desc_retest">{t.services.fixed.section_desc_retest}</span>
         <HelpTooltip
+          theme="light"
           title={t.services.tooltips.retesting_title}
           description={t.services.tooltips.retesting_desc}
           titleKey="services.tooltips.retesting_title"
@@ -36,7 +34,7 @@ const { fixedProjects } = SERVICES_CATALOG;
     </p>
   </div>
 
-  <!-- Cuadrícula de 3 Tarjetas de Auditoría -->
+  <!-- Cuadrícula de 3 Tarjetas de Auditoría con PricingCard Canónico de SRT (theme="light") -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch max-w-6xl mx-auto pt-4">
     {fixedProjects.map((project) => {
       const itemKey = project.id as 'web_api' | 'full_stack' | 'nis2_ens';
@@ -44,45 +42,31 @@ const { fixedProjects } = SERVICES_CATALOG;
       const isBestValue = itemKey === 'full_stack';
 
       return (
-        <article class={`p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
-          isBestValue
-            ? 'bg-brand-slate-dark/85 border-brand-pistachio shadow-glow-pistachio/15'
-            : 'bg-brand-slate-dark/60 border-white/10 hover:border-brand-pistachio/30'
-        }`}>
-          <!-- Píldora Superior Centrada "Mejor Calidad / Precio" -->
-          {isBestValue && (
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-pistachio text-brand-charcoal text-sm font-mono font-bold shadow-md whitespace-nowrap z-20" data-i18n="services.common.best_value">
-              {t.services.common.best_value}
-            </div>
-          )}
-
-          <div class="space-y-6 flex-1 flex flex-col">
-            <!-- Título y Subtítulo -->
-            <div class="space-y-2">
-              <h3 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n={`services.fixed.items.${itemKey}.title`}>
-                {itemData.title}
-              </h3>
-              <p class="text-base text-white/70 font-body leading-relaxed min-h-14" data-i18n={`services.fixed.items.${itemKey}.subtitle`}>
-                {itemData.subtitle}
-              </p>
-            </div>
-
-            <!-- Bloque de Precio Oficial Estandarizado (con card, sin tarifa pública única y cerrada) -->
-            <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/5 flex items-center">
-              <div class="flex items-baseline gap-2">
-                <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
-                  {project.priceEur.toLocaleString('es-ES')} €
-                </span>
-                <span class="text-sm font-mono text-white/50 whitespace-nowrap" data-i18n="services.common.vat">{t.services.common.vat}</span>
-              </div>
-            </div>
-
+        <PricingCard
+          theme="light"
+          title={itemData.title}
+          subtitle={itemData.subtitle}
+          price={`${project.priceEur.toLocaleString('es-ES')} €`}
+          priceSuffix={t.services.common.vat}
+          featured={isBestValue}
+          featuredLabel={t.services.common.best_value}
+          ctaText={t.services.fixed.cta}
+          ctaTopic={itemData.title}
+          titleI18nKey={`services.fixed.items.${itemKey}.title`}
+          subtitleI18nKey={`services.fixed.items.${itemKey}.subtitle`}
+          priceSuffixI18nKey="services.common.vat"
+          featuredLabelI18nKey="services.common.best_value"
+          ctaI18nKey="services.fixed.cta"
+          ctaTopicI18nKey={`services.fixed.items.${itemKey}.title`}
+        >
+          <div slot="body-extra" class="space-y-6">
             <!-- Alcance Técnico con HelpTooltip de Modo de Caja (solo en Web & API) -->
             <div class="space-y-2">
-              <div class="flex flex-wrap items-center gap-1.5 text-sm font-mono font-semibold text-brand-pistachio/90">
+              <div class="flex flex-wrap items-center gap-1.5 text-sm font-mono font-semibold text-inkLight">
                 <span data-i18n="services.common.technical_scope">{t.services.common.technical_scope}</span>
                 {itemKey === 'web_api' && (
                   <HelpTooltip
+                    theme="light"
                     title={t.services.tooltips.box_mode_title}
                     description={t.services.tooltips.box_mode_desc}
                     titleKey="services.tooltips.box_mode_title"
@@ -91,25 +75,28 @@ const { fixedProjects } = SERVICES_CATALOG;
                   />
                 )}
               </div>
-              <p class="text-base text-white/80 font-body leading-relaxed" data-i18n={`services.fixed.items.${itemKey}.scope`}>
+              <p class="text-base text-mutedLight font-body leading-relaxed" data-i18n={`services.fixed.items.${itemKey}.scope`}>
                 {itemData.scope}
               </p>
             </div>
 
             <!-- Lista de Entregables Formales -->
             <div class="space-y-2.5">
-              <span class="block text-sm font-mono font-semibold text-brand-pistachio/90" data-i18n="services.common.formal_deliverables">
+              <span class="block text-sm font-mono font-semibold text-inkLight" data-i18n="services.common.formal_deliverables">
                 {t.services.common.formal_deliverables}
               </span>
-              <ul class="space-y-2 text-base text-white/80 font-body">
+              <ul class="space-y-2 text-base text-mutedLight font-body">
                 {itemData.deliverables.map((deliv, idx) => (
                   <li class="flex items-start gap-2.5">
-                    <svg class="w-4 h-4 text-brand-pistachio shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
+                    <span class="w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5 text-status-success-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
                     <span class="flex-1 leading-relaxed" data-i18n={`services.fixed.items.${itemKey}.deliverables.${idx}`}>{deliv}</span>
                     {itemKey === 'web_api' && idx === 0 && (
                       <HelpTooltip
+                        theme="light"
                         title={t.services.tooltips.roe_title}
                         description={t.services.tooltips.roe_desc}
                         titleKey="services.tooltips.roe_title"
@@ -122,26 +109,7 @@ const { fixedProjects } = SERVICES_CATALOG;
               </ul>
             </div>
           </div>
-
-          <!-- Botón de Solicitud Estandarizado -->
-          <div class="mt-auto pt-6">
-            <button
-              type="button"
-              data-service-cta={itemData.title}
-              data-i18n-cta={`services.fixed.items.${itemKey}.title`}
-              class={`w-full py-4 px-6 rounded-full font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer ${
-                isBestValue
-                  ? 'bg-brand-pistachio hover:bg-white text-brand-charcoal'
-                  : 'bg-white/10 hover:bg-white hover:text-brand-charcoal text-white'
-              }`}
-            >
-              <span data-i18n="services.fixed.cta">{t.services.fixed.cta}</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
-          </div>
-        </article>
+        </PricingCard>
       );
     })}
   </div>
@@ -151,7 +119,7 @@ const { fixedProjects } = SERVICES_CATALOG;
       type="button"
       data-service-cta={(t.services.fixed as any).sample_report_topic ?? (lang === 'en' ? 'Anonymized Forensic Report & RoE Sample' : 'Muestra anonimizada de Informe Pericial y RoE')}
       data-i18n-cta="services.fixed.sample_report_topic"
-      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-pistachio/40 text-xs sm:text-sm font-mono text-brand-pistachio transition-all cursor-pointer"
+      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surfaceLight hover:bg-surfaceLightMuted border border-borderLightStrong hover:border-charcoal text-xs sm:text-sm font-mono font-semibold text-inkLight transition-colors cursor-pointer shadow-card-light"
     >
       <span data-i18n="services.fixed.sample_report_cta">
         {(t.services.fixed as any).sample_report_cta ?? (lang === 'en' ? 'Request anonymized Forensic Report & RoE sample →' : 'Solicitar muestra anonimizada de Informe Pericial y RoE →')}
@@ -159,11 +127,11 @@ const { fixedProjects } = SERVICES_CATALOG;
     </button>
   </div>
 
-  <!-- Casos de Uso Específicos (Colapsables ABAJO con Animación Suave) -->
+  <!-- Casos de Uso Específicos (Light Editorial) -->
   <details class="smooth-details group max-w-5xl mx-auto pt-4 text-left">
-    <summary class="flex items-center justify-between text-base font-mono font-medium text-brand-pistachio hover:text-white cursor-pointer select-none py-3.5 px-6 rounded-2xl bg-white/5 border border-white/5 transition-colors list-none">
+    <summary class="flex items-center justify-between text-base font-mono font-medium text-inkLight hover:text-black cursor-pointer select-none py-3.5 px-6 rounded-2xl bg-surfaceLight border border-borderLight shadow-card-light transition-colors list-none">
       <span data-i18n="services.fixed.use_cases_heading">{t.services.fixed.use_cases_heading}</span>
-      <svg class="w-5 h-5 transform group-open:rotate-180 transition-transform duration-300 ease-out text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <svg class="w-5 h-5 transform group-open:rotate-180 transition-transform duration-300 ease-out text-inkLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
       </svg>
     </summary>
@@ -176,14 +144,14 @@ const { fixedProjects } = SERVICES_CATALOG;
         const desc = useCasesDict[descKeyShort] || '';
 
         return (
-          <div class="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-brand-pistachio/20 transition-all duration-200 space-y-3">
-            <div class="w-8 h-8 rounded-lg bg-brand-pistachio/10 flex items-center justify-center text-brand-pistachio text-sm font-mono font-bold">
+          <div class="p-6 rounded-2xl bg-surfaceLight border border-borderLight shadow-card-light hover:border-borderLightStrong transition-colors duration-200 space-y-3">
+            <div class="w-8 h-8 rounded-lg bg-pistachio-tint border border-borderLight flex items-center justify-center text-inkLight text-sm font-mono font-bold">
               {String(idx + 1).padStart(2, '0')}
             </div>
-            <h4 class="text-base sm:text-lg font-display font-bold text-white tracking-tight" data-i18n={uc.titleKey}>
+            <h4 class="text-base sm:text-lg font-display font-bold text-inkLight tracking-tight" data-i18n={uc.titleKey}>
               {title}
             </h4>
-            <p class="text-base text-white/70 font-body leading-relaxed" data-i18n={uc.descKey}>
+            <p class="text-base text-mutedLight font-body leading-relaxed" data-i18n={uc.descKey}>
               {desc}
             </p>
           </div>
@@ -194,7 +162,7 @@ const { fixedProjects } = SERVICES_CATALOG;
 
   <!-- Nota Fiscal Legal al Pie -->
   <div class="text-center pt-2">
-    <p class="text-sm font-mono text-white/50" data-i18n="services.fixed.vat_note">
+    <p class="text-sm font-mono text-mutedLight" data-i18n="services.fixed.vat_note">
       {t.services.fixed.vat_note}
     </p>
   </div>

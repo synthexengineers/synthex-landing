@@ -39,7 +39,7 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
         href: '#hero',
         badge: '#hero',
         titleKey: 'nav.home',
-        defaultTitle: 'Inicio // Software Crítico',
+        defaultTitle: 'Inicio',
       },
       {
         id: 'nav-trust',
@@ -118,7 +118,7 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
         href: '/servicios/#panel-packs',
         badge: '#packs',
         titleKey: 'command_palette.services_packs',
-        defaultTitle: 'Bolsas de Horas Flex Packs (20h, 40h, 60h)',
+        defaultTitle: 'Bolsas de Horas (20h, 40h, 60h)',
       },
       {
         id: 'nav-services-cybersecurity',
@@ -142,7 +142,7 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
         href: '/servicios/#panel-retainers',
         badge: '#retainers',
         titleKey: 'command_palette.services_retainers',
-        defaultTitle: 'Retainers DevSecOps en Sprints',
+        defaultTitle: 'Soporte Mensual DevSecOps',
       },
       {
         id: 'nav-services-on-demand',
@@ -150,7 +150,7 @@ export const PALETTE_CATEGORIES: PaletteCategoryConfig[] = [
         href: '/servicios/#panel-on-demand',
         badge: '#on-demand',
         titleKey: 'command_palette.services_on_demand',
-        defaultTitle: 'Soporte Bajo Demanda',
+        defaultTitle: 'Soporte Puntual',
       },
       {
         id: 'nav-services-faq',

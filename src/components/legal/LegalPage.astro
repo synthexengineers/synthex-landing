@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Preloader from '../Preloader.astro';
 import Navbar from '../Navbar.astro';
 import CommandPalette from '../CommandPalette.astro';
+import ContactSection from '../ContactSection.astro';
 import Footer from '../Footer.astro';
 import { useTranslations, type Language } from '../../i18n/ui';
 
@@ -45,8 +46,8 @@ const fallbacks = {
     ? 'Synthex (institutional trade identity: Synthex Engineers) is an independent software engineering and cybersecurity studio operating from Huelva, Spain, currently in pre-incorporation stage prior to formal entity registration. Institutional inquiries are handled directly by the engineering team through the contact channel on this website.'
     : 'Synthex (identidad institucional: Synthex Engineers) es un estudio independiente de ingeniería de software y ciberseguridad con sede operativa en Huelva, España, actualmente en fase operativa previa a la formalización societaria. Toda consulta institucional se atiende directamente por el equipo de ingeniería a través del canal de contacto de este sitio web.',
   imprint_p2: isEn
-    ? 'This website (synthex-engineers.netlify.app, with planned corporate domain synthex.es) provides transparent information regarding custom software engineering, offensive cybersecurity audits, DevSecOps retainers, and white-label technical partnerships. No automated contracting occurs online without prior technical scoping.'
-    : 'Este sitio web (synthex-engineers.netlify.app, con dominio corporativo planificado synthex.es) ofrece información transparente sobre servicios de ingeniería de software a medida, auditorías de ciberseguridad ofensiva, retainers DevSecOps y alianzas técnicas en marca blanca. No se formaliza contratación automática sin definición previa de alcance técnico.',
+    ? 'This website (synthex-engineers.netlify.app, with planned corporate domain synthex.es) provides transparent information regarding custom software engineering, offensive cybersecurity audits, monthly DevSecOps plans, and white-label technical partnerships. No automated contracting occurs online without prior technical scoping.'
+    : 'Este sitio web (synthex-engineers.netlify.app, con dominio corporativo planificado synthex.es) ofrece información transparente sobre servicios de ingeniería de software a medida, auditorías de ciberseguridad ofensiva, planes mensuales DevSecOps y alianzas técnicas en marca blanca. No se formaliza contratación automática sin definición previa de alcance técnico.',
   imprint_p3: isEn
     ? 'All source code, visual assets, and texts belong to Synthex. Pursuant to Regulation (EC) 765/2008 and Spanish Industry Law 21/1992, Synthex issues independent forensic assessments and diagnostic reports; official accredited certifications (ISO/IEC 27001 or ENS) are legally reserved for ENAC-accredited bodies under ISO/IEC 17021.'
     : 'El código fuente, los activos visuales y los textos pertenecen a Synthex. Conforme al Reglamento (CE) 765/2008 y la Ley 21/1992 de Industria, Synthex emite memorias periciales técnicas y diagnósticos independientes; la emisión de certificaciones oficiales acreditadas (ISO/IEC 27001 o ENS) corresponde en exclusiva a entidades acreditadas por ENAC bajo la norma ISO/IEC 17021.',
@@ -65,11 +66,11 @@ const fallbacks = {
     : 'Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición a través de nuestro canal de contacto institucional en el pie de página, así como presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).',
   terms_title: isEn ? '3. Terms of Use & Technical Engagement' : '3. Condiciones de Uso y Contratación Técnica',
   terms_p1: isEn
-    ? 'The public rates, fixed-scope audits, Flex Packs, and monthly retainers published on this site represent transparent reference conditions. Every technical engagement requires formal written scoping, mutual non-disclosure agreement (NDA), and signed Rules of Engagement (RoE) before any engineering or security testing begins.'
-    : 'Las tarifas públicas, auditorías a precio cerrado, bolsas de horas (Flex Packs) y retainers mensuales publicados en esta web constituyen condiciones transparentes de referencia. Toda colaboración técnica requiere la validación escrita del alcance, la firma de acuerdo de confidencialidad (NDA) y las Reglas de Compromiso (RoE) antes de iniciar cualquier intervención.',
+    ? 'The public rates, fixed-scope audits, prepaid hour packs, and monthly plans published on this site represent transparent reference conditions. Every technical engagement requires formal written scoping, mutual non-disclosure agreement (NDA), and signed Rules of Engagement (RoE) before any engineering or security testing begins.'
+    : 'Las tarifas públicas, auditorías a precio cerrado, bolsas de horas y planes mensuales publicados en esta web constituyen condiciones transparentes de referencia. Toda colaboración técnica requiere la validación escrita del alcance, la firma de acuerdo de confidencialidad (NDA) y las Reglas de Compromiso (RoE) antes de iniciar cualquier intervención.',
   terms_p2: isEn
-    ? 'On-demand support is subject to prior technical triage and team availability verification to guarantee response quality. In custom software development projects, clients receive full ownership of source code, documentation, and deliverables without proprietary lock-in.'
-    : 'El soporte bajo demanda queda sujeto a triaje técnico previo y validación de disponibilidad para garantizar la máxima calidad de respuesta. En los proyectos de desarrollo de software a medida, el cliente recibe la titularidad íntegra del código fuente, documentación y entregables sin ataduras propietarias.',
+    ? 'On-demand support is subject to prior technical assessment and team availability verification to guarantee response quality. In custom software development projects, clients receive full ownership of source code, documentation, and deliverables without proprietary lock-in.'
+    : 'El soporte puntual queda sujeto a evaluación técnica previa y validación de disponibilidad para garantizar la máxima calidad de respuesta. En los proyectos de desarrollo de software a medida, el cliente recibe la titularidad íntegra del código fuente, documentación y entregables sin ataduras propietarias.',
   terms_p3: isEn
     ? 'This website and its legal terms are governed by Spanish and European Union law. Any dispute arising from access to this site or technical collaboration shall be submitted to the competent courts in Spain.'
     : 'El acceso a este sitio web y las presentes condiciones se rigen por la legislación española y de la Unión Europea. Para cualquier controversia derivada del uso del sitio web o de la relación técnica, las partes se someterán a los juzgados y tribunales competentes en España.',
@@ -300,6 +301,8 @@ const fallbacks = {
         </p>
       </section>
     </div>
+
+    <ContactSection lang={lang} />
   </main>
 
   <Footer lang={lang} />

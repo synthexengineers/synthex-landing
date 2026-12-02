@@ -11,12 +11,13 @@ const t = useTranslations(lang);
 ---
 
 <section class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-  <div class="p-6 sm:p-8 rounded-3xl bg-brand-slate-dark/60 border border-white/10 frosted-card space-y-3">
+  <div class="p-6 sm:p-8 rounded-3xl bg-surfaceLight border border-borderLight shadow-card-light space-y-3">
     <div class="flex items-center gap-2">
-      <span class="px-3 py-1 rounded-full bg-white/10 text-white/80 text-sm font-mono font-semibold tracking-wide" data-i18n="services.disclaimer.badge">
+      <span class="px-3 py-1 rounded-full bg-surfaceLightMuted border border-borderLight text-inkLight text-sm font-mono font-semibold tracking-wide" data-i18n="services.disclaimer.badge">
         {t.services.disclaimer.badge}
       </span>
       <HelpTooltip
+        theme="light"
         title={t.services.tooltips.enac_title}
         description={t.services.tooltips.enac_desc}
         titleKey="services.tooltips.enac_title"
@@ -25,11 +26,11 @@ const t = useTranslations(lang);
       />
     </div>
 
-    <h3 class="text-lg sm:text-xl font-display font-bold text-white" data-i18n="services.disclaimer.title">
+    <h3 class="text-lg sm:text-xl font-display font-bold text-inkLight" data-i18n="services.disclaimer.title">
       {t.services.disclaimer.title}
     </h3>
 
-    <p class="text-sm sm:text-base text-white/70 font-body leading-relaxed" data-i18n="services.disclaimer.text">
+    <p class="text-sm sm:text-base text-mutedLight font-body leading-relaxed" data-i18n="services.disclaimer.text">
       {t.services.disclaimer.text}
     </p>
   </div>

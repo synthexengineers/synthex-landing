@@ -95,7 +95,7 @@ describe('Bloque 4: Enlaces Corporativos LinkedIn, Deep-Links de Soluciones y Co
 
     it('actualiza solutions.software.cta en español e inglés', () => {
       expect(es.solutions.software.cta).toBe('Explorar proyectos a medida y bolsas de horas');
-      expect(en.solutions.software.cta).toBe('Explore custom projects and flex packs');
+      expect(en.solutions.software.cta).toBe('Explore custom projects and hour packs');
     });
 
     it('mantiene aislamiento de marca sin referencias prohibidas a productos verticales', () => {
@@ -131,7 +131,7 @@ describe('Bloque 4: Enlaces Corporativos LinkedIn, Deep-Links de Soluciones y Co
       expect(es.bento.card_focal.feature_1_desc).toBe(
         'Detectamos el fallo en la auditoría y construimos la solución en tu código sin intermediarios.'
       );
-      expect(es.bento.card_focal.craftsmanship_label).toBe('Desarrollo artesanal de precisión');
+      expect(es.bento.card_focal.craftsmanship_label).toBe('Ingeniería de software');
 
       expect(en.bento.card_focal.title).toBe(
         'Engineering that solves problems at the root, not with patches.'
@@ -141,7 +141,7 @@ describe('Bloque 4: Enlaces Corporativos LinkedIn, Deep-Links de Soluciones y Co
       expect(en.bento.card_focal.feature_1_desc).toBe(
         'We find the flaw in the audit and build the fix directly in your codebase without middlemen.'
       );
-      expect(en.bento.card_focal.craftsmanship_label).toBe('High-precision software craftsmanship');
+      expect(en.bento.card_focal.craftsmanship_label).toBe('Software engineering');
     });
 
     it('transforma bento.card_palette a Partners & Marca Blanca con paridad ES/EN conservando swatches', () => {
@@ -334,6 +334,10 @@ describe('Bloque 4: Enlaces Corporativos LinkedIn, Deep-Links de Soluciones y Co
         path.resolve(__dirname, '../components/footer/ContactCard.astro'),
         'utf-8'
       );
+      const contactSectionContent = fs.readFileSync(
+        path.resolve(__dirname, '../components/ContactSection.astro'),
+        'utf-8'
+      );
       expect(contactCardContent).toContain('isEn ? "Send message" : "Enviar mensaje"');
       expect(contactCardContent).toContain('id="footer-contact-topic-badge"');
     });
@@ -429,7 +433,7 @@ describe('Bloque 4: Enlaces Corporativos LinkedIn, Deep-Links de Soluciones y Co
       expect(es.client_trust.client_name).toBe('SD-M GmbH');
       expect(en.client_trust.client_name).toBe('SD-M GmbH');
       expect(es.client_trust.case_summary).toBe(
-        'Ingeniería, evolución arquitectónica y bastionado de servicios cloud (.NET y PostgreSQL) y verificación criptográfica de identidad OpenID Connect (OIDC) para infraestructura de datos ESG utilizada por inversores institucionales.'
+        'Ingeniería, evolución arquitectónica y refuerzo de seguridad de servicios cloud (.NET y PostgreSQL) y verificación criptográfica de identidad OpenID Connect (OIDC) para infraestructura de datos ESG utilizada por inversores institucionales.'
       );
       expect(en.client_trust.case_summary).toBe(
         'Engineering, architectural evolution, and hardening of cloud services (.NET and PostgreSQL) and OpenID Connect (OIDC) cryptographic identity verification for ESG data infrastructure used by institutional investors.'
@@ -527,6 +531,10 @@ describe('Bloque 4: Enlaces Corporativos LinkedIn, Deep-Links de Soluciones y Co
         path.resolve(__dirname, '../components/footer/ContactCard.astro'),
         'utf-8'
       );
+      const contactSectionContent = fs.readFileSync(
+        path.resolve(__dirname, '../components/ContactSection.astro'),
+        'utf-8'
+      );
 
       const openCmdMatch = navbarContent.match(/<button\b[^>]*\bdata-open-cmd\b[^>]*>/);
       expect(openCmdMatch, 'No se encontró [data-open-cmd] en Navbar.astro').not.toBeNull();
@@ -541,7 +549,9 @@ describe('Bloque 4: Enlaces Corporativos LinkedIn, Deep-Links de Soluciones y Co
       expect(langToggleMatch![0]).not.toMatch(/\bpy-1\.5\b/);
 
       expect(contactCardContent).toMatch(/\bid=["']footer-contact-card["']/);
-      expect(contactCardContent).toContain('pt-24 sm:pt-28 md:pt-32');
+      expect(contactCardContent).toContain('bg-surfaceLight');
+      expect(contactSectionContent).toMatch(/\bid=["']contacto["']/);
+      expect(contactSectionContent).toContain('bg-canvasLight');
     });
   });
 });

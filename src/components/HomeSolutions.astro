@@ -18,22 +18,16 @@ const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
 >
   <!-- Encabezado de Sección -->
   <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-    <p
-      data-i18n="solutions.section_kicker"
-      class="text-sm font-mono font-semibold text-pistachio tracking-wide mb-3"
-    >
-      {t.solutions.section_kicker}
-    </p>
     <h2
       id="solutions-heading"
       data-i18n="solutions.section_title"
-      class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight leading-tight mb-4"
+      class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-inkLight tracking-tight leading-tight mb-4"
     >
       {t.solutions.section_title}
     </h2>
     <p
       data-i18n="solutions.section_desc"
-      class="text-base sm:text-lg text-muted font-sans leading-relaxed max-w-2xl mx-auto"
+      class="text-base sm:text-lg text-mutedLight font-sans leading-relaxed max-w-2xl mx-auto"
     >
       {t.solutions.section_desc}
     </p>
@@ -43,6 +37,7 @@ const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
     <!-- Pilar 1: Ingeniería y Desarrollo de Software -->
     <SolutionBentoCard
+      theme="light"
       title={t.solutions.software.title}
       description={t.solutions.software.desc}
       badge={t.solutions.software.badge}
@@ -70,6 +65,7 @@ const servicesUrl = lang === "es" ? "/es/servicios/" : "/en/services/";
 
     <!-- Pilar 2: Ciberseguridad Ofensiva & DevSecOps -->
     <SolutionBentoCard
+      theme="light"
       title={t.solutions.security.title}
       description={t.solutions.security.desc}
       badge={t.solutions.security.badge}

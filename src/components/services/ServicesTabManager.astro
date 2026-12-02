@@ -22,7 +22,7 @@ const partnerCtaTopic =
 ---
 
 <div
-  class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 pb-24 sm:pb-28 md:pb-32"
+  class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 pb-16 sm:pb-20"
 >
   <!-- Contenedor de Paneles de Servicios con Transición GSAP Fluida y Altura Estable (Cero Saltos) -->
   <div id="services-panels-container" class="relative">
@@ -38,21 +38,21 @@ const partnerCtaTopic =
         class="absolute -top-24 pointer-events-none"
         aria-hidden="true"></span>
 
-      <!-- Bloque de Proyectos a Medida y Modernización -->
+      <!-- Bloque de Proyectos a Medida y Modernización (Light Editorial) -->
       <div
-        class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-slateSurface/60 border border-slateBorder flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm"
+        class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-surfaceLight border border-borderLight flex flex-col sm:flex-row items-center justify-between gap-6 shadow-card-light"
       >
         <div class="space-y-2 text-left">
           <div class="flex items-center gap-2">
             <h3
-              class="text-lg sm:text-xl font-display font-bold text-white"
+              class="text-lg sm:text-xl font-display font-bold text-inkLight"
               data-i18n="services.packs.turnkey_title"
             >
               {t.services.packs.turnkey_title}
             </h3>
           </div>
           <p
-            class="text-sm sm:text-base text-muted font-sans leading-relaxed max-w-xl"
+            class="text-sm sm:text-base text-mutedLight font-sans leading-relaxed max-w-xl"
             data-i18n="services.packs.turnkey_desc"
           >
             {t.services.packs.turnkey_desc}
@@ -62,7 +62,7 @@ const partnerCtaTopic =
           type="button"
           data-service-cta={t.services.packs.turnkey_title}
           data-i18n-cta="services.packs.turnkey_title"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm transition-all duration-200 shrink-0 whitespace-nowrap cursor-pointer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-charcoal hover:bg-black text-pistachio font-display font-semibold text-sm transition-colors duration-200 shrink-0 whitespace-nowrap cursor-pointer shadow-sm"
         >
           <span data-i18n="services.packs.turnkey_cta"
             >{t.services.packs.turnkey_cta}</span
@@ -125,21 +125,21 @@ const partnerCtaTopic =
     </div>
   </div>
 
-  <!-- Banner Horizontal Transversal de Partners & Marca Blanca -->
+  <!-- Banner Horizontal Transversal de Partners & Marca Blanca (Contraste Dark Editorial Intencional) -->
   <aside
     id="partner-program-banner"
     aria-labelledby="partner-banner-title"
-    class="max-w-5xl mx-auto p-6 sm:p-8 md:p-10 rounded-3xl bg-brand-slate-dark/80 border border-brand-pistachio/30 frosted-card relative overflow-hidden"
+    class="max-w-5xl mx-auto p-6 sm:p-8 md:p-10 rounded-3xl bg-charcoal text-white border border-slateBorder shadow-elevated-light relative overflow-hidden"
   >
     <div
-      class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-brand-pistachio/5 blur-3xl"
+      class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-pistachio/5 blur-3xl"
       aria-hidden="true"
     ></div>
 
     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
       <div class="space-y-4 text-left max-w-2xl">
         <span
-          class="inline-flex items-center px-3.5 py-1 rounded-full bg-brand-pistachio/15 border border-brand-pistachio/30 text-brand-pistachio text-xs sm:text-sm font-mono font-semibold tracking-wider"
+          class="inline-flex items-center px-3.5 py-1 rounded-full bg-pistachio/15 border border-pistachio/30 text-pistachio text-xs sm:text-sm font-mono font-semibold tracking-wider"
           data-i18n="services.partner_banner.badge"
         >
           {partnerBanner.badge ?? (lang === "en" ? "White-Label Partners" : "Partners & Marca Blanca")}
@@ -184,9 +184,9 @@ const partnerCtaTopic =
               en: "Any web, API or mobile stack",
             },
           ].map((pill) => (
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-mono text-white/85">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slateSurface border border-slateBorder text-xs sm:text-sm font-mono text-white/90">
               <svg
-                class="w-4 h-4 text-brand-pistachio shrink-0"
+                class="w-4 h-4 text-pistachio shrink-0"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -212,7 +212,7 @@ const partnerCtaTopic =
           type="button"
           data-service-cta={partnerCtaTopic}
           data-i18n-cta="services.partner_banner.cta_topic"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-brand-pistachio hover:bg-white text-brand-charcoal font-display font-bold text-sm sm:text-base transition-all duration-200 shadow-md hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-pistachio hover:bg-snow text-charcoal font-display font-bold text-sm sm:text-base transition-colors duration-200 shadow-md whitespace-nowrap cursor-pointer"
         >
           <span data-i18n="services.partner_banner.cta">
             {partnerBanner.cta ??
@@ -332,16 +332,16 @@ const partnerCtaTopic =
 
       if (!targetPanel || !currentPanel) return;
 
-      // Actualizar estados visuales de los botones de pestaña
+      // Actualizar estados visuales de los botones de pestaña (Light Editorial + pastilla carbón)
       tabButtons.forEach((b) => {
         b.setAttribute("aria-selected", "false");
-        b.classList.remove("text-brand-charcoal");
-        b.classList.add("text-white/70");
+        b.classList.remove("text-pistachio", "text-brand-charcoal");
+        b.classList.add("text-mutedLight", "hover:text-inkLight");
       });
 
       btn.setAttribute("aria-selected", "true");
-      btn.classList.remove("text-white/70");
-      btn.classList.add("text-brand-charcoal");
+      btn.classList.remove("text-mutedLight", "hover:text-inkLight", "text-white/70");
+      btn.classList.add("text-pistachio");
       activeTab = btn;
 
       updatePillPosition(btn, immediate);

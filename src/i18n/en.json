@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Synthex — Software Engineering and Cybersecurity with Total Transparency",
-    "description": "Critical application engineering and cybersecurity audits with upfront fixed pricing, auditable source code, and direct engineer-to-engineer collaboration.",
+    "description": "Application engineering and security audits with clear fixed pricing, auditable source code, and direct engineer-to-engineer collaboration.",
     "og_title": "Synthex — Software Engineering and Cybersecurity with Total Transparency",
-    "og_description": "Critical application engineering and cybersecurity audits with upfront fixed pricing, auditable source code, and direct engineer-to-engineer collaboration."
+    "og_description": "Application engineering and security audits with clear fixed pricing, auditable source code, and direct engineer-to-engineer collaboration."
   },
   "a11y": {
     "skip_to_content": "Skip to main content",
@@ -17,7 +17,7 @@
     "close": "Close"
   },
   "nav": {
-    "home": "Home // Critical Software",
+    "home": "Home",
     "trust": "Technical Trust & Metrics",
     "solutions": "Solutions",
     "study": "Studio",
@@ -32,7 +32,7 @@
   "hero": {
     "headline_prefix": "Software engineering and cybersecurity with",
     "headline_highlight": "total transparency.",
-    "kicker": "Software engineering studio • Sovereign systems",
+    "kicker": "Software engineering studio • Custom systems",
     "title_line_1": "Software engineering and cybersecurity",
     "title_line_2": "with total transparency.",
     "subtitle": "We build and modernize critical applications and execute security audits with clear pricing, auditable code, and direct engineer-to-engineer communication. No fine print, for businesses and white-label partner agencies.",
@@ -78,16 +78,16 @@
       "item_1": "Custom high-performance web and mobile development",
       "item_2": "Legacy systems modernization and cloud migration",
       "item_3": "Robust APIs and automated data pipelines",
-      "cta": "Explore custom projects and flex packs"
+      "cta": "Explore custom projects and hour packs"
     },
     "security": {
       "badge": "Pillar 2",
       "title": "Offensive Cybersecurity & DevSecOps",
-      "desc": "Expert application and API security audits, penetration testing with reproducible proofs of concept, 30-day retesting, and DevSecOps sprint guidance.",
+      "desc": "Expert application and API security audits, penetration testing with reproducible proofs of concept, 30-day retesting, and DevSecOps sprint support.",
       "item_1": "Forensic penetration testing (Web, API, and Mobile Apps)",
       "item_2": "NIS2 and ENS regulatory compliance audits",
-      "item_3": "Continuous DevSecOps sprint retainers with 30-day retesting",
-      "cta": "Explore audits and retainers"
+      "item_3": "Continuous DevSecOps sprint support with 30-day retesting",
+      "cta": "Explore audits and monthly plans"
     }
   },
   "how_we_work": {
@@ -112,15 +112,15 @@
     "section_title": "Uncompromising architecture",
     "section_desc": "Every decision stems from clear technical criteria. We do not aggregate unnecessary complexity.",
     "card_focal": {
-      "badge": "The Synthex Paradigm",
-      "craftsmanship_label": "High-precision software craftsmanship",
+      "badge": "The Synthex Approach",
+      "craftsmanship_label": "Software engineering",
       "title": "Engineering that solves problems at the root, not with patches.",
       "desc": "We unite software development and offensive cybersecurity under one roof: we audit your system, fix vulnerabilities directly in the code, and deliver fast, tested, and documented architectures.",
       "feature_1_title": "Engineering + Security",
       "feature_1_desc": "We find the flaw in the audit and build the fix directly in your codebase without middlemen.",
       "feature_2_title": "Instant speed",
       "feature_2_desc": "Smooth response and near-zero latency from the very first millisecond of runtime.",
-      "feature_3_title": "Total sovereignty",
+      "feature_3_title": "Full ownership",
       "feature_3_desc": "Your applications and data run under your exclusive control, free from vendor lock-in.",
       "terminal_btn": "Interactive terminal",
       "bare_metal_btn": "Interactive terminal"
@@ -198,8 +198,8 @@
     },
     "act_3": {
       "num": "03",
-      "name": "Sovereignty",
-      "title": "Built-in security and technical sovereignty",
+      "name": "Ownership",
+      "title": "Built-in security and code ownership",
       "problem_label": "The industry problem",
       "problem_text": "Postponing security until after software delivery creates recurring friction in production, while opaque support contracts and vendor lock-in hold source code and corporate data hostage behind unpredictable recurring fees.",
       "stance_label": "The Synthex principle",
@@ -242,13 +242,24 @@
     }
   },
   "footer": {
-    "tagline": "High-precision software and systems engineering studio.",
+    "tagline": "Software engineering, cloud architecture, and offensive cybersecurity.",
     "location": "Operational headquarters: Huelva, Spain",
     "based_in": "Based in Spain",
     "portfolio": "Portfolio",
     "legal_link": "Privacy & Legal",
     "rights": "All rights reserved.",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "col_nav": "Navigation",
+    "col_services": "Services",
+    "col_legal": "Legal & status",
+    "link_home": "Home",
+    "link_turnkey": "Custom projects",
+    "link_packs": "Prepaid hour packs",
+    "link_audits": "Fixed-price audits",
+    "link_monthly": "Monthly support",
+    "link_on_demand": "On-demand support",
+    "link_faq": "FAQ",
+    "status_label": "Operational · Response in < 24h"
   },
   "command_palette": {
     "placeholder": "Search Synthex or calculate...",
@@ -257,13 +268,13 @@
     "home_sections": "Home Page",
     "services_sections": "Services & Rates",
     "services_catalog": "Services Overview Catalog",
-    "services_engineering": "Software Engineering & Critical Systems",
-    "services_turnkey": "Custom Turnkey Engineering",
-    "services_packs": "Flex Packs Hourly Retainers (20h, 40h, 60h)",
+    "services_engineering": "Software Engineering & Development",
+    "services_turnkey": "Custom Engineering Projects",
+    "services_packs": "Prepaid Hour Packs (20h, 40h, 60h)",
     "services_cybersecurity": "Offensive Cybersecurity & Pentesting",
-    "services_fixed": "Fixed-Price Forensic Security Audits",
-    "services_retainers": "DevSecOps Sprints Retainers",
-    "services_on_demand": "On-Demand Engineering Support",
+    "services_fixed": "Fixed-Price Security Audits",
+    "services_retainers": "Monthly DevSecOps Support",
+    "services_on_demand": "On-Demand Support",
     "services_faq": "Frequently Asked Questions (FAQ)",
     "tools": "Engineering Tools",
     "contact_support": "Contact & Support",
@@ -305,23 +316,23 @@
     },
     "meta": {
       "title": "Software Engineering & Cybersecurity Services • Synthex",
-      "description": "Fixed public pricing for security audits, web & mobile application engineering, process automation, and DevSecOps flex packs.",
+      "description": "Fixed public pricing for security audits, web & mobile application engineering, process automation, and hourly engineering packs.",
       "og_title": "Synthex • Public Services & Pricing Catalog",
-      "og_description": "High-precision software engineering, penetration testing with 30-day retesting included, and flexible engineering hour packs."
+      "og_description": "Software engineering, penetration testing with 30-day retesting included, and flexible engineering hour packs."
     },
     "hero": {
-      "kicker": "Technical transparency • Public pricing and defined scope",
-      "title": "Engineering and security services without commercial opacity.",
+      "kicker": "Public pricing and defined scope",
+      "title": "Engineering and security services with clear pricing and defined scope.",
       "title_prefix": "Engineering and security services",
-      "title_highlight": "without commercial opacity.",
-      "subtitle": "Transparent pricing and granular technical scope. No blind contact forms, no inflated estimates, and uncompromised forensic rigor."
+      "title_highlight": "with clear pricing and defined scope.",
+      "subtitle": "Public rates and clearly defined deliverables. No blind contact forms, no inflated estimates, and direct engineer-to-engineer collaboration."
     },
     "nav_tabs": {
       "engineering": "Software Engineering & Dev",
       "cybersecurity": "Cybersecurity & Audits",
       "fixed": "Audits & Pentesting",
-      "packs": "Flex Packs",
-      "retainers": "DevSecOps Retainers",
+      "packs": "Hour Packs",
+      "retainers": "Monthly Support",
       "on_demand": "On-Demand Support"
     },
     "tooltips": {
@@ -331,20 +342,20 @@
       "retesting_desc": "After initial report delivery, you have 30 calendar days to patch vulnerabilities. Synthex re-executes vectors against reported findings at no extra charge to issue the final verified remediation report.",
       "box_mode_title": "Grey Box vs. Black Box",
       "box_mode_desc": "In grey-box testing, we audit with authenticated test credentials to evaluate internal roles and business logic. In black-box testing, we simulate a blind external adversary with zero prior access.",
-      "rollover_title": "Rollover Clause (50%)",
-      "rollover_desc": "Up to 50% of unused hours in a given month roll over automatically into the following month, ensuring you never lose investment if your release cycle temporarily pauses.",
+      "rollover_title": "Carryover Clause (50%)",
+      "rollover_desc": "Up to 50% of unused hours in a given month carry over automatically into the following month, ensuring you never lose investment if your release cycle temporarily slows down.",
       "sla_title": "Service Level Agreement (SLA)",
-      "sla_desc": "Guaranteed maximum time window for technical response and triage during business days (Monday through Friday).",
-      "triage_title": "Admission Subject to Prior Triage",
-      "triage_desc": "This mode does not guarantee automatic acceptance. We analyze technical feasibility, criticality, and team bandwidth prior to admitting any engagement to protect our engineering standards.",
+      "sla_desc": "Guaranteed maximum time window for initial technical response and assessment during business days (Monday through Friday).",
+      "triage_title": "Prior Technical Assessment",
+      "triage_desc": "We evaluate technical feasibility, criticality, and team bandwidth prior to starting any engagement to protect our engineering standards and response times.",
       "enac_title": "Independent Forensic Delimitation",
       "enac_desc": "Synthex issues independent technical forensic reports and diagnostic gap analyses. Under EU/Spanish regulations, accredited official certifications are legally reserved for accredited Certification Bodies under ISO/IEC 17021."
     },
     "fixed": {
       "section_kicker": "Fixed-price projects",
       "section_title": "Forensic audits & penetration testing",
-      "section_desc": "Security evaluations based on rigorous OWASP standards, reproducible deterministic proofs of concept, and 30-day retesting included.",
-      "section_desc_prefix": "Security evaluations based on rigorous OWASP standards, reproducible deterministic proofs of concept, and",
+      "section_desc": "Security assessments based on OWASP standards, reproducible proofs of concept, and 30-day retesting included.",
+      "section_desc_prefix": "Security assessments based on OWASP standards, reproducible proofs of concept, and",
       "section_desc_retest": "30-day retesting included.",
       "vat_note": "Fixed pricing (+ VAT where applicable). Reverse-charge VAT exempt for EU business customers with VIES.",
       "cta": "Request audit",
@@ -403,8 +414,8 @@
       }
     },
     "packs": {
-      "section_kicker": "Technical flex packs",
-      "section_title": "Prepaid hour packs (Flex Packs)",
+      "section_kicker": "Prepaid hour packs",
+      "section_title": "Prepaid hour packs (€50/h base rate)",
       "section_desc": "Technical software engineering and security hours without recurring monthly fees. Flexible consumption on-demand for development, automation, or hardening.",
       "turnkey_title": "Custom development and legacy modernization",
       "turnkey_desc": "We design and build platforms from scratch, modernize legacy systems without halting daily operations, and collaborate as a white-label engineering partner for agencies and consultancies.",
@@ -415,7 +426,7 @@
       "hourly_rate": "per hour",
       "validity": "Validity",
       "sla": "Response SLA",
-      "cta": "Purchase flex pack",
+      "cta": "Request hour pack",
       "discount_tag": "off",
       "save_label": "Save",
       "features": {
@@ -426,20 +437,20 @@
         "direct_prefix": "Direct communication from",
         "direct_highlight": "engineer to engineer"
       },
-      "use_cases_heading": "What can you use a flex pack for?",
+      "use_cases_heading": "What can you use an hour pack for?",
       "items": {
         "starter": {
-          "title": "Starter Pack",
+          "title": "20-Hour Pack",
           "hours_label": "20 engineering hours",
           "desc": "Ideal for targeted security code reviews, host hardening, or bespoke automation scripts."
         },
         "growth": {
-          "title": "Growth Pack",
+          "title": "40-Hour Pack",
           "hours_label": "40 engineering hours",
           "desc": "Designed for complex API integrations, data process automation, or quarterly technical support."
         },
         "enterprise": {
-          "title": "Enterprise Pack",
+          "title": "60-Hour Pack",
           "hours_label": "60 engineering hours",
           "desc": "Maximum flexibility for database performance bottlenecks, architectural refactoring, and senior advisory."
         }
@@ -456,13 +467,13 @@
         "performance_title": "Performance Tuning & Bottlenecks",
         "performance_desc": "Refactoring slow SQL queries, remediating legacy code debt, and mitigating high-concurrency race conditions.",
         "architecture_title": "Architecture & Cryptography Advisory",
-        "architecture_desc": "Designing robust cryptographic schemes, secure database encryption at rest, and deterministic software architectures."
+        "architecture_desc": "Designing robust cryptographic schemes, secure database encryption at rest, and predictable software architectures."
       }
     },
     "retainers": {
       "section_kicker": "Guaranteed Monthly Capacity",
-      "section_title": "DevSecOps & Continuous Engineering Retainers",
-      "section_desc": "A dedicated senior software and security engineer embedded in your agile sprints. Continuous support with an automatic rollover clause for unused hours.",
+      "section_title": "Monthly engineering & DevSecOps support",
+      "section_desc": "A dedicated senior software and security engineer embedded in your agile sprints. Continuous support with up to 50% carryover of unused hours.",
       "monthly": "per month",
       "monthly_vat": "/ mo (+ VAT)",
       "effective_rate_label": "Effective rate",
@@ -470,8 +481,8 @@
       "save_monthly_suffix": "/mo",
       "hours_monthly_pill": "hours / mo",
       "hours_monthly_feature": "hours per month",
-      "rollover_note": "Up to 50% of unused hours roll over automatically to the following month.",
-      "cta": "Subscribe to retainer",
+      "rollover_note": "Up to 50% of unused hours carry over automatically to the following month.",
+      "cta": "Request monthly plan",
       "features": {
         "scope": "of continuous engineering and security",
         "sla_prefix": "Priority technical response in",
@@ -480,15 +491,15 @@
         "followup_prefix": "Dedicated priority channel and",
         "followup_highlight": "sprint sync meetings"
       },
-      "use_cases_heading": "When to contract a monthly retainer?",
+      "use_cases_heading": "When to choose a monthly plan?",
       "items": {
         "basic": {
-          "title": "Basic Retainer",
+          "title": "Monthly Plan 10h",
           "subtitle": "10 hours / month guaranteed",
           "desc": "Continuous technical oversight and security release review for growing tech startups."
         },
         "pro": {
-          "title": "Pro Retainer",
+          "title": "Monthly Plan 20h",
           "subtitle": "20 hours / month guaranteed",
           "desc": "Advanced senior engineering and security capacity deeply integrated into your agile sprint cadence."
         }
@@ -506,7 +517,7 @@
     },
     "on_demand": {
       "section_kicker": "On-Demand Interventions & Emergencies",
-      "section_title": "On-Demand Support",
+      "section_title": "On-demand support & emergencies",
       "section_desc": "Direct hourly rate for unforeseen technical emergencies, mission-critical incidents, or trusted long-term partners.",
       "standard_title": "Standard Rate",
       "standard_rate": "€50.00 / hour",
@@ -523,8 +534,8 @@
         "emergency_desc": "Immediate emergency intervention for unexpected service crashes, database deadlocks, or active security incidents.",
         "partners_title": "Trusted Long-Term Partners",
         "partners_desc": "Established commercial relationships requiring sporadic ad-hoc engineering support billed by precise minutes worked.",
-        "diagnosis_title": "Surgical Single-Issue Diagnosis",
-        "diagnosis_desc": "Express forensic breakdown of an elusive bug or critical bottleneck that does not warrant a 20-hour pack."
+        "diagnosis_title": "Single-issue diagnosis",
+        "diagnosis_desc": "Express diagnostic breakdown of an elusive bug or critical bottleneck that does not warrant a 20-hour pack."
       }
     },
     "partner_banner": {
@@ -555,12 +566,12 @@
           "answer": "Upon delivery of the initial forensic report with reproducible Proofs of Concept (PoCs), your development team has a 30-calendar-day window to apply remediations. Once notified, Synthex re-executes attack vectors against those specific vulnerabilities at no extra charge, issuing a final verified remediation report."
         },
         {
-          "question": "What happens if I don't use all hours from a flex pack or monthly retainer?",
-          "answer": "In Flex Packs, hours remain valid for 3 to 6 months with zero recurring monthly fees, consumed flexibly at your own pace. In monthly retainers, a rollover clause automatically transfers up to 50% of unused hours into the following month, ensuring your investment is never wasted during development slowdowns."
+          "question": "What happens if I don't use all hours from a pack or monthly plan?",
+          "answer": "In prepaid hour packs, hours remain valid for 3 to 6 months with zero recurring monthly fees, consumed flexibly at your own pace. In monthly plans, a carryover clause automatically transfers up to 50% of unused hours into the following month, ensuring your investment is never wasted during development slowdowns."
         },
         {
-          "question": "Why does on-demand support require mandatory prior triage?",
-          "answer": "Synthex prioritizes uncompromised engineering quality and commitments to existing retainers. On-Demand mode is not automatically accepted: we evaluate technical feasibility, problem scope, and team bandwidth before accepting any ad-hoc intervention to guarantee exceptional execution."
+          "question": "Why does on-demand support require a prior technical assessment?",
+          "answer": "Synthex prioritizes engineering quality and commitments to active clients. On-demand engagements are evaluated upfront for technical scope, urgency, and team bandwidth before kickoff to guarantee dependable response times."
         },
         {
           "question": "How are invoicing and taxes handled (VAT / VIES)?",
@@ -604,10 +615,10 @@
   },
   "not_found": {
     "meta_title": "404 — Page Not Found • Synthex",
-    "meta_description": "The requested coordinate does not exist in system records.",
+    "meta_description": "The requested page does not exist on this domain.",
     "status": "Status 404",
     "title": "Page not found",
-    "desc": "The requested coordinate does not exist in the system architecture or has been relocated.",
+    "desc": "The requested page does not exist or has been relocated.",
     "cta": "Return to Synthex"
   }
 }

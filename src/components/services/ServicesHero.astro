@@ -13,11 +13,12 @@ const titlePrefix = t.services.hero.title_prefix;
 const titleHighlight = t.services.hero.title_highlight;
 ---
 
-<section id="hero" class="relative pt-32 pb-12 sm:pt-40 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
-  <!-- Titular Monumental con Subrayado Ondulado Trazado GSAP (Canónico SRT) -->
+<section id="hero" class="relative pt-24 pb-8 sm:pt-28 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+  <!-- Titular Compacto con Subrayado Ondulado Trazado GSAP en Light Editorial (Canónico SRT) -->
   <WavyUnderlineHeading
+    theme="light"
     as="h1"
-    headingClass="text-3xl sm:text-5xl md:text-6xl font-display font-black text-white tracking-tight leading-[1.15] mb-6 max-w-4xl mx-auto select-none"
+    headingClass="text-3xl sm:text-5xl md:text-6xl font-display font-black text-inkLight tracking-tight leading-tight mb-5 max-w-4xl mx-auto select-none"
     prefixText={titlePrefix}
     highlightText={titleHighlight}
     prefixI18nKey="services.hero.title_prefix"
@@ -25,15 +26,15 @@ const titleHighlight = t.services.hero.title_highlight;
     id="services-wavy-hero"
   />
 
-  <!-- Subtítulo Ergonómico -->
+  <!-- Subtítulo Ligero de Lectura Prolongada -->
   <p
-    class="text-base sm:text-lg md:text-xl text-white/70 font-body leading-relaxed max-w-2xl mx-auto mb-10 sm:mb-12"
+    class="text-base sm:text-lg md:text-xl text-mutedLight font-body leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10"
     data-i18n="services.hero.subtitle"
   >
     {t.services.hero.subtitle}
   </p>
 
-  <!-- Barra de Pestañas Flotante con Scroll Horizontal Suave en Móvil -->
+  <!-- Barra de Pestañas Light Editorial con Pastilla Carbón Deslizante GSAP -->
   <div class="relative w-full max-w-full overflow-hidden">
     <div
       id="services-tabs-scroll-container"
@@ -41,15 +42,15 @@ const titleHighlight = t.services.hero.title_highlight;
     >
       <nav
         id="services-tabs-nav"
-        class="relative inline-flex items-center p-1.5 rounded-full bg-white/5 border border-white/10 shadow-card-subtle shrink-0"
+        class="relative inline-flex items-center p-1.5 rounded-full bg-surfaceLightMuted border border-borderLight shadow-card-light shrink-0"
         role="tablist"
         aria-label={t.a11y.services_tabs_label}
         data-i18n-aria="a11y.services_tabs_label"
       >
-        <!-- Pastilla Indicadora Deslizante GSAP (Pistacho mate sin brillo excesivo) -->
+        <!-- Pastilla Indicadora Deslizante GSAP (Negro Carbón sobre Barra Clara) -->
         <div
           id="tab-pill-indicator"
-          class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-brand-pistachio shadow-sm pointer-events-none transition-none"
+          class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-charcoal shadow-sm pointer-events-none transition-none"
           style="opacity: 0; width: 0px; transform: translateX(0px);"
         ></div>
 
@@ -61,7 +62,7 @@ const titleHighlight = t.services.hero.title_highlight;
           aria-controls="panel-engineering"
           aria-selected="true"
           data-target-panel="engineering"
-          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-brand-charcoal whitespace-nowrap shrink-0"
+          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-pistachio whitespace-nowrap shrink-0"
         >
           <span data-i18n="services.nav_tabs.engineering">{t.services.nav_tabs.engineering}</span>
         </button>
@@ -74,12 +75,12 @@ const titleHighlight = t.services.hero.title_highlight;
           aria-controls="panel-cybersecurity"
           aria-selected="false"
           data-target-panel="cybersecurity"
-          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
+          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-mutedLight hover:text-inkLight whitespace-nowrap shrink-0"
         >
           <span data-i18n="services.nav_tabs.cybersecurity">{t.services.nav_tabs.cybersecurity}</span>
         </button>
 
-        <!-- Pestaña 3: Soporte Bajo Demanda -->
+        <!-- Pestaña 3: Soporte Puntual -->
         <button
           type="button"
           role="tab"
@@ -87,7 +88,7 @@ const titleHighlight = t.services.hero.title_highlight;
           aria-controls="panel-on-demand"
           aria-selected="false"
           data-target-panel="on_demand"
-          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-white/70 hover:text-white whitespace-nowrap shrink-0"
+          class="service-tab-btn relative z-10 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-display font-bold transition-colors duration-200 select-none text-mutedLight hover:text-inkLight whitespace-nowrap shrink-0"
         >
           <span data-i18n="services.nav_tabs.on_demand">{t.services.nav_tabs.on_demand}</span>
         </button>
@@ -95,4 +96,3 @@ const titleHighlight = t.services.hero.title_highlight;
     </div>
   </div>
 </section>
-

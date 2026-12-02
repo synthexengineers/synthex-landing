@@ -193,7 +193,7 @@ export class GameEngine {
           height: 18,
           vy: 2,
           type: chosen,
-          color: chosen === 'P' ? '#CCF586' : chosen === 'M' ? '#E0F9B5' : chosen === 'S' ? '#38BDF8' : '#F43F5E',
+          color: chosen === 'P' ? '#D2F29D' : chosen === 'M' ? '#E0F9B5' : chosen === 'S' ? '#38BDF8' : '#F43F5E',
         });
       }
 

@@ -7,7 +7,7 @@
     "type": "git",
     "url": "git+https://github.com/synthexengineers/synthex-landing.git"
   },
-  "description": "Sitio web institucional oficial de Synthex - Estudio de software y tecnología de alta precisión",
+  "description": "Web corporativa oficial de Synthex - Ingenieria de software, arquitectura cloud y ciberseguridad ofensiva",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -20,7 +20,7 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/tailwind": "^5.1.5",
-    "@synthex-engineers/refined-tech": "^1.2.0",
+    "@synthex-engineers/refined-tech": "^2.1.0",
     "astro": "^7.4.4",
     "gsap": "^3.15.0",
     "lenis": "^1.3.27",

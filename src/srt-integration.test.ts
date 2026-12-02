@@ -57,10 +57,10 @@ describe('Synthex Refined Tech Integration in Landing', () => {
       expect(content).toContain('.group\\/bubble:hover .info-bubble-tooltip');
       expect(content).toContain('.group\\/bubble[data-state="open"]');
       expect(content).toContain('setupHelpTooltipSystem');
-      // Verificación de cota vertical estricta (justo arriba del botón a 8px)
-      expect(content).toContain('bottom-[calc(100%+8px)]');
-      // Verificación de cota horizontal máxima para no desbordar en móvil
-      expect(content).toContain('max-w-[calc(100vw-32px)]');
+      // Verificación de cota vertical y horizontal usando tokens estándar SRT sin valores arbitrarios
+      expect(content).toContain('bottom-full mb-2');
+      expect(content).toContain('max-w-xs');
+      expect(content).toContain('top: calc(100% + 8px) !important');
       // Verificación de reposicionamiento horizontal matemático y flecha
       expect(content).toContain('shiftX = (viewportWidth - margin) - idealRight');
       expect(content).toContain('is-inverted');
@@ -86,13 +86,13 @@ describe('Synthex Refined Tech Integration in Landing', () => {
     }
   });
 
-  it('package.json declara @synthex-engineers/refined-tech ^1.2.0 y ClientTrust preserva IDs y atributos i18n', async () => {
+  it('package.json declara @synthex-engineers/refined-tech ^2.1.0 y ClientTrust preserva IDs y atributos i18n', async () => {
     const fs = await import('node:fs');
     const path = await import('node:path');
     const pkgJson = JSON.parse(
       fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'),
     );
-    expect(pkgJson.dependencies['@synthex-engineers/refined-tech']).toBe('^1.2.0');
+    expect(pkgJson.dependencies['@synthex-engineers/refined-tech']).toBe('^2.1.0');
 
     const clientTrustContent = fs.readFileSync(
       path.resolve(__dirname, 'components/ClientTrust.astro'),

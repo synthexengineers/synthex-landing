@@ -31,8 +31,8 @@ const jsonLd = {
       logo: `${baseUrl}/brand/synthex-icon-squircle-pistachio.svg`,
       description:
         lang === "es"
-          ? "Desarrollo de aplicaciones críticas y auditorías de seguridad periciales con precios cerrados públicos, código auditable y trato directo de ingeniero a ingeniero."
-          : "Critical application engineering and cybersecurity audits with upfront fixed pricing, auditable source code, and direct engineer-to-engineer collaboration.",
+          ? "Desarrollo de aplicaciones y auditorías de seguridad con precios públicos cerrados, código auditable y trato directo de ingeniero a ingeniero."
+          : "Application engineering and security audits with clear fixed pricing, auditable source code, and direct engineer-to-engineer collaboration.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Huelva",
@@ -49,16 +49,16 @@ const jsonLd = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: lang === "es" ? "Ingeniería de Software y Sistemas Críticos" : "Software Engineering & Critical Systems",
-              description: lang === "es" ? "Desarrollo a medida y bolsas de horas Flex Packs." : "Custom engineering and Flex Packs hour retainers.",
+              name: lang === "es" ? "Ingeniería de Software y Desarrollo" : "Software Engineering & Development",
+              description: lang === "es" ? "Desarrollo a medida y bolsas de horas prepagadas." : "Custom engineering and prepaid hour packs.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: lang === "es" ? "Ciberseguridad Ofensiva y Auditorías Periciales" : "Offensive Cybersecurity & Forensic Audits",
-              description: lang === "es" ? "Auditorías a precio cerrado y retainers DevSecOps." : "Fixed-price security audits and DevSecOps retainers.",
+              name: lang === "es" ? "Ciberseguridad Ofensiva y Auditorías" : "Offensive Cybersecurity & Audits",
+              description: lang === "es" ? "Auditorías a precio cerrado y soporte mensual DevSecOps." : "Fixed-price security audits and monthly DevSecOps support.",
             },
           },
         ],
@@ -140,7 +140,7 @@ const jsonLd = {
     <meta property="og:image:height" content="400" />
     <meta
       property="og:image:alt"
-      content="Synthex - Código de precisión para operaciones críticas"
+      content="Synthex - Ingeniería de software y ciberseguridad"
     />
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
 
@@ -154,7 +154,7 @@ const jsonLd = {
     />
     <meta
       name="twitter:image:alt"
-      content="Synthex - Código de precisión para operaciones críticas"
+      content="Synthex - Ingeniería de software y ciberseguridad"
     />
 
     <!-- Typography: Outfit (Display), Inter (Body), JetBrains Mono (Code) -->

@@ -8,6 +8,7 @@ import ClientTrust from '../../components/ClientTrust.astro';
 import HomeSolutions from '../../components/HomeSolutions.astro';
 import HowWeWork from '../../components/HowWeWork.astro';
 import Bento from '../../components/Bento.astro';
+import ContactSection from '../../components/ContactSection.astro';
 import Footer from '../../components/Footer.astro';
 import { type Language } from '../../i18n/ui';
 
@@ -31,15 +32,25 @@ const { lang } = Astro.params as { lang: Language };
   <!-- Modal Interactivo Command Palette (Cmd+K / Ctrl+K) -->
   <CommandPalette lang={lang} />
 
-  <!-- Contenido Principal Semántico Accesible -->
+  <!-- Contenido Principal Semántico Accesible (Dual Editorial) -->
   <main id="main-content" class="relative">
+    <!-- Banda 1 (Dark Editorial): Hero + Caso en Producción SD-M -->
     <Hero lang={lang} />
     <ClientTrust lang={lang} />
-    <HomeSolutions lang={lang} />
-    <HowWeWork lang={lang} />
+
+    <!-- Banda 2 (Light Editorial): Soluciones + Cómo Trabajamos -->
+    <div class="bg-canvasLight text-inkLight border-y border-borderLight">
+      <HomeSolutions lang={lang} />
+      <HowWeWork lang={lang} />
+    </div>
+
+    <!-- Banda 3 (Dark Editorial): Bento Institucional y Partners -->
     <Bento lang={lang} />
+
+    <!-- Banda 4 (Light Editorial): Sección Independiente de Contacto -->
+    <ContactSection lang={lang} />
   </main>
 
-  <!-- Pie de Página Institucional y Terminal de Contacto (100vh) -->
+  <!-- Banda 5 (Dark Editorial): Pie de Página Corporativo de 4 Columnas -->
   <Footer lang={lang} />
 </Layout>

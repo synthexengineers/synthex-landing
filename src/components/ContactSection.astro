@@ -1,0 +1,17 @@
+---
+import { type Language } from '../i18n/ui';
+import ContactCard from './footer/ContactCard.astro';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<section
+  id="contacto"
+  class="relative w-full bg-canvasLight text-inkLight py-16 sm:py-20 md:py-24 px-4 sm:px-8 border-t border-borderLight"
+>
+  <ContactCard lang={lang} />
+</section>

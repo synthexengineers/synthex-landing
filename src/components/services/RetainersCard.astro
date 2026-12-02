@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Language } from '../../i18n/ui';
 import { SERVICES_CATALOG } from '../../config/services';
-import { HelpTooltip } from '@synthex-engineers/refined-tech/astro';
+import { HelpTooltip, PricingCard } from '@synthex-engineers/refined-tech/astro';
 
 interface Props {
   lang: Language;
@@ -12,21 +12,18 @@ const t = useTranslations(lang);
 const { retainers } = SERVICES_CATALOG;
 ---
 
-<div class="space-y-12 sm:space-y-16">
+<div class="space-y-10 sm:space-y-12">
   <!-- Cabecera de la Modalidad -->
   <div class="relative z-30 text-center max-w-3xl mx-auto space-y-3">
-    <span class="text-sm font-mono font-semibold tracking-wider text-brand-pistachio" data-i18n="services.retainers.section_kicker">
-      {t.services.retainers.section_kicker}
-    </span>
-    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight" data-i18n="services.retainers.section_title">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-inkLight tracking-tight" data-i18n="services.retainers.section_title">
       {t.services.retainers.section_title}
     </h2>
-    <p class="text-base text-white/70 font-body leading-relaxed" data-i18n="services.retainers.section_desc">
+    <p class="text-base text-mutedLight font-body leading-relaxed" data-i18n="services.retainers.section_desc">
       {t.services.retainers.section_desc}
     </p>
   </div>
 
-  <!-- Cuadrícula de 2 Planes de Retainer con Amplio Aire Visual y Estructura Clara -->
+  <!-- Cuadrícula de 2 Planes Mensuales con PricingCard Canónico de SRT (theme="light") -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto items-stretch pt-4">
     {retainers.map((plan) => {
       const planKey = plan.id as 'basic' | 'pro';
@@ -34,151 +31,114 @@ const { retainers } = SERVICES_CATALOG;
       const isPro = planKey === 'pro';
 
       return (
-        <article class={`p-8 rounded-3xl border transition-all duration-300 flex flex-col frosted-card group relative z-10 hover:z-30 focus-within:z-30 ${
-          isPro
-            ? 'bg-brand-slate-dark/90 border-brand-pistachio shadow-glow-pistachio/15'
-            : 'bg-brand-slate-dark/60 border-white/10 hover:border-brand-pistachio/30'
-        }`}>
-          <!-- Píldora Superior Centrada "Mejor Calidad / Precio" -->
-          {isPro && (
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-pistachio text-brand-charcoal text-sm font-mono font-bold shadow-md whitespace-nowrap z-20" data-i18n="services.common.best_value">
-              {t.services.common.best_value}
-            </div>
-          )}
+        <PricingCard
+          theme="light"
+          title={planData.title}
+          subtitle={planData.desc}
+          price={`${plan.monthlyPriceEur.toLocaleString('es-ES')} €`}
+          priceSuffix={t.services.retainers.monthly_vat}
+          featured={isPro}
+          featuredLabel={t.services.common.best_value}
+          ctaText={t.services.retainers.cta}
+          ctaTopic={`${planData.title} (${plan.hoursPerMonth} ${t.services.retainers.hours_monthly_pill})`}
+          titleI18nKey={`services.retainers.items.${planKey}.title`}
+          subtitleI18nKey={`services.retainers.items.${planKey}.desc`}
+          priceSuffixI18nKey="services.retainers.monthly_vat"
+          featuredLabelI18nKey="services.common.best_value"
+          ctaI18nKey="services.retainers.cta"
+        >
+          <div slot="header-extra" class="flex items-center">
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-pistachio-tint text-inkLight text-sm font-mono font-bold border border-borderLight whitespace-nowrap">
+              {plan.hoursPerMonth} <span class="ml-1" data-i18n="services.retainers.hours_monthly_pill">{t.services.retainers.hours_monthly_pill}</span>
+            </span>
+          </div>
 
-          <div class="flex-1 flex flex-col space-y-6">
-            <!-- Zona Superior: Horas Mensuales -->
-            <div class="flex items-center">
-              <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-pistachio/15 text-brand-pistachio text-sm font-mono font-bold border border-brand-pistachio/30 whitespace-nowrap">
-                {plan.hoursPerMonth} <span class="ml-1" data-i18n="services.retainers.hours_monthly_pill">{t.services.retainers.hours_monthly_pill}</span>
+          <div slot="price-extra" class="text-sm font-mono text-inkLight font-semibold whitespace-nowrap pt-2 border-t border-borderLight">
+            <span data-i18n="services.retainers.effective_rate_label">{t.services.retainers.effective_rate_label}</span>: {plan.effectiveHourlyRateEur} <span data-i18n="services.common.per_hour">{t.services.common.per_hour}</span>
+          </div>
+
+          <div slot="body-extra" class="space-y-3.5 flex-1 pt-1 text-base text-mutedLight font-body">
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-status-success-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span class="leading-relaxed">
+                <strong class="text-inkLight font-semibold">{plan.hoursPerMonth} <span data-i18n="services.retainers.hours_monthly_feature">{t.services.retainers.hours_monthly_feature}</span></strong> <span data-i18n="services.retainers.features.scope">{t.services.retainers.features.scope}</span>
               </span>
             </div>
 
-            <!-- Título y Subtítulo -->
-            <div class="space-y-2">
-              <h3 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n={`services.retainers.items.${planKey}.title`}>
-                {planData.title}
-              </h3>
-              <p class="text-base text-white/70 font-body leading-relaxed min-h-14" data-i18n={`services.retainers.items.${planKey}.desc`}>
-                {planData.desc}
-              </p>
-            </div>
-
-            <!-- Bloque de Cuota y Coste/Hora (con card, sin tarifa pública única y cerrada) -->
-            <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/5 space-y-2">
-              <div class="flex items-baseline gap-2">
-                <span class="text-3xl sm:text-4xl font-mono font-bold text-white tracking-tight whitespace-nowrap">
-                  {plan.monthlyPriceEur.toLocaleString('es-ES')} €
-                </span>
-                <span class="text-sm font-mono text-white/50 whitespace-nowrap" data-i18n="services.retainers.monthly_vat">
-                  {t.services.retainers.monthly_vat}
-                </span>
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-status-success-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
               </div>
-              <div class="text-sm font-mono text-brand-pistachio font-semibold whitespace-nowrap pt-2 border-t border-white/5">
-                <span data-i18n="services.retainers.effective_rate_label">{t.services.retainers.effective_rate_label}</span>: {plan.effectiveHourlyRateEur} <span data-i18n="services.common.per_hour">{t.services.common.per_hour}</span>
+              <div class="flex items-center gap-1.5 leading-relaxed">
+                <span data-i18n="services.retainers.rollover_note">{t.services.retainers.rollover_note}</span>
+                <HelpTooltip
+                  theme="light"
+                  title={t.services.tooltips.rollover_title}
+                  description={t.services.tooltips.rollover_desc}
+                  titleKey="services.tooltips.rollover_title"
+                  descKey="services.tooltips.rollover_desc"
+                  align="right"
+                />
               </div>
             </div>
 
-            <!-- Checklist Estructurado de Cobertura y Garantías -->
-            <div class="space-y-3.5 flex-1 pt-2 text-base text-white/80 font-body">
-              <div class="flex items-start gap-3">
-                <div class="w-5 h-5 rounded-full bg-brand-pistachio/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3.5 h-3.5 text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <span class="leading-relaxed">
-                  <strong class="text-white font-semibold">{plan.hoursPerMonth} <span data-i18n="services.retainers.hours_monthly_feature">{t.services.retainers.hours_monthly_feature}</span></strong> <span data-i18n="services.retainers.features.scope">{t.services.retainers.features.scope}</span>
-                </span>
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-status-success-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
               </div>
+              <div class="flex items-center gap-1.5 leading-relaxed">
+                <span><span data-i18n="services.retainers.features.sla_prefix">{t.services.retainers.features.sla_prefix}</span> <strong class="text-inkLight font-semibold">&lt; {plan.slaHours}h</strong></span>
+                <HelpTooltip
+                  theme="light"
+                  title={t.services.tooltips.sla_title}
+                  description={t.services.tooltips.sla_desc}
+                  titleKey="services.tooltips.sla_title"
+                  descKey="services.tooltips.sla_desc"
+                  align="right"
+                />
+              </div>
+            </div>
 
-              <div class="flex items-start gap-3">
-                <div class="w-5 h-5 rounded-full bg-brand-pistachio/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3.5 h-3.5 text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div class="flex items-center gap-1.5 leading-relaxed">
-                  <span data-i18n="services.retainers.rollover_note">{t.services.retainers.rollover_note}</span>
-                  <HelpTooltip
-                    title={t.services.tooltips.rollover_title}
-                    description={t.services.tooltips.rollover_desc}
-                    titleKey="services.tooltips.rollover_title"
-                    descKey="services.tooltips.rollover_desc"
-                    align="right"
-                  />
-                </div>
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-status-success-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
               </div>
+              <span class="leading-relaxed">
+                <span data-i18n="services.retainers.features.cve_prefix">{t.services.retainers.features.cve_prefix}</span> <strong class="text-inkLight font-semibold" data-i18n="services.retainers.features.cve_highlight">{t.services.retainers.features.cve_highlight}</strong>
+              </span>
+            </div>
 
-              <div class="flex items-start gap-3">
-                <div class="w-5 h-5 rounded-full bg-brand-pistachio/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3.5 h-3.5 text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div class="flex items-center gap-1.5 leading-relaxed">
-                  <span><span data-i18n="services.retainers.features.sla_prefix">{t.services.retainers.features.sla_prefix}</span> <strong class="text-brand-pistachio font-semibold">&lt; {plan.slaHours}h</strong></span>
-                  <HelpTooltip
-                    title={t.services.tooltips.sla_title}
-                    description={t.services.tooltips.sla_desc}
-                    titleKey="services.tooltips.sla_title"
-                    descKey="services.tooltips.sla_desc"
-                    align="right"
-                  />
-                </div>
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-status-success-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
               </div>
-
-              <div class="flex items-start gap-3">
-                <div class="w-5 h-5 rounded-full bg-brand-pistachio/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3.5 h-3.5 text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <span class="leading-relaxed">
-                  <span data-i18n="services.retainers.features.cve_prefix">{t.services.retainers.features.cve_prefix}</span> <strong class="text-white font-semibold" data-i18n="services.retainers.features.cve_highlight">{t.services.retainers.features.cve_highlight}</strong>
-                </span>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="w-5 h-5 rounded-full bg-brand-pistachio/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3.5 h-3.5 text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <span class="leading-relaxed">
-                  <span data-i18n="services.retainers.features.followup_prefix">{t.services.retainers.features.followup_prefix}</span> <strong class="text-white font-semibold" data-i18n="services.retainers.features.followup_highlight">{t.services.retainers.features.followup_highlight}</strong>
-                </span>
-              </div>
+              <span class="leading-relaxed">
+                <span data-i18n="services.retainers.features.followup_prefix">{t.services.retainers.features.followup_prefix}</span> <strong class="text-inkLight font-semibold" data-i18n="services.retainers.features.followup_highlight">{t.services.retainers.features.followup_highlight}</strong>
+              </span>
             </div>
           </div>
-
-          <!-- Botón CTA Directo con mt-auto pt-6 -->
-          <div class="mt-auto pt-6">
-            <button
-              type="button"
-              data-service-cta={`${planData.title} (${plan.hoursPerMonth} ${t.services.retainers.hours_monthly_pill})`}
-              class={`w-full py-4 px-6 rounded-full font-display font-bold text-base transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer ${
-                isPro
-                  ? 'bg-brand-pistachio hover:bg-white text-brand-charcoal'
-                  : 'bg-white/10 hover:bg-white hover:text-brand-charcoal text-white'
-              }`}
-            >
-              <span data-i18n="services.retainers.cta">{t.services.retainers.cta}</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
-          </div>
-        </article>
+        </PricingCard>
       );
     })}
   </div>
 
-  <!-- Casos de Uso Reales con Tipografía Legible y Espaciosa -->
+  <!-- Casos de Uso Reales (Light Editorial) -->
   <details class="smooth-details group max-w-4xl mx-auto pt-4 text-left">
-    <summary class="flex items-center justify-between text-base font-mono font-medium text-brand-pistachio hover:text-white cursor-pointer select-none py-3.5 px-6 rounded-2xl bg-white/5 border border-white/5 transition-colors list-none">
+    <summary class="flex items-center justify-between text-base font-mono font-medium text-inkLight hover:text-black cursor-pointer select-none py-3.5 px-6 rounded-2xl bg-surfaceLight border border-borderLight shadow-card-light transition-colors list-none">
       <span data-i18n="services.retainers.use_cases_heading">{t.services.retainers.use_cases_heading}</span>
-      <svg class="w-5 h-5 transform group-open:rotate-180 transition-transform duration-300 ease-out text-brand-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <svg class="w-5 h-5 transform group-open:rotate-180 transition-transform duration-300 ease-out text-inkLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
       </svg>
     </summary>
@@ -189,11 +149,11 @@ const { retainers } = SERVICES_CATALOG;
           const descVal = t.services.retainers.use_cases[descKey as keyof typeof t.services.retainers.use_cases];
 
           return (
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/5 space-y-2.5">
-              <h4 class="text-base sm:text-lg font-display font-bold text-white tracking-tight" data-i18n={`services.retainers.use_cases.${key}`}>
+            <div class="p-6 rounded-2xl bg-surfaceLight border border-borderLight shadow-card-light space-y-2.5">
+              <h4 class="text-base sm:text-lg font-display font-bold text-inkLight tracking-tight" data-i18n={`services.retainers.use_cases.${key}`}>
                 {val}
               </h4>
-              <p class="text-base text-white/70 font-body leading-relaxed" data-i18n={`services.retainers.use_cases.${descKey}`}>
+              <p class="text-base text-mutedLight font-body leading-relaxed" data-i18n={`services.retainers.use_cases.${descKey}`}>
                 {descVal}
               </p>
             </div>
