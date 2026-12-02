@@ -1,0 +1,39 @@
+name: Feature Request
+description: Propose an improvement or accessibility enhancement for Synthex Landing.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **Synthex Landing** (`synthexengineers/synthex-landing`).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Describe the use case, UX gap, or missing capability this improvement would address.
+      placeholder: I noticed that...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the visual, accessibility, or technical behavior you envision.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: List any workarounds or alternative designs you have already evaluated.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add references, screenshots, or links if applicable.
+    validations:
+      required: false

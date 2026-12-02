@@ -8,8 +8,7 @@
 - **Fuente Única de Verdad (SSOT):**
   - La especificación de diseño, narrativa, i18n y suite cinemática reside **EXCLUSIVAMENTE en:**
     $\rightarrow$ [`vault/Proyectos/Web de Marca Synthex.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Proyectos/Web%20de%20Marca%20Synthex.md).
-  - La planificación de fases, tareas accionables y Definition of Done reside **EXCLUSIVAMENTE en:**
-    $\rightarrow$ [`vault/Planes/Web de Marca Synthex - Web.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Planes/Web%20de%20Marca%20Synthex%20-%20Web.md).
+  - La planificación operativa de fases (Fases 01–06 como módulos), tareas accionables y seguimiento reside **EXCLUSIVAMENTE en Plane Cloud** (workspace `synthex`, proyecto `web-de-marca-synthex`, identificador `SYNWEB`) vía MCP `plane` (sin duplicar tareas en `vault/Operativa/`).
   - El sistema de diseño y tokens residen en [`vault/Arquitecturas/Synthex - Sistema de Diseño y Guía de Estilo Visual.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Arquitecturas/Synthex%20-%20Sistema%20de%20Dise%C3%B1o%20y%20Gu%C3%ADa%20de%20Estilo%20Visual.md) y [`brand/02-guidelines/tokens.json`](file:///a:/Daniel/Documents/Proyectos/synthex/brand/02-guidelines/tokens.json).
 
 ---
@@ -32,7 +31,7 @@
 ---
 
 ## 3. Comandos de Flujo de Trabajo y Despliegue
-- **Control de Versiones (Git & GitHub):** Repositorio local inicializado en `brand/landing/` (`git init -b main`) con commits atómicos por fase, conectado al repositorio GitHub `synthex-engineers`.
+- **Control de Versiones (Git & GitHub):** Repositorio local inicializado en `brand/landing/` (`git init -b main`) con commits atómicos por fase, conectado al repositorio GitHub de organización `synthexengineers/synthex-landing`.
 - **Despliegue Continuo (Netlify):** Configurado vía `netlify.toml` con `publish = "dist"`, `command = "npm run build"`, cabeceras de seguridad bancarias y caché inmutable en `https://synthex-engineers.netlify.app/`.
 - **Instalación de Dependencias:** `npm install`.
 - **Servidor de Desarrollo Local:** `npm run dev` (ejecuta Astro en `http://localhost:4321`).

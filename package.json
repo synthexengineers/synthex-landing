@@ -3,6 +3,10 @@
   "type": "module",
   "version": "1.0.5",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/synthexengineers/synthex-landing.git"
+  },
   "description": "Sitio web institucional oficial de Synthex - Estudio de software y tecnología de alta precisión",
   "scripts": {
     "dev": "astro dev",
