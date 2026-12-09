@@ -41,7 +41,11 @@ describe('Rediseño Dual Editorial v4 + SRT v2.1.0', () => {
     expect(footer).toContain('footer.col_nav');
     expect(footer).toContain('footer.col_services');
     expect(footer).toContain('footer.col_legal');
+    expect(footer).not.toContain('status_label');
     expect(footer).toContain('<FooterBottomBar');
+
+    expect(es.footer.location).toBe('Huelva, España');
+    expect(en.footer.location).toBe('Huelva, Spain');
 
     expect(footerBounce).toContain("variant?: 'pistachio' | 'dark'");
   });
@@ -138,7 +142,6 @@ describe('Rediseño Dual Editorial v4 + SRT v2.1.0', () => {
       'link_monthly',
       'link_on_demand',
       'link_faq',
-      'status_label',
     ] as const;
 
     for (const key of requiredFooterKeys) {

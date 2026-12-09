@@ -243,7 +243,7 @@
   },
   "footer": {
     "tagline": "Ingeniería de software, arquitectura cloud y ciberseguridad ofensiva.",
-    "location": "Sede operativa: Huelva, España",
+    "location": "Huelva, España",
     "based_in": "Ubicación: España",
     "portfolio": "Portafolio",
     "legal_link": "Privacidad y Legal",
@@ -251,15 +251,14 @@
     "back_to_top": "Volver arriba",
     "col_nav": "Navegación",
     "col_services": "Servicios",
-    "col_legal": "Legal y estado",
+    "col_legal": "Legal",
     "link_home": "Inicio",
     "link_turnkey": "Proyectos a medida",
     "link_packs": "Bolsas de horas",
     "link_audits": "Auditorías a precio cerrado",
     "link_monthly": "Soporte mensual",
     "link_on_demand": "Soporte puntual",
-    "link_faq": "Preguntas frecuentes",
-    "status_label": "Operativo · Respuesta en < 24h"
+    "link_faq": "Preguntas frecuentes"
   },
   "command_palette": {
     "placeholder": "Buscar en Synthex o calcular...",

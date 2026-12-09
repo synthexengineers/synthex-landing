@@ -243,7 +243,7 @@
   },
   "footer": {
     "tagline": "Software engineering, cloud architecture, and offensive cybersecurity.",
-    "location": "Operational headquarters: Huelva, Spain",
+    "location": "Huelva, Spain",
     "based_in": "Based in Spain",
     "portfolio": "Portfolio",
     "legal_link": "Privacy & Legal",
@@ -251,15 +251,14 @@
     "back_to_top": "Back to top",
     "col_nav": "Navigation",
     "col_services": "Services",
-    "col_legal": "Legal & status",
+    "col_legal": "Legal",
     "link_home": "Home",
     "link_turnkey": "Custom projects",
     "link_packs": "Prepaid hour packs",
     "link_audits": "Fixed-price audits",
     "link_monthly": "Monthly support",
     "link_on_demand": "On-demand support",
-    "link_faq": "FAQ",
-    "status_label": "Operational · Response in < 24h"
+    "link_faq": "FAQ"
   },
   "command_palette": {
     "placeholder": "Search Synthex or calculate...",

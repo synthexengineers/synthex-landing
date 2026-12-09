@@ -170,12 +170,12 @@ const legalUrl = `/${lang}/legal/`;
         </ul>
       </div>
 
-      <!-- Columna 4: Legal y Estado -->
+      <!-- Columna 4: Legal -->
       <div class="space-y-3">
         <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-pistachio" data-i18n="footer.col_legal">
-          {footerDict.col_legal ?? (lang === "en" ? "Legal & status" : "Legal y estado")}
+          {footerDict.col_legal ?? "Legal"}
         </h3>
-        <ul class="space-y-3 text-sm font-sans text-muted">
+        <ul class="space-y-2.5 text-sm font-sans text-muted">
           <li>
             <a
               href={legalUrl}
@@ -185,14 +185,6 @@ const legalUrl = `/${lang}/legal/`;
             >
               {t.footer.legal_link}
             </a>
-          </li>
-          <li class="pt-1">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slateSurface border border-slateBorder text-xs font-mono text-white/90">
-              <span class="w-2 h-2 rounded-full bg-status-success-dark shrink-0" aria-hidden="true"></span>
-              <span data-i18n="footer.status_label">
-                {footerDict.status_label ?? (lang === "en" ? "Operational · Response in < 24h" : "Operativo · Respuesta en < 24h")}
-              </span>
-            </div>
           </li>
           <li class="text-xs font-mono text-muted/90" data-i18n="footer.location">
             {t.footer.location}
